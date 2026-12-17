@@ -26,8 +26,8 @@ ollama pull gemma4:e4b
 **Запуск:**
 
 ```
-/classifier/build+start.bat
-python /lexical/main.py
+classifier\build+start.bat
+python lexical\main.py
 ```
 
 <a href=github advisory database>/github advisory database</a>- сводка отчетов с Github Advisory Database с Oct 01, 2026 21:29 GMT+5 по Sep 24, 2026, 21:38 GMT+5 - для тестирования системы на реалистичных данных
