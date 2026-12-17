@@ -30,6 +30,10 @@ classifier\build+start.bat
 python lexical\main.py
 ```
 
+**Испольование:**
+
+После запуска сервис доступен в браузере по адресу: [http://127.0.0.1:8080/](http://127.0.0.1:8080/)
+
 <a href=github advisory database>/github advisory database</a>- сводка отчетов с Github Advisory Database с Oct 01, 2026 21:29 GMT+5 по Sep 24, 2026, 21:38 GMT+5 - для тестирования системы на реалистичных данных
 
 В <a href="/langs/">/langs</a> содержится блок из большого количества тестов для различных поддерживаемых языков. Тесты сгенерированы ИИ
