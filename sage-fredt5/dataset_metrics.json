@@ -1,0 +1,52 @@
+{
+  "model": "sage-fredt5-ib-spellcheck-v4",
+  "model_path": "D:\\ollama\\models\\sage-fredt5-ib-spellcheck-v4",
+  "dataset": "D:\\F\\univer\\dataset.json",
+  "dataset_sha256": "5c17af2296a3942561fdac72c11e3d8bd8b867b1abca964096bd73df52229e50",
+  "rows": 7780,
+  "generation": {
+    "strategy": "greedy",
+    "max_length": 256,
+    "num_beams": 1,
+    "bf16_autocast": true,
+    "batch_size": 32,
+    "inference_seconds": 253.4,
+    "average_time_seconds": 0.0325706940874036
+  },
+  "strict": {
+    "cer": 0.0011877223567992193,
+    "wer": 0.002274110947964044,
+    "exact_match": 0.9726221079691517,
+    "precision": 0.9523310633839707,
+    "recall": 0.8808139534883721,
+    "f1": 0.9151774477724641,
+    "tp": 1818,
+    "fp": 91,
+    "fn": 246,
+    "noop_em": 0.9948143191702911,
+    "correction_em": 0.8990011098779135,
+    "balanced_em": 0.9469077145241023,
+    "noop_fp_rows": 31,
+    "technical_damage": 0,
+    "inference_errors": 0
+  },
+  "t5_test": {
+    "cer": 0.0011877223567992193,
+    "wer": 0.002148766250044766,
+    "exact_match": 0.9726221079691517,
+    "precision": 0.9733403031887088,
+    "recall": 0.8964853153586905,
+    "f1": 0.9333333333333335,
+    "rouge1": 0.9979853512651995,
+    "rouge2": 0.9962657119208485,
+    "rougeL": 0.9979853512651995,
+    "average_time": 0.0325706940874036
+  },
+  "mismatches": 213,
+  "errors": {
+    "fp_only": 39,
+    "fn_only": 139,
+    "both": 35,
+    "noop_fp": 31
+  }
+}

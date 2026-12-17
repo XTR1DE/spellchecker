@@ -1,0 +1,28 @@
+{
+  "n": 778,
+  "noop_n": 604,
+  "correction_n": 174,
+  "exact_match": 0.9910025706940874,
+  "noop_em": 0.9966887417218543,
+  "correction_em": 0.9712643678160919,
+  "balanced_em": 0.9839765547689732,
+  "tp": 172,
+  "fp": 11,
+  "fn": 4,
+  "precision": 0.9398907103825137,
+  "recall": 0.9772727272727273,
+  "f1": 0.958217270194986,
+  "cer": 0.00018907586390986642,
+  "wer": 0.0010072337698013004,
+  "noop_fp_rows": 2,
+  "noop_fp_rate_rows": 0.0033112582781456954,
+  "noop_fp_edits": 2,
+  "technical_spans": 2,
+  "technical_damage": 0,
+  "inference_errors": 0,
+  "edit_types": {
+    "spelling_or_wording": 155,
+    "case": 5,
+    "punctuation_or_space": 23
+  }
+}
