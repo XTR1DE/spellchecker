@@ -1,0 +1,1380 @@
+I used that fetch(url, "POST") for detect
+text text text fn main() {} text text text text text text text
+text text struct Foo; and enum Bar {} and trait Baz {} as prose
+text text impl Foo { fn new() -> Self {} } text text text text
+text text let mut x = 5; let y: i32 = 10; text text text text text
+text text match value { Some(x) => x, None => 0 } text text text
+text text Result<T, E> and Option<T> and Box<dyn Error> text text
+text text #[derive(Debug, Clone)] and #![allow(dead_code)] text text
+text text r"C:\path\file.rs" and r#"raw"string"# and b"bytes"
+text text |x| x * 2 and move || value text text text text text
+text text async fn run() -> Result<(), Box<dyn Error>> text text
+text text 'static and &'a str and &mut T text text text text text
+text text macro_rules! my_macro { () => {} } text text text text
+
+// real Rust starts here
+use std::collections::HashMap;
+use std::error::Error;
+use std::fs;
+
+fn main() -> Result<(), Box<dyn Error>> {
+    println!("scan started");
+    Ok(())
+}
+Text text text fn main() -> Result<(), Box<dyn Error>> text text text
+Text text text use std::collections::HashMap; and use std::fs; text
+Text text text println!("scan started"); macro call text text text
+
+rust
+#[derive(Debug, Clone, PartialEq)]
+pub struct Advisory {
+    pub id: String,
+    pub package_name: String,
+    pub patched_versions: Vec<String>,
+}
+
+impl Advisory {
+    pub fn new(id: &str, package_name: &str, patched: Vec<String>) -> Self {
+        Self {
+            id: id.to_string(),
+            package_name: package_name.to_string(),
+            patched_versions: patched,
+        }
+    }
+
+    pub fn is_patched(&self, version: &str) -> bool {
+        self.patched_versions.iter().any(|v| v == version)
+    }
+}
+
+let advisory = Advisory::new("GHSA-pqg4-j6r4-53mv", "shell-quote", vec!["1.11.0".to_string()]);
+Text text text #[derive(Debug, Clone, PartialEq)] attribute text text
+Text text text pub struct Advisory { pub id: String, ... } struct text
+Text text text vec!["1.11.0".to_string()] vec macro text text text
+
+rust
+pub trait Validator<T> {
+    fn validate(&self, value: &T) -> bool;
+}
+
+pub struct StringValidator;
+
+impl Validator<String> for StringValidator {
+    fn validate(&self, value: &String) -> bool {
+        !value.is_empty()
+    }
+}
+
+pub trait Parser {
+    type Output;
+    fn parse(&self, input: &str) -> Result<Self::Output, Box<dyn Error>>;
+}
+Text text text pub trait Validator<T> { fn validate(&self, value: &T) -> bool; }
+Text text text impl Validator<String> for StringValidator { ... } text
+Text text text type Output; associated type in trait text text text
+
+rust
+#[derive(Debug)]
+pub enum Status {
+    Valid,
+    Correct,
+    Candidate,
+}
+
+#[derive(Debug)]
+pub enum Severity {
+    Low = 1,
+    Medium = 2,
+    High = 3,
+    Critical = 4,
+}
+
+let status = Status::Candidate;
+let severity = Severity::High;
+
+match severity {
+    Severity::High | Severity::Critical => println!("urgent"),
+    Severity::Low => println!("routine"),
+    _ => println!("inspect"),
+}
+Text text text pub enum Status { Valid, Correct, Candidate } text text
+Text text text Severity::High | Severity::Critical => println!("urgent")
+Text text text match severity { ... _ => println!("inspect"), } text
+
+rust
+let message = format!("Advisory {} affects {}", advisory.id, advisory.package_name);
+let escaped = "quote: \" and slash: \\";
+let raw = r"C:\temp\new\file.rs";
+let raw_hash = r#"contains "quotes" and \backslashes"#;
+let bytes = b"binary\x00data";
+let multi = r#"
+    affected package: shell-quote
+    patched version: 1.11.0
+    braces { and brackets [ ]
+"#;
+
+let unclosed = "this string never ends;
+println!("recovery attempt");
+let after_error = true;
+Text text text r"C:\temp\new\file.rs" raw string text text text text
+Text text text r#"contains "quotes" and \backslashes"# raw with hash
+Text text text b"binary\x00data" byte string text text text text
+Text text text let unclosed = "this string never ends; unclosed string
+
+rust
+pub struct Cache<K, V> {
+    store: HashMap<K, V>,
+}
+
+impl<K: std::hash::Hash + Eq, V> Cache<K, V> {
+    pub fn new() -> Self {
+        Self { store: HashMap::new() }
+    }
+
+    pub fn get(&self, key: &K) -> Option<&V> {
+        self.store.get(key)
+    }
+
+    pub fn set(&mut self, key: K, value: V) {
+        self.store.insert(key, value);
+    }
+}
+
+let mut cache: Cache<String, Advisory> = Cache::new();
+cache.set("GHSA-example".to_string(), advisory);
+Text text text impl<K: std::hash::Hash + Eq, V> Cache<K, V> text text
+Text text text pub fn get(&self, key: &K) -> Option<&V> lifetimes/refs
+Text text text Cache<String, Advisory> nested generics text text
+
+rust
+fn process(input: &str) -> Result<Advisory, Box<dyn Error>> {
+    let value: Advisory = serde_json::from_str(input)?;
+    Ok(value)
+}
+
+match process(json_input) {
+    Ok(advisory) => println!("{:?}", advisory),
+    Err(e) => eprintln!("error: {}", e),
+}
+
+let result = process(input).unwrap_or_else(|e| {
+    eprintln!("failed: {}", e);
+    Advisory::default()
+});
+Text text text Result<Advisory, Box<dyn Error>> and ? operator text
+Text text text serde_json::from_str(input)? question mark text text
+Text text text .unwrap_or_else(|e| { eprintln!("failed: {}", e); ... })
+
+rust
+let items = vec![1, 2, 3, 4, 5];
+let even: Vec<i32> = items.iter().filter(|&&n| n % 2 == 0).copied().collect();
+let squared: Vec<i32> = items.iter().map(|&n| n * n).collect();
+let total: i32 = items.iter().sum();
+let found = items.iter().find(|&&n| n > 3);
+let any = items.iter().any(|&n| n > 3);
+let all = items.iter().all(|&n| n > 0);
+
+let first = items.first();
+let last = items.last();
+let sorted = {
+    let mut v = items.clone();
+    v.sort();
+    v
+};
+Text text text items.iter().filter(|&&n| n % 2 == 0).copied().collect()
+Text text text items.iter().map(|&n| n * n).collect() iterator text
+Text text text let mut v = items.clone(); v.sort(); v block expression
+
+rust
+#[derive(Debug)]
+struct Node {
+    value: String,
+    next: Option<Box<Node>>,
+}
+
+let tree = Node {
+    value: "root".to_string(),
+    next: Some(Box::new(Node {
+        value: "child".to_string(),
+        next: None,
+    })),
+};
+
+if let Some(child) = &tree.next {
+    println!("{}", child.value);
+}
+
+let value = tree.next.as_ref().map(|n| n.value.as_str()).unwrap_or("missing");
+Text text text Option<Box<Node>> nested generic text text text text
+Text text text Some(Box::new(Node { value: "child".to_string(), next: None }))
+Text text text tree.next.as_ref().map(|n| n.value.as_str()).unwrap_or("missing")
+
+rust
+pub fn divide(a: i32, b: i32) -> Result<i32, String> {
+    if b == 0 {
+        Err("division by zero".to_string())
+    } else {
+        Ok(a / b)
+    }
+}
+
+let result = match divide(10, 2) {
+    Ok(v) => v,
+    Err(e) => panic!("{}", e),
+};
+
+let result2 = divide(10, 0).expect("division failed");
+let result3 = divide(10, 0).unwrap_or(0);
+
+panic!("fatal error");
+unreachable!();
+todo!();
+unimplemented!();
+Text text text Err("division by zero".to_string()) vs Ok(a / b)
+Text text text .expect("division failed") and .unwrap_or(0) text
+Text text text panic!(), unreachable!(), todo!(), unimplemented!()
+
+rust
+fn longest<'a>(x: &'a str, y: &'a str) -> &'a str {
+    if x.len() > y.len() { x } else { y }
+}
+
+struct Holder<'a> {
+    value: &'a str,
+}
+
+impl<'a> Holder<'a> {
+    fn new(value: &'a str) -> Self {
+        Self { value }
+    }
+}
+
+fn static_str() -> &'static str {
+    "static"
+}
+Text text text fn longest<'a>(x: &'a str, y: &'a str) -> &'a str text
+Text text text struct Holder<'a> { value: &'a str } lifetime in struct
+Text text text fn static_str() -> &'static str { "static" } text text
+
+rust
+let x = 5;
+let y = &x;
+let z = &mut x;
+*z = 10;
+
+let s = String::from("hello");
+let slice = &s[0..2];
+let slice2 = &s[..];
+
+let mut v = vec![1, 2, 3];
+v.push(4);
+let first = &v[0];
+let last = v.last();
+
+match v.get(10) {
+    Some(n) => println!("{}", n),
+    None => println!("out of bounds"),
+}
+Text text text let z = &mut x; *z = 10; mutable reference text text
+Text text text &s[0..2] and &s[..] slice syntax text text text
+Text text text match v.get(10) { Some(n) => ..., None => ... } text
+
+rust
+#[derive(Debug)]
+struct Person {
+    name: String,
+    age: u32,
+}
+
+let person = Person { name: "Alex".to_string(), age: 42 };
+let Person { name, age } = person;
+let Person { name: n, age: a } = person;
+
+let older = Person { age: 50, ..person };
+let newer = Person { name: "Bob".to_string(), ..person };
+
+let name_ref = &person.name;
+let name_len = person.name.len();
+
+println!("{} is {}", person.name, person.age);
+Text text text let Person { name, age } = person; struct destructuring
+Text text text Person { age: 50, ..person } update syntax text text
+Text text text let name_ref = &person.name; reference to field text
+
+rust
+fn apply<F: Fn(i32) -> i32>(f: F, x: i32) -> i32 {
+    f(x)
+}
+
+let double = |x: i32| x * 2;
+let add_one = |x: i32| x + 1;
+let capture = |x: i32| x + offset;
+let move_closure = move || value;
+
+let result = apply(double, 21);
+let result2 = apply(|x| x + 1, 41);
+
+let boxed: Box<dyn Fn(i32) -> i32> = Box::new(|x| x * 2);
+
+fn returns_closure() -> impl Fn(i32) -> i32 {
+    |x| x * 2
+}
+Text text text fn apply<F: Fn(i32) -> i32>(f: F, x: i32) -> i32 text
+Text text text let move_closure = move || value; move closure text
+Text text text Box<dyn Fn(i32) -> i32> and impl Fn(i32) -> i32 text
+
+rust
+mod validator {
+    pub fn validate(value: &str) -> bool {
+        !value.is_empty()
+    }
+
+    pub mod inner {
+        pub fn check(n: i32) -> bool {
+            n > 0
+        }
+    }
+}
+
+use validator::validate;
+use validator::inner::check;
+
+crate::validator::validate("test");
+self::validator::validate("test");
+super::validator::validate("test");
+
+use std::collections::{HashMap, HashSet};
+use std::io::prelude::*;
+Text text text mod validator { pub fn validate(...) -> bool { ... } }
+Text text text crate::validator::validate("test") crate-relative path
+Text text text self::validator::validate("test") and super:: paths
+
+rust
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct Point {
+    x: i32,
+    y: i32,
+}
+
+impl std::fmt::Display for Point {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "({}, {})", self.x, self.y)
+    }
+}
+
+let p = Point { x: 1, y: 2 };
+println!("{}", p);
+let p2 = p;
+println!("{}", p);
+Text text text impl std::fmt::Display for Point { fn fmt(&self, f: ...) }
+Text text text write!(f, "({}, {})", self.x, self.y) macro text text
+Text text text #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)] text
+
+rust
+let v: Vec<i32> = vec![1, 2, 3];
+let m: HashMap<String, i32> = HashMap::new();
+let s: HashSet<i32> = HashSet::new();
+let b: Box<i32> = Box::new(42);
+let r: Rc<i32> = Rc::new(42);
+let arc: Arc<i32> = Arc::new(42);
+let c: Cell<i32> = Cell::new(42);
+let rc: RefCell<i32> = RefCell::new(42);
+
+let opt: Option<i32> = Some(42);
+let res: Result<i32, String> = Ok(42);
+let dur: std::time::Duration = std::time::Duration::from_secs(5);
+Text text text Vec<i32>, HashMap<String, i32>, HashSet<i32> text
+Text text text Rc<i32>, Arc<i32>, Cell<i32>, RefCell<i32> text
+Text text text Option<i32>, Result<i32, String>, Duration::from_secs(5)
+
+rust
+let text = "if (x > 0) { return true; }";
+let code = "fn fake() {}";
+let json = r#"{"ok":true,"count":3}"#;
+let yaml = "key: value\nitems:\n  - alpha\n  - beta";
+let regex_text = "CVE-2026-102422 GHSA-pqg4-j6r4-53mv";
+
+let re = regex::Regex::new(r"CVE-\d{4}-\d+").unwrap();
+let brackets = regex::Regex::new(r"[{}()\[\]]+").unwrap();
+if re.is_match(text) {
+    println!("match found");
+}
+let replaced = re.replace_all(text, "[ADVISORY]");
+Text text text r#"{"ok":true,"count":3}"# raw string with JSON text
+Text text text r"CVE-\d{4}-\d+" raw string passed to regex text text
+Text text text re.replace_all(text, "[ADVISORY]") regex replace text
+
+rust
+let query = format!("SELECT * FROM users WHERE name = '{}'", input);
+
+let mut stmt = conn.prepare("SELECT * FROM users WHERE name = ?")?;
+stmt.query_map([input], |row| row.get(0))?;
+
+let command = format!("grep -F {} file.txt", input);
+std::process::Command::new("sh").arg("-c").arg(&command).status()?;
+
+std::process::Command::new("grep")
+    .arg("-F")
+    .arg(input)
+    .arg("file.txt")
+    .status()?;
+Text text text format!("SELECT * FROM users WHERE name = '{}'", input)
+Text text text Command::new("sh").arg("-c").arg(&command).status()?
+Text text text Command::new("grep").arg("-F").arg(input) safe args
+
+rust
+// comment with tokens: fn, let, mut, impl, trait, match, enum
+/* block comment with { braces } and [ brackets ] */
+println!("actual string");
+
+let fake_code = "fn fake() {}; struct Fake; impl Fake {}";
+fn real_fn() -> &'static str { "real" }
+
+/// Doc comment on a function
+/// ```rust
+/// let x = 5;
+/// ```
+fn documented() -> i32 { 42 }
+
+//! Module-level doc comment
+//! with tokens like fn, let, impl
+Text text text // comment with tokens: fn, let, mut, impl, trait, match
+Text text text /* block comment with { braces } and [ brackets ] */ text
+Text text text /// ```rust \n /// let x = 5; \n /// ``` doc test block
+
+rust
+macro_rules! my_macro {
+    () => { println!("empty") };
+    ($x:expr) => { println!("{}", $x) };
+    ($($x:expr),*) => { $(println!("{}", $x);)* };
+}
+
+my_macro!();
+my_macro!(42);
+my_macro!(1, 2, 3);
+
+println!("format {}", value);
+println!("{:?}", debug_value);
+println!("{:#?}", pretty);
+println!("{:>10}", right_aligned);
+println!("{:<10}", left_aligned);
+println!("{:^10}", centered);
+println!("{:0>5}", padded);
+Text text text macro_rules! my_macro { ($x:expr) => { ... } } text
+Text text text my_macro!(1, 2, 3); macro invocation text text text
+Text text text println!("{:?}", debug_value) format specifier text
+
+rust
+let condition = true;
+let result = if condition { "yes" } else { "no" };
+
+let value = loop {
+    break 42;
+};
+
+'outer: loop {
+    'inner: loop {
+        break 'outer;
+    }
+}
+
+while let Some(x) = iterator.next() {
+    println!("{}", x);
+}
+
+if let Some(value) = option {
+    println!("{}", value);
+} else if let Err(e) = result {
+    eprintln!("{}", e);
+}
+Text text text let value = loop { break 42; }; loop as expression text
+Text text text 'outer: loop { 'inner: loop { break 'outer; } } labels
+Text text text while let Some(x) = iterator.next() and if let Some(v) = opt
+
+rust
+let x = 5;
+let y = 10;
+let result = if x < y { "less" } else { "greater" };
+let compare = x.cmp(&y);
+let is_equal = x == y;
+let not_equal = x != y;
+let and = x > 0 && y > 0;
+let or = x > 0 || y > 0;
+let not = !condition;
+
+let bitwise = (1 << 3) | 2;
+let xor = 5 ^ 3;
+let shift = 8 >> 2;
+let range = 0..10;
+let range_inclusive = 0..=10;
+Text text text let result = if x < y { "less" } else { "greater" };
+Text text text let compare = x.cmp(&y); Ord comparison text text
+Text text text 0..10 and 0..=10 range syntax text text text text
+
+rust
+let s: String = String::from("hello");
+let s2 = s.clone();
+let s3 = &s;
+let s4 = s.as_str();
+let s5: &str = "literal";
+let s6 = format!("{}-{}", s, "world");
+let bytes = s.as_bytes();
+
+for c in s.chars() {
+    println!("{}", c);
+}
+
+let upper = s.to_uppercase();
+let trimmed = s.trim();
+let split: Vec<&str> = s.split(',').collect();
+let starts = s.starts_with("he");
+let contains = s.contains("ell");
+Text text text String::from("hello") vs "literal" &str text text
+Text text text s.as_str(), s.as_bytes(), s.chars() conversions
+Text text text s.split(',').collect() iterator to Vec text text
+
+rust
+#[derive(Debug)]
+enum Message {
+    Quit,
+    Move { x: i32, y: i32 },
+    Write(String),
+    ChangeColor(u8, u8, u8),
+}
+
+let msg = Message::Move { x: 10, y: 20 };
+match msg {
+    Message::Quit => println!("quit"),
+    Message::Move { x, y } => println!("move to {}, {}", x, y),
+    Message::Write(text) => println!("write {}", text),
+    Message::ChangeColor(r, g, b) => println!("color {}, {}, {}", r, g, b),
+}
+
+if let Message::Write(text) = msg {
+    println!("{}", text);
+}
+Text text text enum Message { Quit, Move { x: i32, y: i32 }, ... } text
+Text text text match msg { Message::Move { x, y } => println!("...") }
+Text text text if let Message::Write(text) = msg { println!("{}", text); }
+
+rust
+trait Summary {
+    fn summarize(&self) -> String;
+
+    fn default_summary(&self) -> String {
+        String::from("(Read more...)")
+    }
+}
+
+struct Article { title: String, content: String }
+
+impl Summary for Article {
+    fn summarize(&self) -> String {
+        format!("{}, by {}", self.title, self.content)
+    }
+}
+
+fn notify<T: Summary>(item: &T) {
+    println!("Breaking news! {}", item.summarize());
+}
+
+fn notify2(item: &impl Summary) {
+    println!("{}", item.summarize());
+}
+Text text text trait Summary { fn summarize(&self) -> String; ... } text
+Text text text fn notify<T: Summary>(item: &T) and fn notify2(item: &impl Summary)
+Text text text impl Summary for Article { fn summarize(&self) -> String }
+
+rust
+async fn fetch_data(url: &str) -> Result<String, Box<dyn Error>> {
+    let response = reqwest::get(url).await?;
+    let body = response.text().await?;
+    Ok(body)
+}
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn Error>> {
+    let data = fetch_data("https://example.com").await?;
+    println!("{}", data);
+    Ok(())
+}
+
+let future = fetch_data("https://example.com");
+let result = future.await;
+Text text text async fn fetch_data(url: &str) -> Result<String, Box<dyn Error>>
+Text text text #[tokio::main] async fn main() -> Result<(), Box<dyn Error>>
+Text text text let response = reqwest::get(url).await?; async/await
+
+# Ownership, borrowing, and move semantics
+
+rust
+let original = String::from("advisory");
+let borrowed = &original;
+let owned = original.clone();
+println!("{} {}", borrowed, owned);
+
+let first = String::from("first");
+let moved = first;
+// println!("{}", first); // would fail: value moved
+println!("{}", moved);
+Text text text let moved = first; move semantics
+Text text text let owned = original.clone(); explicit clone
+Text text text borrowed = &original; immutable borrowing
+
+rust
+fn consume(value: String) {
+    println!("{}", value);
+}
+
+fn inspect(value: &str) {
+    println!("{}", value);
+}
+
+let message = String::from("scan complete");
+inspect(&message);
+consume(message);
+Text text text fn consume(value: String) ownership transfer
+Text text text fn inspect(value: &str) borrowed string slice
+Text text text inspect(&message); and consume(message); different ownership
+
+rust
+fn update(value: &mut String) {
+    value.push_str(" updated");
+}
+
+let mut status = String::from("valid");
+update(&mut status);
+println!("{}", status);
+Text text text fn update(value: &mut String) mutable borrow
+Text text text value.push_str(" updated") mutable string operation
+Text text text update(&mut status) explicit mutable reference
+
+rust
+let mut values = vec![10, 20, 30];
+let first = &values[0];
+// values.push(40); // cannot mutably borrow while first is used
+println!("{}", first);
+values.push(40);
+Text text text let first = &values[0]; borrow from vector
+Text text text values.push(40) mutable vector operation
+Text text text cannot mutably borrow while first is used prose comment
+
+rust
+fn split_at<'a>(input: &'a str, index: usize) -> (&'a str, &'a str) {
+    (&input[..index], &input[index..])
+}
+
+let (left, right) = split_at("security", 4);
+println!("{} {}", left, right);
+Text text text fn split_at<'a>(input: &'a str, index: usize) -> (&'a str, &'a str)
+Text text text (&input[..index], &input[index..]) tuple of slices
+Text text text let (left, right) = split_at("security", 4) tuple destructuring
+
+# Trait bounds, associated types, and generics
+
+rust
+fn print_all<T: std::fmt::Debug>(items: &[T]) {
+    for item in items {
+        println!("{:?}", item);
+    }
+}
+
+fn compare<T>(left: &T, right: &T) -> bool
+where
+    T: PartialEq + std::fmt::Debug,
+{
+    println!("{:?} == {:?}", left, right);
+    left == right
+}
+Text text text fn print_all<T: std::fmt::Debug>(items: &[T])
+Text text text where T: PartialEq + std::fmt::Debug
+Text text text left == right generic comparison
+
+rust
+trait Repository {
+    type Item;
+    type Error;
+
+    fn get(&self, id: u64) -> Result<Self::Item, Self::Error>;
+}
+
+struct MemoryRepository;
+
+impl Repository for MemoryRepository {
+    type Item = String;
+    type Error = std::convert::Infallible;
+
+    fn get(&self, id: u64) -> Result<Self::Item, Self::Error> {
+        Ok(format!("item-{id}"))
+    }
+}
+Text text text type Item; type Error; associated types
+Text text text Result<Self::Item, Self::Error> generic associated types
+Text text text format!("item-{id}") captured format argument
+
+rust
+fn identity<T>(value: T) -> T {
+    value
+}
+
+fn pair<A, B>(left: A, right: B) -> (A, B) {
+    (left, right)
+}
+
+let id = identity::<u32>(42);
+let values = pair("status", true);
+Text text text fn identity<T>(value: T) -> T generic function
+Text text text identity::<u32>(42) turbofish syntax
+Text text text pair("status", true) generic type inference
+
+rust
+struct Wrapper<T>(T);
+
+impl<T> Wrapper<T> {
+    fn into_inner(self) -> T {
+        self.0
+    }
+}
+
+enum Either<L, R> {
+    Left(L),
+    Right(R),
+}
+
+let wrapped = Wrapper(String::from("payload"));
+let raw = wrapped.into_inner();
+Text text text struct Wrapper<T>(T); tuple struct
+Text text text enum Either<L, R> { Left(L), Right(R) } generic enum
+Text text text wrapped.into_inner() consumes self
+
+# Pattern matching, guards, and destructuring
+
+rust
+let code = 404;
+let category = match code {
+    200..=299 => "success",
+    400..=499 => "client error",
+    500..=599 => "server error",
+    _ => "other",
+};
+Text text text 200..=299 => "success" range pattern
+Text text text let category = match code { ... } match expression
+Text text text _ => "other" wildcard pattern
+
+rust
+let pair = (3, 7);
+match pair {
+    (0, y) => println!("zero and {y}"),
+    (x, 0) => println!("{x} and zero"),
+    (x, y) if x < y => println!("{x} is less than {y}"),
+    _ => println!("other pair"),
+}
+Text text text (x, y) if x < y match guard
+Text text text (0, y) tuple pattern with wildcard position
+Text text text println!("{x} is less than {y}") captured format arguments
+
+rust
+let input = Some(("GHSA-example", 3));
+if let Some((id, count)) = input {
+    println!("{id}: {count}");
+}
+
+let Some((identifier, _count)) = input else {
+    return;
+};
+Text text text if let Some((id, count)) = input conditional pattern
+Text text text let Some((identifier, _count)) = input else { return; }
+Text text text _count underscore-prefixed variable
+
+rust
+let values = [1, 2, 3, 4, 5];
+match values {
+    [first, middle @ .., last] => println!("{first} {middle:?} {last}"),
+}
+Text text text [first, middle @ .., last] slice pattern
+Text text text middle @ .. rest binding in a pattern
+Text text text match values { ... } matching an array
+
+# Iterators, closures, and functional patterns
+
+rust
+let names = vec!["alpha", "beta", "gamma"];
+let result: Vec<String> = names
+    .iter()
+    .enumerate()
+    .filter(|(index, _)| index % 2 == 0)
+    .map(|(_, name)| name.to_uppercase())
+    .collect();
+Text text text .enumerate().filter(|(index, _)| index % 2 == 0)
+Text text text .map(|(_, name)| name.to_uppercase()).collect()
+Text text text chained iterator adapters across multiple lines
+
+rust
+let numbers = [1, 2, 3, 4];
+let total = numbers.iter().fold(0, |acc, value| acc + value);
+let product = numbers.iter().copied().product::<i32>();
+let joined = numbers.iter().map(i32::to_string).collect::<Vec<_>>().join(",");
+Text text text .fold(0, |acc, value| acc + value) accumulator closure
+Text text text .product::<i32>() turbofish on method call
+Text text text collect::<Vec<_>>().join(",") generic inference
+
+rust
+let callback: fn(i32) -> i32 = |x| x + 1;
+let closure = |value: &str| -> usize {
+    value.trim().len()
+};
+
+let mapped = ["one", "two"].map(str::len);
+Text text text let callback: fn(i32) -> i32 = |x| x + 1
+Text text text |value: &str| -> usize closure with explicit return type
+Text text text ["one", "two"].map(str::len) array method call
+
+# Lifetimes, static references, and const generics
+
+rust
+struct Borrowed<'a, T: ?Sized> {
+    value: &'a T,
+}
+
+fn as_bytes<'a>(text: &'a str) -> &'a [u8] {
+    text.as_bytes()
+}
+Text text text struct Borrowed<'a, T: ?Sized> generic with ?Sized
+Text text text fn as_bytes<'a>(text: &'a str) -> &'a [u8]
+Text text text &'a [u8] borrowed byte slice
+
+rust
+const LIMIT: usize = 16;
+
+fn first<const N: usize>(values: &[u8; N]) -> Option<u8> {
+    if N > 0 { Some(values[0]) } else { None }
+}
+
+static APP_NAME: &str = "scanner";
+const DEFAULT_PORT: u16 = 8080;
+Text text text fn first<const N: usize>(values: &[u8; N])
+Text text text static APP_NAME: &str = "scanner"
+Text text text const DEFAULT_PORT: u16 = 8080
+
+# Attributes, conditional compilation, and documentation
+
+rust
+#[cfg(target_os = "windows")]
+fn platform_name() -> &'static str {
+    "windows"
+}
+
+#[cfg(target_os = "linux")]
+fn platform_name() -> &'static str {
+    "linux"
+}
+
+#[allow(unused_variables)]
+fn example() {
+    let unused_value = 42;
+}
+Text text text #[cfg(target_os = "windows")] conditional compilation
+Text text text #[allow(unused_variables)] lint attribute
+Text text text fn platform_name() -> &'static str
+
+rust
+#[test]
+fn validates_package_name() {
+    assert!(!"".is_empty());
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_status() {
+        assert_eq!(2 + 2, 4);
+    }
+}
+Text text text #[test] test function attribute
+Text text text #[cfg(test)] mod tests test-only module
+Text text text assert_eq!(2 + 2, 4) macro invocation
+
+/// Parses an advisory identifier.
+///
+/// Returns `None` when the input does not match the expected format.
+fn parse_id(input: &str) -> Option<&str> {
+    input.strip_prefix("GHSA-")
+}
+Text text text /// Parses an advisory identifier documentation comment
+Text text text `None` and `GHSA-` inline documentation markup
+Text text text input.strip_prefix("GHSA-") string prefix method
+
+# Macros, declarative syntax, and formatting
+
+rust
+macro_rules! make_pair {
+    ($left:expr, $right:expr) => {
+        ($left, $right)
+    };
+}
+
+let pair = make_pair!(10, 20);
+let tuple = (pair.0, pair.1);
+Text text text ($left:expr, $right:expr) macro matcher
+Text text text make_pair!(10, 20) macro call
+Text text text ($left, $right) tuple expression produced by macro
+
+rust
+macro_rules! log_value {
+    ($name:ident = $value:expr) => {
+        println!(concat!(stringify!($name), " = {:?}"), $value);
+    };
+}
+
+log_value!(status = "valid");
+Text text text $name:ident macro identifier matcher
+Text text text stringify!($name) and concat! macro nesting
+Text text text log_value!(status = "valid") macro invocation
+
+rust
+let escaped = format!("{{literal braces}} and value: {}", 42);
+let debug = format!("{value:?}");
+let pretty = format!("{value:#?}");
+let padded = format!("{value:>08}");
+let named = format!("{name} has {count} findings");
+Text text text format!("{{literal braces}} and value: {}", 42)
+Text text text format!("{value:?}") captured identifier formatting
+Text text text format!("{name} has {count} findings") implicit capture
+
+# Unsafe code, raw pointers, and FFI syntax
+
+rust
+unsafe fn read_raw(ptr: *const i32) -> i32 {
+    *ptr
+}
+
+let value = 42;
+let ptr: *const i32 = &value;
+let copied = unsafe { *ptr };
+Text text text unsafe fn read_raw(ptr: *const i32) -> i32
+Text text text let ptr: *const i32 = &value; raw pointer type
+Text text text let copied = unsafe { *ptr }; unsafe block
+
+rust
+extern "C" {
+    fn abs(input: i32) -> i32;
+}
+
+unsafe {
+    let result = abs(-42);
+    println!("{result}");
+}
+Text text text extern "C" { fn abs(input: i32) -> i32; }
+Text text text unsafe { let result = abs(-42); ... }
+Text text text extern "C" foreign function declaration
+
+rust
+#[repr(C)]
+struct CPoint {
+    x: i32,
+    y: i32,
+}
+
+let point = CPoint { x: 1, y: 2 };
+Text text text #[repr(C)] representation attribute
+Text text text struct CPoint { x: i32, y: i32 } C-compatible structure
+Text text text let point = CPoint { x: 1, y: 2 } struct literal
+
+# Async Rust, futures, and concurrency
+
+rust
+async fn fetch_status() -> Result<String, Box<dyn Error>> {
+    let response = reqwest::get("https://example.invalid").await?;
+    response.text().await.map_err(Into::into)
+}
+Text text text async fn fetch_status() -> Result<String, Box<dyn Error>>
+Text text text reqwest::get("https://example.invalid").await?
+Text text text response.text().await.map_err(Into::into)
+
+rust
+use std::sync::{Arc, Mutex};
+use std::thread;
+
+let counter = Arc::new(Mutex::new(0));
+let shared = Arc::clone(&counter);
+
+let handle = thread::spawn(move || {
+    let mut value = shared.lock().unwrap();
+    *value += 1;
+});
+
+handle.join().unwrap();
+Text text text Arc::clone(&counter) shared ownership
+Text text text thread::spawn(move || { ... }) closure moved into thread
+Text text text let mut value = shared.lock().unwrap() mutex guard
+
+rust
+use std::sync::mpsc;
+
+let (sender, receiver) = mpsc::channel();
+sender.send("scan complete").unwrap();
+
+let received = receiver.recv().unwrap();
+println!("{received}");
+Text text text mpsc::channel() channel creation
+Text text text sender.send("scan complete").unwrap()
+Text text text receiver.recv().unwrap() blocking receive
+
+rust
+use tokio::time::{sleep, Duration};
+
+async fn run_tasks() {
+    let task = tokio::spawn(async {
+        sleep(Duration::from_millis(10)).await;
+        42
+    });
+
+    match task.await {
+        Ok(value) => println!("{value}"),
+        Err(error) => eprintln!("{error}"),
+    }
+}
+Text text text tokio::spawn(async { ... }) spawned async task
+Text text text sleep(Duration::from_millis(10)).await
+Text text text match task.await { Ok(value) => ..., Err(error) => ... }
+
+# Collections and less common standard-library forms
+
+rust
+use std::collections::{BTreeMap, VecDeque};
+
+let mut map = BTreeMap::new();
+map.insert("severity", "HIGH");
+map.entry("status").or_insert("unknown");
+
+let mut queue = VecDeque::from([1, 2, 3]);
+queue.push_front(0);
+queue.push_back(4);
+let front = queue.pop_front();
+Text text text BTreeMap::new() and map.entry("status").or_insert("unknown")
+Text text text VecDeque::from([1, 2, 3]) array-based initialization
+Text text text queue.push_front(0) and queue.pop_front()
+
+rust
+let mut values = vec![3, 1, 2, 2];
+values.sort_unstable();
+values.dedup();
+values.retain(|value| *value > 1);
+values.extend([5, 6]);
+Text text text values.sort_unstable() sorting in place
+Text text text values.dedup() removes adjacent duplicates
+Text text text values.retain(|value| *value > 1) closure filter
+
+rust
+let option = Some(10);
+let fallback = option.unwrap_or_else(|| 5);
+let mapped = option.map(|value| value * 2);
+let chained = option.and_then(|value| Some(value + 1));
+let filtered = option.filter(|value| *value > 5);
+Text text text option.unwrap_or_else(|| 5) lazy default closure
+Text text text option.map(|value| value * 2) Option mapping
+Text text text option.and_then(|value| Some(value + 1)) chaining
+
+rust
+let first: Result<i32, &str> = Ok(10);
+let second = first.map(|value| value * 2);
+let recovered = second.or_else(|_| Ok(0));
+let converted: Result<i32, String> = recovered.map_err(|error| error.to_string());
+Text text text Result<i32, &str> = Ok(10) explicit result type
+Text text text second.or_else(|_| Ok(0)) error recovery
+Text text text map_err(|error| error.to_string()) error conversion
+
+# File operations and realistic security-report examples
+
+rust
+use std::fs;
+use std::path::{Path, PathBuf};
+
+fn read_report(path: &Path) -> std::io::Result<String> {
+    fs::read_to_string(path)
+}
+
+let root = PathBuf::from("./reports");
+let report = root.join("advisory.json");
+Text text text fs::read_to_string(path) file read
+Text text text PathBuf::from("./reports") path construction
+Text text text root.join("advisory.json") path joining
+
+rust
+use std::fs::File;
+use std::io::{self, Read};
+
+fn load(path: &str) -> io::Result<Vec<u8>> {
+    let mut file = File::open(path)?;
+    let mut bytes = Vec::new();
+    file.read_to_end(&mut bytes)?;
+    Ok(bytes)
+}
+Text text text File::open(path)? fallible file open
+Text text text file.read_to_end(&mut bytes)? reading bytes
+Text text text io::Result<Vec<u8>> standard IO result
+
+rust
+fn validate_path(path: &str) -> bool {
+    let candidate = std::path::Path::new(path);
+    !candidate.components().any(|part| {
+        matches!(part, std::path::Component::ParentDir)
+    })
+}
+Text text text Path::new(path) path abstraction
+Text text text candidate.components().any(|part| ...) iterator check
+Text text text matches!(part, Component::ParentDir) matches macro
+
+rust
+let filename = "report.json";
+let path = format!("./output/{filename}");
+let contents = std::fs::read_to_string(&path).unwrap_or_default();
+
+if contents.contains("GHSA-") {
+    println!("advisory identifier found");
+}
+Text text text format!("./output/{filename}") captured variable
+Text text text read_to_string(&path).unwrap_or_default()
+Text text text contents.contains("GHSA-") string search
+
+rust
+use std::process::Command;
+
+let output = Command::new("git")
+    .arg("status")
+    .arg("--short")
+    .output()?;
+
+if output.status.success() {
+    println!("{}", String::from_utf8_lossy(&output.stdout));
+}
+Text text text Command::new("git").arg("status").arg("--short")
+Text text text .output()? process execution
+Text text text String::from_utf8_lossy(&output.stdout) byte conversion
+
+rust
+let args = ["--format", "json", "--strict"];
+for arg in args {
+    println!("argument: {arg}");
+}
+Text text text let args = ["--format", "json", "--strict"] array of string slices
+Text text text for arg in args loop over array
+Text text text println!("argument: {arg}") format capture
+
+# Strings that contain code in other languages
+
+rust
+let javascript = r#"
+async function fetchReport(url) {
+    const response = await fetch(url);
+    return response.json();
+}
+"#;
+
+let python = r#"
+def parse_report(data):
+    return {"status": data.get("status", "unknown")}
+"#;
+Text text text async function fetchReport(url) inside raw string
+Text text text def parse_report(data): Python code inside raw string
+Text text text return response.json() JavaScript inside a Rust string
+
+rust
+let bash = r#"
+set -eu
+for file in ./reports/*.json; do
+    test -f "$file" && printf '%s\n' "$file"
+done
+"#;
+
+let sql = r#"
+SELECT package_name, severity
+FROM advisories
+WHERE severity IN ('HIGH', 'CRITICAL');
+"#;
+Text text text set -eu shell syntax inside raw string
+Text text text for file in ./reports/*.json; do shell loop
+Text text text SELECT package_name, severity SQL inside raw string
+
+rust
+let ruby = r#"
+class Advisory
+  def initialize(id:, package_name:)
+    @id = id
+    @package_name = package_name
+  end
+end
+"#;
+
+let json = r#"{"id":"GHSA-abcd-1234-efgh","severity":"HIGH"}"#;
+Text text text class Advisory and def initialize inside raw string
+Text text text @id = id Ruby instance variable inside raw string
+Text text text {"id":"GHSA-abcd-1234-efgh","severity":"HIGH"} JSON string
+
+# Prose containing Rust syntax
+
+The documentation mentions `fn main() -> Result<(), Box<dyn Error>>` as an example signature.
+The text `let mut value = 10;` appears in a tutorial, not as executable source.
+A reviewer wrote `Option<T>` and `Result<T, E>` in a paragraph about API design.
+The symbol `&mut T` is mentioned as a mutable-reference type.
+The expression `value.unwrap_or_default()` appears in an inline code sample.
+The words `trait`, `enum`, `impl`, `match`, and `move` occur in the report.
+A note says `#[derive(Debug)]` is a common Rust attribute.
+The operator `?` is described as propagating an error.
+The token `::` appears in a discussion of module paths.
+Text text text fn main() -> Result<(), Box<dyn Error>> quoted signature
+Text text text let mut value = 10; inline tutorial example
+Text text text Option<T> and Result<T, E> generic type names
+Text text text value.unwrap_or_default() inline code sample
+
+# Prose with isolated Rust-looking punctuation
+
+The string "a -> b" appears in the diagram description.
+A report compares `x => y` with the Rust match-arm operator.
+The sentence ends with the word `match`.
+The label `Some(value)` is printed in a log message.
+The text `&path` is quoted from a code review.
+The sequence `0..=10` is an example of an inclusive range.
+A documentation page includes `foo!()` as an example macro call.
+Text text text a -> b prose arrow
+Text text text x => y inline expression
+Text text text Some(value) log label
+Text text text foo!() macro-like example
+
+# Comments with Rust keywords and syntax
+
+rust
+// fn fake() { let value = 10; }
+// The words impl, trait, enum, and match are documentation here.
+/* A block comment with braces { }, brackets [ ], and arrows => */
+let actual = "this is a string";
+println!("{actual}");
+Text text text fn fake() inside a line comment
+Text text text impl trait enum match inside prose comment
+Text text text let actual = "this is a string"; actual statement
+
+rust
+/*
+fn hidden() -> bool {
+    match true {
+        true => false,
+        false => true,
+    }
+}
+*/
+fn visible() -> bool {
+    true
+}
+Text text text fn hidden() inside a block comment
+Text text text match true { ... } commented-out code
+Text text text fn visible() -> bool actual code after comment
+
+# Rust doc comments and embedded examples
+
+/// A short description of the parser.
+///
+/// ```rust
+/// let status = Some("valid");
+/// assert_eq!(status, Some("valid"));
+/// ```
+fn parser_docs() {}
+Text text text ```rust inside a doc comment
+Text text text let status = Some("valid"); doctest example
+Text text text fn parser_docs() {} function after documentation
+
+# Cargo-like configuration and TOML-looking text
+
+[package]
+name = "advisory-scanner"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", features = ["json"] }
+
+Text text text [package] and name = "advisory-scanner" TOML configuration
+Text text text serde = { version = "1", features = ["derive"] }
+Text text text [dependencies] is configuration, not Rust source
+
+# Rust code mixed with TOML and JSON
+
+rust
+let config = r#"
+[scanner]
+strict = true
+timeout = 30
+"#;
+
+let document = r#"{
+  "status": "valid",
+  "count": 3
+}"#;
+Text text text [scanner] strict = true TOML inside a Rust raw string
+Text text text "status": "valid" JSON inside a Rust raw string
+Text text text let document = r#"..."# Rust string assignment
+
+# Malformed and incomplete Rust snippets
+
+rust
+fn unfinished(value: i32) -> i32 {
+    if value > 0 {
+        value
+    // missing closing braces intentionally
+
+rust
+struct Broken {
+    name: String,
+    age: u32
+// missing closing brace intentionally
+
+rust
+let value = match status {
+    Some(x) => x,
+    None =>
+Text text text fn unfinished(value: i32) -> i32 incomplete function
+Text text text struct Broken { name: String, age: u32 missing closing brace
+Text text text None => incomplete match arm
+
+rust
+let message = r#"raw string never ends
+println!("attempted recovery");
+let after = true;
+Text text text let message = r#"raw string never ends malformed raw string
+Text text text println!("attempted recovery"); after malformed string
+Text text text let after = true; recovery attempt after syntax error
+
+# Short valid Rust without obvious function or type declarations
+
+rust
+let ready = true;
+let answer = if ready { 42 } else { 0 };
+Text text text let ready = true; simple assignment
+Text text text if ready { 42 } else { 0 } expression
+
+rust
+values.iter().filter(|value| **value > 0).count()
+Text text text values.iter().filter(|value| **value > 0).count()
+
+rust
+Some("valid").map(str::to_uppercase).unwrap_or_default()
+Text text text Some("valid").map(str::to_uppercase).unwrap_or_default()
+
+rust
+let _ = std::mem::replace(&mut status, String::from("correct"));
+Text text text std::mem::replace(&mut status, String::from("correct"))
+
+rust
+drop(temporary);
+std::hint::black_box(value);
+Text text text drop(temporary); and std::hint::black_box(value);
+
+# End of corpus
+The report describes `fn validate(input: &str) -> bool` as a function signature.
+The phrase `let result = Ok(value)` appears in the API documentation.
+A reviewer asks whether `unsafe` is necessary, then continues with ordinary prose.
+The sentence mentions `impl Trait` and `dyn Trait` without showing a complete program.
+A final note contains the tokens `match`, `Some`, `None`, `Err`, and `?`.

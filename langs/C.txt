@@ -1,0 +1,1305 @@
+I used that fetch(url, "POST") for detect
+text text text struct Point { int x; int y; }; text text text
+text text #include <stdio.h> and #define MAX 100 as prose text
+text text typedef unsigned long size_t; and union U { int i; }
+text text if (x < y) printf("this is text\n"); text text text
+text text for (int i = 0; i < 10; i++) { } text text text text
+text text char *s = "string"; int arr[10]; text text text text
+text text switch (x) { case 1: break; default: break; } text text
+text text while (1) { break; } and do { } while (0); text text
+text text malloc(sizeof(int)) and free(ptr); text text text text
+text text enum Color { RED, GREEN, BLUE }; text text text text text
+text text ptr->field and (*ptr).field and &value text text text
+text text goto label; label: return 0; text text text text text
+text text // comment and /* block comment */ as prose text text
+
+// real C starts here
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main(void) {
+    printf("scan started\n");
+    return 0;
+}
+Text text text #include <stdio.h> and int main(void) { ... return 0; }
+Text text text printf("scan started\n"); — \n escape в строке text
+Text text text struct Point { int x; int y; }; определение структуры
+
+c
+struct advisory {
+    char *id;
+    char *package_name;
+    char **patched_versions;
+    size_t patched_count;
+};
+
+typedef struct advisory advisory_t;
+
+advisory_t *advisory_new(const char *id, const char *pkg) {
+    advisory_t *a = malloc(sizeof(advisory_t));
+    if (a == NULL) return NULL;
+    a->id = strdup(id);
+    a->package_name = strdup(pkg);
+    a->patched_versions = NULL;
+    a->patched_count = 0;
+    return a;
+}
+
+void advisory_free(advisory_t *a) {
+    if (a == NULL) return;
+    free(a->id);
+    free(a->package_name);
+    free(a);
+}
+Text text text typedef struct advisory advisory_t; typedef text text
+Text text text a->id = strdup(id); arrow operator + function call
+Text text text if (a == NULL) return NULL; NULL check text text text
+
+c
+typedef struct validator {
+    int (*validate)(const char *value);
+    void *context;
+} validator_t;
+
+int string_validate(const char *value) {
+    return value != NULL && value[0] != '\0';
+}
+
+int int_validate(const char *value) {
+    char *endptr;
+    long v = strtol(value, &endptr, 10);
+    return *endptr == '\0';
+}
+
+validator_t v = { .validate = string_validate, .context = NULL };
+if (v.validate("test")) {
+    printf("valid\n");
+}
+Text text text int (*validate)(const char *value); function pointer
+Text text text validator_t v = { .validate = string_validate, .context = NULL };
+Text text text strtol(value, &endptr, 10) and *endptr == '\0' text
+
+c
+enum status {
+    STATUS_VALID,
+    STATUS_CORRECT,
+    STATUS_CANDIDATE
+};
+
+enum severity {
+    SEV_LOW = 1,
+    SEV_MEDIUM = 2,
+    SEV_HIGH = 3,
+    SEV_CRITICAL = 4
+};
+
+enum status s = STATUS_CANDIDATE;
+enum severity sev = SEV_HIGH;
+
+switch (sev) {
+    case SEV_HIGH:
+    case SEV_CRITICAL:
+        printf("urgent\n");
+        break;
+    case SEV_LOW:
+        printf("routine\n");
+        break;
+    default:
+        printf("inspect\n");
+        break;
+}
+Text text text enum status { STATUS_VALID, STATUS_CORRECT, STATUS_CANDIDATE };
+Text text text switch (sev) { case SEV_HIGH: case SEV_CRITICAL: ... }
+Text text text default: printf("inspect\n"); break; default case
+
+c
+char *message = "Advisory affects this package";
+char escaped[] = "quote: \" and slash: \\";
+char newline[] = "first line\nsecond line";
+char hex[] = "\x41\x42\x43";
+char octal[] = "\101\102\103";
+char single = 'a';
+char newline_char = '\n';
+char tab_char = '\t';
+char null_char = '\0';
+
+char *unclosed = "this string never ends;
+printf("recovery attempt\n");
+int after_error = 1;
+
+char multi[] = "line1\n"
+               "line2\n"
+               "line3\n";
+Text text text "quote: \" and slash: \\" escape sequences text text
+Text text text "\x41\x42\x43" hex escapes vs "\101\102\103" octal
+Text text text char multi[] = "line1\n" "line2\n" "line3\n"; concat
+
+c
+struct node {
+    char *value;
+    struct node *next;
+};
+
+struct node *node_new(const char *value) {
+    struct node *n = malloc(sizeof(struct node));
+    if (!n) return NULL;
+    n->value = strdup(value);
+    n->next = NULL;
+    return n;
+}
+
+struct node *root = node_new("root");
+root->next = node_new("child");
+
+if (root->next != NULL) {
+    printf("%s\n", root->next->value);
+}
+
+const char *val = root->next ? root->next->value : "missing";
+Text text text struct node *next; self-referential structure text text
+Text text text root->next->value chained arrow access text text text
+Text text text root->next ? root->next->value : "missing" ternary
+
+c
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define SQUARE(x) ((x) * (x))
+#define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]))
+#define UNUSED(x) (void)(x)
+
+#define VERSION "1.11.0"
+#define FIXED_VERSION "1.11.0"
+
+#ifdef DEBUG
+    #define LOG(msg) fprintf(stderr, "%s\n", msg)
+#else
+    #define LOG(msg) ((void)0)
+#endif
+
+#ifndef MAX_RETRIES
+    #define MAX_RETRIES 3
+#endif
+
+#undef MAX_RETRIES
+Text text text #define MAX(a, b) ((a) > (b) ? (a) : (b)) macro text
+Text text text #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]))
+Text text text #ifdef DEBUG ... #else ... #endif conditional compile
+
+c
+int x = 42;
+int *p = &x;
+int **pp = &p;
+int arr[5] = {1, 2, 3, 4, 5};
+int *arr_ptr = arr;
+int val = arr[2];
+int val2 = *(arr + 2);
+int val3 = *p;
+int val4 = **pp;
+
+const int *pc = &x;
+int *const cp = &x;
+const int *const cpc = &x;
+
+sizeof(int);
+sizeof(x);
+sizeof(arr);
+sizeof(arr) / sizeof(arr[0]);
+Text text text int *p = &x; and int **pp = &p; pointer levels text
+Text text text arr[2] vs *(arr + 2) equivalent access text text
+Text text text const int *pc vs int *const cp vs const int *const cpc
+
+c
+typedef struct {
+    int x;
+    int y;
+} point_t;
+
+point_t p1 = { .x = 1, .y = 2 };
+point_t p2 = { 1, 2 };
+point_t arr2[] = { {1, 2}, {3, 4} };
+
+typedef union {
+    int i;
+    float f;
+    char bytes[4];
+} value_t;
+
+value_t v;
+v.i = 42;
+printf("%f\n", v.f);
+printf("%d %d %d %d\n", v.bytes[0], v.bytes[1], v.bytes[2], v.bytes[3]);
+Text text text typedef struct { int x; int y; } point_t; anonymous
+Text text text point_t p1 = { .x = 1, .y = 2 }; designated init
+Text text text typedef union { int i; float f; char bytes[4]; } value_t;
+
+c
+const char *text = "if (x > 0) return 1;";
+const char *code = "int fake(void) { return 0; }";
+const char *json = "{\"ok\":true,\"count\":3}";
+const char *yaml = "key: value\nitems:\n  - alpha\n  - beta";
+const char *regex_text = "CVE-2026-102422 GHSA-pqg4-j6r4-53mv";
+
+#include <regex.h>
+regex_t regex;
+regcomp(&regex, "CVE-[0-9]{4}-[0-9]+", REG_EXTENDED);
+int match = regexec(&regex, text, 0, NULL, 0);
+regfree(&regex);
+Text text text "int fake(void) { return 0; }" string text text text
+Text text text "{\"ok\":true,\"count\":3}" escaped JSON text text
+Text text text regcomp(&regex, "CVE-[0-9]{4}-[0-9]+", REG_EXTENDED)
+
+c
+char query[256];
+snprintf(query, sizeof(query), "SELECT * FROM users WHERE name = '%s'", input);
+
+sqlite3_stmt *stmt;
+sqlite3_prepare_v2(db, "SELECT * FROM users WHERE name = ?", -1, &stmt, NULL);
+sqlite3_bind_text(stmt, 1, input, -1, SQLITE_TRANSIENT);
+
+char command[512];
+snprintf(command, sizeof(command), "grep -F %s file.txt", input);
+system(command);
+
+execlp("grep", "grep", "-F", input, "file.txt", NULL);
+Text text text snprintf(query, sizeof(query), "SELECT * FROM users WHERE name = '%s'", input)
+Text text text sqlite3_bind_text(stmt, 1, input, -1, SQLITE_TRANSIENT)
+Text text text system(command) vs execlp("grep", "grep", "-F", input, ...)
+
+c
+FILE *f = fopen("file.txt", "r");
+if (f == NULL) {
+    perror("fopen");
+    return 1;
+}
+
+char line[256];
+while (fgets(line, sizeof(line), f) != NULL) {
+    printf("%s", line);
+}
+fclose(f);
+
+FILE *out = fopen("out.txt", "w");
+if (out) {
+    fprintf(out, "done\n");
+    fclose(out);
+}
+
+size_t written = fwrite(data, 1, sizeof(data), out);
+Text text text while (fgets(line, sizeof(line), f) != NULL) text text
+Text text text fprintf(out, "done\n"); fclose(out); file I/O text
+Text text text fwrite(data, 1, sizeof(data), out) binary write
+
+c
+char *safe_copy(char *dst, size_t dst_size, const char *src) {
+    if (dst == NULL || src == NULL || dst_size == 0) return NULL;
+    strncpy(dst, src, dst_size - 1);
+    dst[dst_size - 1] = '\0';
+    return dst;
+}
+
+char buf[64];
+strcpy(buf, input);
+strncpy(buf, input, sizeof(buf));
+snprintf(buf, sizeof(buf), "%s", input);
+
+char *dup = strdup(input);
+char *tok = strtok(input, ",");
+while (tok != NULL) {
+    printf("%s\n", tok);
+    tok = strtok(NULL, ",");
+}
+Text text text strncpy(dst, src, dst_size - 1); dst[dst_size - 1] = '\0';
+Text text text strcpy(buf, input); unsafe vs snprintf(buf, sizeof(buf), ...)
+Text text text strtok(input, ",") and strtok(NULL, ",") text text
+
+c
+#include <stdint.h>
+#include <stdbool.h>
+
+int8_t i8 = -1;
+uint8_t u8 = 255;
+int16_t i16 = -32768;
+uint16_t u16 = 65535;
+int32_t i32 = -2147483648;
+uint32_t u32 = 4294967295;
+int64_t i64 = -9223372036854775807LL;
+uint64_t u64 = 18446744073709551615ULL;
+
+size_t size = sizeof(int);
+ptrdiff_t diff = &arr[5] - &arr[0];
+bool flag = true;
+
+intmax_t imax = INTMAX_MAX;
+uintmax_t umax = UINTMAX_MAX;
+Text text text int8_t i8 = -1; uint8_t u8 = 255; fixed-width types
+Text text text int64_t i64 = -9223372036854775807LL; LL suffix
+Text text text size_t size = sizeof(int); and ptrdiff_t diff = ...
+
+c
+// comment with tokens: int, char, struct, return, if, else
+/* block comment with { braces } and [ brackets ] */
+printf("actual string\n");
+
+const char *fake_code = "int fake(void) { return 0; }";
+int real_fn(void) { return 0; }
+
+/*
+ * Multi-line comment with code-like content:
+ * int main() { return 0; }
+ * struct Foo { int x; };
+ */
+
+//! Not a Rust doc comment
+/// Not a doc comment either
+Text text text // comment with tokens: int, char, struct, return, if, else
+Text text text /* block comment with { braces } and [ brackets ] */ text
+Text text text const char *fake_code = "int fake(void) { return 0; }"; text
+
+c
+int x = 5;
+int y = 10;
+int result = (x < y) ? x : y;
+int max = x > y ? x : y;
+int cmp = (x > y) - (x < y);
+int and_result = x > 0 && y > 0;
+int or_result = x > 0 || y > 0;
+int not_result = !x;
+
+int bitwise = (1 << 3) | 2;
+int xor_result = 5 ^ 3;
+int shift_right = 8 >> 2;
+int invert = ~1;
+
+int div = x / y;
+int mod = x % y;
+int multi = x * y;
+Text text text int result = (x < y) ? x : y; ternary text text text
+Text text text (x > y) - (x < y) comparison trick returning -1/0/1
+Text text text (1 << 3) | 2; 5 ^ 3; 8 >> 2; ~1; bitwise ops
+
+c
+for (int i = 0; i < 10; i++) {
+    printf("%d\n", i);
+}
+
+int i = 0;
+while (i < 10) {
+    printf("%d\n", i);
+    i++;
+}
+
+do {
+    printf("%d\n", i);
+    i++;
+} while (i < 10);
+
+for (int i = 0, j = 10; i < j; i++, j--) {
+    printf("%d %d\n", i, j);
+}
+Text text text for (int i = 0; i < 10; i++) { printf("%d\n", i); }
+Text text text do { ... } while (i < 10); do-while text text text
+Text text text for (int i = 0, j = 10; i < j; i++, j--) multi-var
+
+c
+typedef struct {
+    int width;
+    int height;
+} dimensions_t;
+
+int area(dimensions_t d) {
+    return d.width * d.height;
+}
+
+int area_ptr(const dimensions_t *d) {
+    return d->width * d->height;
+}
+
+int area_safe(const dimensions_t *d) {
+    if (d == NULL) return 0;
+    return d->width * d->height;
+}
+
+dimensions_t dim = { .width = 10, .height = 20 };
+printf("%d\n", area(dim));
+printf("%d\n", area_ptr(&dim));
+Text text text int area(dimensions_t d) vs int area_ptr(const dimensions_t *d)
+Text text text return d->width * d->height; arrow vs .width * .height
+Text text text if (d == NULL) return 0; null check before deref
+
+c
+const char *text = "if (x > 0) return 1;";
+const char *code = "int fake(void) { return 0; }";
+const char *regex_text = "CVE-2026-102422 GHSA-pqg4-j6r4-53mv";
+
+#include <ctype.h>
+int count = 0;
+for (const char *p = regex_text; *p; p++) {
+    if (isdigit((unsigned char)*p)) count++;
+}
+
+char upper[64];
+for (int i = 0; text[i] && i < 63; i++) {
+    upper[i] = toupper((unsigned char)text[i]);
+}
+
+char *found = strstr(text, "if");
+char *found2 = strchr(text, 'x');
+int cmp = strcmp(text, code);
+int ncmp = strncmp(text, code, 5);
+Text text text for (const char *p = regex_text; *p; p++) pointer loop
+Text text text isdigit((unsigned char)*p) and toupper((unsigned char)...)
+Text text text strstr(text, "if") vs strchr(text, 'x') char vs string
+
+c
+const char *fake_code = "int fake(void) { return 0; }";
+int real_fn(void) { return 0; }
+const char *multi = "line1\n"
+                    "line2\n"
+                    "line3\n";
+
+char buffer[256];
+snprintf(buffer, sizeof(buffer), "value: %d, string: %s", value, str);
+Text text text "int fake(void) { return 0; }" string text text text
+Text text text "line1\n" "line2\n" "line3\n" string concatenation
+Text text text snprintf(buffer, sizeof(buffer), "value: %d, string: %s", ...)
+
+c
+// tokens: int char struct return if else while for switch case
+// break continue goto sizeof typedef union enum static const
+
+printf("real code\n");
+
+const char *fake = "int char struct return if else while for";
+int real_var = 42;
+Text text text // tokens: int char struct return if else while for switch case
+Text text text // break continue goto sizeof typedef union enum static const
+Text text text const char *fake = "int char struct return if else while for"
+
+# Additional C cases: storage classes, qualifiers, linkage and declarations
+static unsigned int request_count = 0;
+extern const char *application_version;
+register int local_counter = 0;
+volatile int device_status = 0;
+_Atomic int shared_count = 0;
+
+inline int square(int value) {
+    return value * value;
+}
+
+static inline int clamp(int value, int low, int high) {
+    return value < low ? low : (value > high ? high : value);
+}
+Text text text static unsigned int request_count = 0; storage class
+Text text text volatile int device_status = 0; and _Atomic int shared_count = 0
+Text text text static inline int clamp(int value, int low, int high)
+
+c
+// C11 designated initializers and compound literals
+typedef struct {
+    int code;
+    const char *message;
+} error_t;
+
+error_t errors[] = {
+    [0] = { .code = 0, .message = "ok" },
+    [1] = { .code = 1, .message = "invalid input" },
+    [2] = { .code = 2, .message = "not found" }
+};
+
+error_t current = (error_t){ .code = 3, .message = "unknown" };
+int values[] = (int[]){ 10, 20, 30 };
+Text text text error_t current = (error_t){ .code = 3, .message = "unknown" };
+Text text text [1] = { .code = 1, .message = "invalid input" } designated initializer
+Text text text int values[] = (int[]){ 10, 20, 30 }; compound literal
+
+c
+// Flexible array member
+typedef struct {
+    size_t length;
+    unsigned char data[];
+} packet_t;
+
+packet_t *packet_new(size_t length) {
+    packet_t *packet = malloc(sizeof(*packet) + length);
+    if (packet == NULL) return NULL;
+    packet->length = length;
+    memset(packet->data, 0, length);
+    return packet;
+}
+Text text text unsigned char data[]; flexible array member
+Text text text malloc(sizeof(*packet) + length) allocation size
+
+c
+// Bit fields and alignment
+struct flags {
+    unsigned int enabled : 1;
+    unsigned int mode : 3;
+    unsigned int reserved : 4;
+};
+
+struct flags current_flags = { .enabled = 1, .mode = 3, .reserved = 0 };
+_Alignas(16) unsigned char aligned_buffer[64];
+size_t alignment = _Alignof(struct flags);
+Text text text unsigned int enabled : 1; bit field
+Text text text _Alignas(16) unsigned char aligned_buffer[64];
+Text text text _Alignof(struct flags) alignment operator
+
+c
+// Function pointer declarations and callbacks
+typedef int (*compare_fn)(const void *, const void *);
+
+int compare_ints(const void *left, const void *right) {
+    int a = *(const int *)left;
+    int b = *(const int *)right;
+    return (a > b) - (a < b);
+}
+
+int values[] = { 8, 3, 5, 1 };
+qsort(values, sizeof(values) / sizeof(values[0]), sizeof(values[0]), compare_ints);
+
+compare_fn comparator = compare_ints;
+int order = comparator(&values[0], &values[1]);
+Text text text typedef int (*compare_fn)(const void *, const void *);
+Text text text qsort(values, sizeof(values) / sizeof(values[0]), sizeof(values[0]), compare_ints);
+Text text text int order = comparator(&values[0], &values[1]);
+
+c
+// Variadic functions and va_list
+#include <stdarg.h>
+
+int sum_values(int count, ...) {
+    va_list args;
+    va_start(args, count);
+    int total = 0;
+    for (int i = 0; i < count; i++) {
+        total += va_arg(args, int);
+    }
+    va_end(args);
+    return total;
+}
+
+int total = sum_values(4, 10, 20, 30, 40);
+Text text text va_list args; va_start(args, count); variadic arguments
+Text text text total += va_arg(args, int); and va_end(args)
+
+c
+// Generic selection and static assertions
+#include <assert.h>
+
+#define TYPE_NAME(x) _Generic((x), \
+    int: "int", \
+    long: "long", \
+    double: "double", \
+    default: "other")
+
+_Static_assert(sizeof(int) >= 2, "int is too small");
+const char *type_name = TYPE_NAME(42);
+assert(type_name != NULL);
+Text text text _Generic((x), int: "int", long: "long", default: "other")
+Text text text _Static_assert(sizeof(int) >= 2, "int is too small");
+
+c
+// Atomics and memory ordering
+#include <stdatomic.h>
+#include <stdbool.h>
+
+atomic_int completed = 0;
+atomic_store_explicit(&completed, 1, memory_order_release);
+bool done = atomic_load_explicit(&completed, memory_order_acquire);
+int old_value = atomic_fetch_add_explicit(&completed, 1, memory_order_relaxed);
+Text text text atomic_store_explicit(&completed, 1, memory_order_release);
+Text text text memory_order_acquire and memory_order_relaxed
+
+c
+// Threads and mutexes
+#include <threads.h>
+
+mtx_t lock;
+int protected_value = 0;
+
+int worker(void *arg) {
+    mtx_lock(&lock);
+    protected_value++;
+    mtx_unlock(&lock);
+    return 0;
+}
+
+thrd_t thread;
+thrd_create(&thread, worker, NULL);
+thrd_join(thread, NULL);
+Text text text mtx_lock(&lock); protected_value++; mtx_unlock(&lock);
+Text text text thrd_create(&thread, worker, NULL); and thrd_join
+
+c
+// Signal handlers and setjmp/longjmp
+#include <signal.h>
+#include <setjmp.h>
+
+static jmp_buf jump_target;
+
+void handle_signal(int signal_number) {
+    (void)signal_number;
+    longjmp(jump_target, 1);
+}
+
+if (setjmp(jump_target) == 0) {
+    signal(SIGINT, handle_signal);
+}
+Text text text static jmp_buf jump_target; setjmp and longjmp
+Text text text signal(SIGINT, handle_signal); signal handler registration
+
+c
+// Bit operations, masks and integer promotions
+#include <stdint.h>
+
+uint32_t flags = UINT32_C(0xA500);
+flags |= UINT32_C(1) << 4;
+flags &= ~(UINT32_C(1) << 7);
+flags ^= UINT32_C(0xFF);
+int enabled = (flags & (UINT32_C(1) << 4)) != 0;
+uint32_t low_byte = flags & UINT32_C(0xFF);
+Text text text UINT32_C(0xA500) and UINT32_C(1) << 4
+Text text text flags &= ~(UINT32_C(1) << 7); bit mask clearing
+
+c
+// Pointer arithmetic and multi-dimensional arrays
+int matrix[3][4] = {
+    { 1, 2, 3, 4 },
+    { 5, 6, 7, 8 },
+    { 9, 10, 11, 12 }
+};
+
+int (*row_ptr)[4] = matrix;
+int first = *(*(matrix + 1) + 2);
+int second = matrix[1][2];
+int (*matrix_ptr)[3][4] = &matrix;
+Text text text int (*row_ptr)[4] = matrix; pointer to array
+Text text text *(*(matrix + 1) + 2) vs matrix[1][2]
+Text text text int (*matrix_ptr)[3][4] = &matrix;
+
+c
+// Pointer to function returning pointer
+char *(*select_message(int code))(void) {
+    static char ok[] = "ok";
+    static char error[] = "error";
+    return code == 0 ? (char *(*)(void))NULL : (char *(*)(void))NULL;
+}
+
+typedef const char *(*message_fn)(int);
+const char *message_for(int code) {
+    return code == 0 ? "ok" : "error";
+}
+message_fn fn = message_for;
+const char *message = fn(0);
+Text text text typedef const char *(*message_fn)(int); complex function pointer
+Text text text const char *message = fn(0); callback invocation
+
+c
+// C strings that contain code in other languages
+const char *python = "def fake(): return 'not Python code'";
+const char *javascript = "async function run() { await fetch(url); }";
+const char *rust = "fn main() { println!(\"hello\"); }";
+const char *sql = "SELECT id FROM advisories WHERE severity = 'high'";
+const char *shell = "grep -E 'CVE-[0-9]{4}-[0-9]+' ./data/*.txt";
+Text text text const char *python = "def fake(): return 'not Python code'";
+Text text text const char *javascript = "async function run() { await fetch(url); }"
+Text text text const char *rust = "fn main() { println!(\"hello\"); }"
+
+c
+// Multiline comments with realistic prose and code examples
+/*
+The following example is documentation, not executable code:
+    int main(void) {
+        printf("example");
+        return 0;
+    }
+The actual implementation appears below.
+*/
+int actual_status(void) {
+    return 1;
+}
+Text text text The following example is documentation, not executable code:
+Text text text int main(void) { printf("example"); return 0; } inside comment
+Text text text int actual_status(void) { return 1; }
+
+c
+// Include guards and nested conditional compilation
+#ifndef ADVISORY_H
+#define ADVISORY_H
+
+#if defined(_WIN32)
+    #define PATH_SEPARATOR '\\'
+#elif defined(__linux__) || defined(__APPLE__)
+    #define PATH_SEPARATOR '/'
+#else
+    #define PATH_SEPARATOR '?'
+#endif
+
+typedef struct advisory advisory_t;
+int advisory_validate(const advisory_t *item);
+
+#endif /* ADVISORY_H */
+Text text text #ifndef ADVISORY_H and #define ADVISORY_H
+Text text text #elif defined(__linux__) || defined(__APPLE__)
+Text text text int advisory_validate(const advisory_t *item);
+
+c
+// Preprocessor token pasting and stringification
+#define JOIN(a, b) a ## b
+#define STRINGIFY(x) #x
+#define DECLARE_COUNTER(name) int JOIN(name, _count) = 0
+
+DECLARE_COUNTER(word);
+const char *expression = STRINGIFY(a + b * c);
+Text text text #define JOIN(a, b) a ## b token pasting
+Text text text #define STRINGIFY(x) #x stringification
+Text text text DECLARE_COUNTER(word); macro invocation
+
+c
+// C99 variable-length arrays and restrict pointers
+void copy_values(size_t n, int dst[restrict n], const int src[restrict n]) {
+    for (size_t i = 0; i < n; i++) {
+        dst[i] = src[i];
+    }
+}
+
+void process_rows(int rows, int cols, int data[rows][cols]) {
+    for (int r = 0; r < rows; r++) {
+        for (int c = 0; c < cols; c++) {
+            data[r][c] *= 2;
+        }
+    }
+}
+Text text text int dst[restrict n] and const int src[restrict n]
+Text text text int data[rows][cols] variable-length array parameter
+
+c
+// const correctness and pointer qualifiers
+void inspect(const char *input) {
+    const char *p = input;
+    char buffer[32] = { 0 };
+    char *const fixed_ptr = buffer;
+    const char *const fixed_readonly = input;
+    (void)p;
+    (void)fixed_ptr;
+    (void)fixed_readonly;
+}
+Text text text char *const fixed_ptr = buffer;
+Text text text const char *const fixed_readonly = input;
+
+c
+// Memory allocation, realloc and cleanup paths
+int *allocate_values(size_t count) {
+    int *values = calloc(count, sizeof(*values));
+    if (values == NULL) return NULL;
+
+    int *larger = realloc(values, count * 2 * sizeof(*values));
+    if (larger == NULL) {
+        free(values);
+        return NULL;
+    }
+
+    return larger;
+}
+Text text text int *larger = realloc(values, count * 2 * sizeof(*values));
+Text text text if (larger == NULL) { free(values); return NULL; }
+
+c
+// Flexible error handling with errno
+#include <errno.h>
+
+errno = 0;
+char *end = NULL;
+long parsed = strtol(input, &end, 10);
+if (errno == ERANGE) {
+    perror("strtol");
+} else if (end == input || *end != '\0') {
+    fprintf(stderr, "invalid integer: %s\n", input);
+}
+Text text text errno = ERANGE and end == input
+Text text text strtol(input, &end, 10); error handling with errno
+
+c
+// File descriptors and POSIX APIs
+#include <unistd.h>
+#include <fcntl.h>
+
+int fd = open("data.bin", O_RDONLY);
+if (fd >= 0) {
+    char buffer[128];
+    ssize_t bytes_read = read(fd, buffer, sizeof(buffer));
+    if (bytes_read > 0) {
+        write(STDOUT_FILENO, buffer, (size_t)bytes_read);
+    }
+    close(fd);
+}
+Text text text open("data.bin", O_RDONLY) and read(fd, buffer, sizeof(buffer))
+Text text text write(STDOUT_FILENO, buffer, (size_t)bytes_read)
+
+c
+// Socket-related declarations and calls
+#include <sys/types.h>
+#include <sys/socket.h>
+#include <netinet/in.h>
+
+int sock = socket(AF_INET, SOCK_STREAM, 0);
+struct sockaddr_in address = { 0 };
+address.sin_family = AF_INET;
+address.sin_port = htons(8080);
+int result = bind(sock, (struct sockaddr *)&address, sizeof(address));
+Text text text socket(AF_INET, SOCK_STREAM, 0)
+Text text text bind(sock, (struct sockaddr *)&address, sizeof(address))
+
+c
+// Memory mapping and protection flags
+#include <sys/mman.h>
+
+void *mapping = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE, fd, 0);
+if (mapping != MAP_FAILED) {
+    memset(mapping, 0, 4096);
+    munmap(mapping, 4096);
+}
+Text text text mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE, fd, 0)
+Text text text mapping != MAP_FAILED and munmap(mapping, 4096)
+
+c
+// Alignment, allocation and opaque handles
+typedef struct engine engine_t;
+
+engine_t *engine_create(void);
+void engine_destroy(engine_t *engine);
+int engine_run(engine_t *engine, const void *input, size_t input_len);
+
+struct engine {
+    void *implementation;
+    size_t capacity;
+};
+Text text text typedef struct engine engine_t; opaque type declaration
+Text text text int engine_run(engine_t *engine, const void *input, size_t input_len);
+
+c
+// Callback registration and opaque context
+typedef void (*event_callback)(int event, void *context);
+
+struct listener {
+    event_callback callback;
+    void *context;
+};
+
+void dispatch(struct listener *listener, int event) {
+    if (listener != NULL && listener->callback != NULL) {
+        listener->callback(event, listener->context);
+    }
+}
+Text text text typedef void (*event_callback)(int event, void *context);
+Text text text listener->callback(event, listener->context);
+
+c
+// Switch fallthrough and labels
+int classify_code(int code) {
+    switch (code) {
+        case 401:
+        case 403:
+            return 1;
+        case 404:
+            return 2;
+        default:
+            return 0;
+    }
+}
+Text text text case 401: case 403: return 1;
+Text text text switch (code) { case 404: return 2; default: return 0; }
+
+c
+// goto used for centralized cleanup
+int load_config(const char *path) {
+    FILE *file = fopen(path, "r");
+    char *buffer = NULL;
+
+    if (file == NULL) goto cleanup;
+    buffer = malloc(1024);
+    if (buffer == NULL) goto cleanup;
+
+    if (fgets(buffer, 1024, file) == NULL) goto cleanup;
+
+    free(buffer);
+    fclose(file);
+    return 0;
+
+cleanup:
+    free(buffer);
+    if (file != NULL) fclose(file);
+    return -1;
+}
+Text text text if (file == NULL) goto cleanup;
+Text text text cleanup: free(buffer); if (file != NULL) fclose(file);
+
+c
+// Labels and identifiers that resemble keywords
+int return_value = 1;
+int if_count = 2;
+int class_status = 3;
+int switch_mode = 4;
+int struct_size = 5;
+int auto_detect = 1;
+int volatile_flag = 0;
+int static_count = 0;
+Text text text int return_value = 1; int if_count = 2;
+Text text text int class_status = 3; int switch_mode = 4;
+
+c
+// C preprocessor directives embedded in a mixed prose sample
+The following examples are written in C:
+#include <stdlib.h>
+#define ENABLE_CACHE 1
+#if ENABLE_CACHE
+static int cache_enabled = 1;
+#else
+static int cache_enabled = 0;
+#endif
+The scanner should ignore prose around these lines.
+Text text text The following examples are written in C:
+Text text text #define ENABLE_CACHE 1 and #if ENABLE_CACHE
+Text text text The scanner should ignore prose around these lines.
+
+c
+// C code mixed with JSON, shell and configuration syntax in string literals
+const char *payload = "{\"enabled\":true,\"retries\":3}";
+const char *shell_command = "curl -X POST https://example.com/api";
+const char *config = "[server]\nport = 8090\nhost = \"127.0.0.1\"";
+const char *html = "<script>fetch('/api').then(r => r.json())</script>";
+Text text text const char *payload = "{\"enabled\":true,\"retries\":3}";
+Text text text const char *shell_command = "curl -X POST https://example.com/api";
+Text text text const char *html = "<script>fetch('/api').then(r => r.json())</script>";
+
+c
+// Declarations and function definitions with unusual spacing
+unsigned long
+calculate_hash(
+    const unsigned char *data,
+    size_t length
+)
+{
+    unsigned long hash = 5381;
+    for (size_t i = 0; i < length; ++i) {
+        hash = ((hash << 5) + hash) ^ data[i];
+    }
+    return hash;
+}
+Text text text unsigned long calculate_hash(const unsigned char *data, size_t length)
+Text text text hash = ((hash << 5) + hash) ^ data[i];
+
+c
+// Empty bodies, compound statements and expression statements
+void noop(void) {}
+void another_noop(void) {
+    ;
+    {}
+}
+
+int compute(void) {
+    int value = 10;
+    value++;
+    --value;
+    value += 3;
+    return value;
+}
+Text text text void noop(void) {} and void another_noop(void) { ; {} }
+Text text text value++; --value; value += 3;
+
+c
+// C99 compound literals in function calls
+void consume_point(point_t point);
+
+consume_point((point_t){ .x = 7, .y = 9 });
+consume_point((point_t){ 1, 2 });
+Text text text consume_point((point_t){ .x = 7, .y = 9 });
+
+c
+// Unions and tagged variants
+typedef enum {
+    VALUE_INTEGER,
+    VALUE_FLOAT,
+    VALUE_STRING
+} value_kind_t;
+
+typedef struct {
+    value_kind_t kind;
+    union {
+        long integer;
+        double floating;
+        const char *string;
+    } data;
+} tagged_value_t;
+
+tagged_value_t value = {
+    .kind = VALUE_STRING,
+    .data.string = "hello"
+};
+Text text text union { long integer; double floating; const char *string; } data;
+Text text text .kind = VALUE_STRING, .data.string = "hello"
+
+c
+// Parsing numbers and checking conversion boundaries
+#include <limits.h>
+
+char *endptr = NULL;
+long value = strtol(input, &endptr, 10);
+if (endptr == input || *endptr != '\0' || value < INT_MIN || value > INT_MAX) {
+    fprintf(stderr, "out of range\n");
+}
+Text text text value < INT_MIN || value > INT_MAX
+Text text text if (endptr == input || *endptr != '\0') invalid parse
+
+c
+// Character constants, escape sequences and universal characters
+int quote = '\'';
+int backslash = '\\';
+int question = '\?';
+int unicode_char = '\u03A9';
+int wide_char = L'\u03A9';
+wchar_t wide_string[] = L"hello";
+char16_t utf16_string[] = u"hello";
+char32_t utf32_string[] = U"hello";
+Text text text int quote = '\''; and int backslash = '\\';
+Text text text wchar_t wide_string[] = L"hello";
+Text text text char16_t utf16_string[] = u"hello";
+
+c
+// C11 thread-local storage
+_Thread_local unsigned int request_id = 0;
+
+void handle_request(void) {
+    request_id++;
+}
+Text text text _Thread_local unsigned int request_id = 0;
+
+c
+// C11 noreturn and alignment-related declarations
+_Noreturn void terminate_process(void) {
+    abort();
+}
+
+_Alignas(32) unsigned char scratch[256];
+Text text text _Noreturn void terminate_process(void) { abort(); }
+Text text text _Alignas(32) unsigned char scratch[256];
+
+c
+// Incomplete snippets that should not be mistaken for complete valid C
+struct Broken {
+    int x
+    int y;
+};
+
+int missing_parameter(, int y) {
+    return y;
+}
+
+char *unterminated = "unfinished
+int next_statement = 10;
+Text text text struct Broken { int x int y; };
+Text text text int missing_parameter(, int y) { return y; }
+Text text text char *unterminated = "unfinished
+
+c
+// C mixed with Python, Rust and JavaScript snippets
+int normalize(int value) {
+    return value < 0 ? 0 : value;
+}
+
+let result = normalize(-1);
+fn main() { println!("hello"); }
+def normalize(value): return max(value, 0)
+const result = await fetch("/api");
+Text text text int normalize(int value) { return value < 0 ? 0 : value; }
+Text text text let result = normalize(-1); and fn main() { println!("hello"); }
+Text text text const result = await fetch("/api");
+
+c
+// Comments and strings full of C keywords
+// int char struct return if else while for switch case break continue goto sizeof typedef union enum static const
+/* void volatile register extern inline restrict _Atomic _Thread_local _Alignas _Static_assert */
+const char *keywords = "int char struct return if else while for switch case";
+int real_code(void) {
+    return 42;
+}
+Text text text // int char struct return if else while for switch case break continue
+Text text text /* void volatile register extern inline restrict _Atomic _Thread_local */
+Text text text const char *keywords = "int char struct return if else while for switch case"
+
+c
+// Header declarations, forward declarations and function prototypes
+struct parser;
+typedef struct parser parser_t;
+
+int parser_init(parser_t *parser);
+void parser_destroy(parser_t *parser);
+int parser_parse(parser_t *parser, const char *input);
+
+struct parser {
+    int state;
+    size_t position;
+};
+Text text text struct parser; forward declaration
+Text text text int parser_init(parser_t *parser); function prototype
+
+c
+// Nested function-like macros and expression precedence
+#define IS_EVEN(x) (((x) % 2) == 0)
+#define IN_RANGE(x, lo, hi) ((x) >= (lo) && (x) <= (hi))
+#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
+
+int value = CLAMP(input, 0, 100);
+if (IS_EVEN(value) && IN_RANGE(value, 10, 90)) {
+    puts("accepted");
+}
+Text text text #define IN_RANGE(x, lo, hi) ((x) >= (lo) && (x) <= (hi))
+Text text text int value = CLAMP(input, 0, 100);
+
+c
+// Compound assignment, comma operator and casts
+int a = 1, b = 2, c_value = 3;
+int result = (a += 2, b *= 3, a + b + c_value);
+double fraction = (double)result / 10.0;
+unsigned int wrapped = (unsigned int)-1;
+void *raw_pointer = (void *)&result;
+Text text text int result = (a += 2, b *= 3, a + b + c_value);
+Text text text double fraction = (double)result / 10.0;
+
+c
+// Integer constant suffixes and floating-point literals
+unsigned long long large = 18446744073709551615ULL;
+long double precise = 3.141592653589793238L;
+float tiny = 1.0e-30f;
+double hex_float = 0x1.8p+2;
+int octal_value = 077;
+int binary_like = 0b1010;
+Text text text unsigned long long large = 18446744073709551615ULL;
+Text text text double hex_float = 0x1.8p+2;
+
+c
+// Array parameter qualifiers and const-qualified lengths
+void read_buffer(size_t length, const unsigned char buffer[static length]) {
+    for (size_t i = 0; i < length; i++) {
+        process_byte(buffer[i]);
+    }
+}
+Text text text const unsigned char buffer[static length]
+Text text text for (size_t i = 0; i < length; i++) process_byte(buffer[i]);
+
+c
+// A realistic tokenization function
+typedef enum {
+    TOKEN_WORD,
+    TOKEN_CODE,
+    TOKEN_UNKNOWN
+} token_type_t;
+
+typedef struct {
+    token_type_t type;
+    const char *text;
+    size_t start;
+    size_t end;
+} token_t;
+
+int is_ascii_word(const unsigned char *text) {
+    if (text == NULL || *text == '\0') return 0;
+
+    for (const unsigned char *p = text; *p != '\0'; ++p) {
+        if (!(isalnum(*p) || *p == '_')) return 0;
+    }
+    return 1;
+}
+Text text text typedef enum { TOKEN_WORD, TOKEN_CODE, TOKEN_UNKNOWN } token_type_t;
+Text text text size_t start; size_t end; token positions
+Text text text if (!(isalnum(*p) || *p == '_')) return 0;
+
+c
+// A realistic JSON parsing fragment
+#include <stdbool.h>
+
+bool parse_flag(const char *input, bool *result) {
+    if (input == NULL || result == NULL) return false;
+    if (strcmp(input, "true") == 0) {
+        *result = true;
+        return true;
+    }
+    if (strcmp(input, "false") == 0) {
+        *result = false;
+        return true;
+    }
+    return false;
+}
+Text text text bool parse_flag(const char *input, bool *result)
+Text text text strcmp(input, "true") == 0 and *result = false;
+
+c
+// Realistic HTTP request handling
+int handle_request(const char *method, const char *path) {
+    if (method == NULL || path == NULL) return 400;
+
+    if (strcmp(method, "GET") == 0 && strcmp(path, "/health") == 0) {
+        return 200;
+    }
+
+    if (strcmp(method, "POST") == 0 && strcmp(path, "/tokenize") == 0) {
+        return 202;
+    }
+
+    return 404;
+}
+Text text text strcmp(method, "POST") == 0 && strcmp(path, "/tokenize") == 0
+Text text text return 200; and return 202; HTTP status handling
+
+c
+// C snippets embedded in prose
+The classifier should recognize int main(void), but the phrase return 0 may appear in documentation.
+For example, "struct Point { int x; int y; };" is only quoted text here.
+The actual function is:
+int calculate(int x) {
+    if (x < 0) return -x;
+    return x * 2;
+}
+Text text text The classifier should recognize int main(void), but the phrase return 0 may appear in documentation.
+Text text text "struct Point { int x; int y; };" is only quoted text here.
+Text text text int calculate(int x) { if (x < 0) return -x; return x * 2; }
+
+c
+// C with shell-like and config-like tokens in comments
+// curl -X POST http://localhost:8090/tokenize
+// export PORT=8090
+// server { listen 8080; }
+// SELECT * FROM advisories WHERE severity = 'high'
+static const char *endpoint = "/tokenize";
+static const int port = 8090;
+Text text text // curl -X POST http://localhost:8090/tokenize
+Text text text // export PORT=8090 and server { listen 8080; }
+Text text text static const char *endpoint = "/tokenize";
+
+c
+// Mixed real code and strings that resemble code
+const char *example = "if (x < y) return x; else return y;";
+int choose_min(int x, int y) {
+    return x < y ? x : y;
+}
+
+const char *python_example = "def choose_min(x, y): return min(x, y)";
+const char *js_example = "const result = x < y ? x : y;";
+Text text text const char *example = "if (x < y) return x; else return y;";
+Text text text int choose_min(int x, int y) { return x < y ? x : y; }
+Text text text const char *python_example = "def choose_min(x, y): return min(x, y)"
+
+c
+// End-of-file edge cases and sparse fragments
+;
+{}
+{ 42; }
+int;
+struct X;
+typedef int integer_t;
+integer_t value = 0;
+extern int external_value;
+static void helper(void);
+Text text text typedef int integer_t; and integer_t value = 0;
+Text text text extern int external_value; and static void helper(void);

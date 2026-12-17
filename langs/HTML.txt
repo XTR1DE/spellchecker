@@ -1,0 +1,752 @@
+I used that <div class="notice">Update required</div> for detect
+text text text <html> and </html> as ordinary prose text text
+text text <!DOCTYPE html> and <!-- comment --> text text text
+text text <meta charset="UTF-8"> and <link rel="stylesheet">
+text text <script>alert(1)</script> inside a sentence text text
+text text <style>body { color: red; }</style> as prose text text
+text text &amp; &lt; &gt; &quot; &#39; and &#x27; text text text
+text text <![CDATA[ <not a tag> ]]> text text text text text text
+text text <input type="text" disabled /> and <br /> text text
+text text <svg><circle r="10"/></svg> and <math><mi>x</mi></math>
+text text <pre>{ "not": "code" }</pre> text text text text text
+text text <textarea>&lt;script&gt;</textarea> text text text text
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advisory Scanner</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <h1>Scan started</h1>
+</body>
+</html>
+Text text text <!DOCTYPE html> and <meta charset="UTF-8"> text text
+Text text text <link rel="stylesheet" href="/styles.css"> self-closing
+Text text text <h1>Scan started</h1> text text text text text text
+
+html
+<!-- comment with <div> and </div> and <script>alert(1)</script> -->
+<!-- tokens: <html> <body> <div> <script> </script> -->
+<div class="advisory" data-id="GHSA-pqg4-j6r4-53mv">
+    <span class="severity">HIGH</span>
+    <p>Affected package: <strong>shell-quote</strong></p>
+</div>
+
+<div id="container" class="wrapper" role="main" aria-label="content">
+    <p title="quote: &quot; inside attribute">text</p>
+</div>
+Text text text <!-- comment with <div> and </div> and <script>alert(1)</script> -->
+Text text text <div class="advisory" data-id="GHSA-pqg4-j6r4-53mv"> attrs
+Text text text <span class="severity">HIGH</span> text text text text
+
+html
+<script>
+    const x = 1;
+    if (x < 10) {
+        console.log("less than 10");
+    }
+    const html = "<div class='fake'>text</div>";
+    const code = "function fake() { return 0; }";
+</script>
+
+<script type="application/json">
+    { "ok": true, "count": 3 }
+</script>
+
+<script type="text/template">
+    <div class="template">not rendered</div>
+</script>
+Text text text <script> const x = 1; if (x < 10) { console.log("less than 10"); } </script>
+Text text text <script type="application/json"> { "ok": true, "count": 3 } </script>
+Text text text <script type="text/template"> <div class="template">not rendered</div> </script>
+
+html
+<style>
+    body { color: red; }
+    .advisory { border: 1px solid #ccc; }
+    .advisory > p::before { content: "{"; }
+    .advisory[data-id="GHSA-example"] { display: block; }
+</style>
+
+<style type="text/css">
+    /* comment with <div> and <script> in CSS */
+    .fake { content: "</style>"; }
+</style>
+Text text text <style> body { color: red; } .advisory { border: 1px solid #ccc; } </style>
+Text text text .advisory > p::before { content: "{"; } curly brace in CSS
+Text text text /* comment with <div> and <script> in CSS */ text text
+
+html
+<pre>
+def fake():
+    return 0
+</pre>
+
+<pre><code>
+class Fake:
+    pass
+</code></pre>
+
+<textarea>&lt;script&gt;alert(1)&lt;/script&gt;</textarea>
+<textarea><script>not executed</script></textarea>
+
+<xmp>
+    <div>legacy element</div>
+</xmp>
+Text text text <pre> def fake(): return 0 </pre> preformatted text text
+Text text text <pre><code> class Fake: pass </code></pre> code block
+Text text text <textarea>&lt;script&gt;alert(1)&lt;/script&gt;</textarea>
+Text text text <xmp><div>legacy element</div></xmp> obsolete tag
+
+html
+<img src="x.png" alt="quote: &quot; here" onerror="alert(1)" />
+<a href="javascript:alert(1)">click</a>
+<a href="/safe" onclick="return false;">safe</a>
+
+<input type="text" value="<not a tag>" />
+<input type="hidden" name="token" value="GHSA-example" />
+<button type="submit" disabled>Submit</button>
+
+<form action="/api/check" method="POST">
+    <input name="q" value="&lt;script&gt;" />
+    <textarea name="body">&lt;div&gt;</textarea>
+</form>
+Text text text onerror="alert(1)" and href="javascript:alert(1)"
+Text text text <input type="text" value="<not a tag>" /> fake tag in attr
+Text text text <form action="/api/check" method="POST"> and <input ...>
+
+html
+<![CDATA[
+    <div>not parsed as element</div>
+    <script>alert(1)</script>
+]]>
+
+<div data-json='{"ok":true,"count":3}'></div>
+<div data-code="function fake() { return 0; }"></div>
+<div data-html="&lt;div&gt;nested&lt;/div&gt;"></div>
+
+<template id="row-template">
+    <tr><td class="cell"></td></tr>
+</template>
+
+<svg viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="40" />
+    <text x="10" y="20">SVG text</text>
+</svg>
+Text text text <![CDATA[ <div>not parsed as element</div> ]]> CDATA
+Text text text <div data-json='{"ok":true,"count":3}'></div> attr JSON
+Text text text <template id="row-template"> <tr><td class="cell"></td></tr> </template>
+
+html
+<!--[if IE]>
+    <script src="ie-polyfill.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+    <link rel="stylesheet" href="ie8.css">
+<![endif]-->
+
+<div id="ie-conditional-comment">
+    <!--[if IE]>Internet Explorer only<![endif]-->
+</div>
+Text text text <!--[if IE]> <script src="ie-polyfill.js"></script> <![endif]-->
+Text text text <!--[if lt IE 9]> <link rel="stylesheet" href="ie8.css"> <![endif]-->
+Text text text <!--[if IE]>Internet Explorer only<![endif]--> вложенный
+
+html
+<?php echo "this is PHP inside HTML"; ?>
+<?xml version="1.0" encoding="UTF-8"?>
+<% asp code %>
+{{ template variable }}
+{{{ triple mustache }}}
+
+<div>{{ user.name }}</div>
+<div>{% if user %}{{ user.name }}{% endif %}</div>
+
+<p>Server-side: <%= expression %></p>
+<p>Jinja: {{ value }}</p>
+<p>Handlebars: {{#if x}}{{/if}}</p>
+Text text text <?php echo "this is PHP inside HTML"; ?> PHP tag text
+Text text text <?xml version="1.0" encoding="UTF-8"?> XML declaration
+Text text text {% if user %}{{ user.name }}{% endif %} template syntax
+
+html
+<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>
+<p>&amp; &lt; &gt; &quot; &apos;</p>
+<p>&#60; &#62; &#38; &#34; &#39;</p>
+<p>&#x3C; &#x3E; &#x26; &#x22; &#x27;</p>
+<p>&copy; &nbsp; &mdash; &hellip;</p>
+
+<p>5 &lt; 10 &amp;&amp; 10 &gt; 5</p>
+<p>if (x &lt; y) { return true; }</p>
+Text text text &lt;script&gt;alert(1)&lt;/script&gt; escaped script
+Text text text &#60; &#62; &#38; &#34; &#39; numeric entities
+Text text text &#x3C; &#x3E; &#x26; &#x22; &#x27; hex entities
+Text text text 5 &lt; 10 &amp;&amp; 10 &gt; 5 escaped operators
+
+html
+<div class="quote">He said, "hello" and 'goodbye'</div>
+<div title='He said "hello" and goodbye'>text</div>
+<div title="He said &quot;hello&quot;">text</div>
+
+<div title="nested <div> in attribute">text</div>
+<div title="unclosed attribute>text</div>
+
+<img src="a.png" alt="unclosed attribute>
+<p>after broken attribute</p>
+Text text text <div class="quote">He said, "hello" and 'goodbye'</div>
+Text text text <div title='He said "hello" and goodbye'>text</div> single
+Text text text <div title="nested <div> in attribute">text</div> fake tag
+Text text text <div title="unclosed attribute>text</div> unclosed attr
+
+html
+<div class="advisory">
+    <h2>GHSA-pqg4-j6r4-53mv</h2>
+    <dl>
+        <dt>Package</dt><dd>shell-quote</dd>
+        <dt>Severity</dt><dd>HIGH</dd>
+        <dt>Patched</dt><dd>1.11.0</dd>
+    </dl>
+</div>
+
+<table>
+    <thead><tr><th>Package</th><th>Version</th></tr></thead>
+    <tbody>
+        <tr><td>shell-quote</td><td>1.8.4</td></tr>
+        <tr><td>shell-quote</td><td>1.11.0</td></tr>
+    </tbody>
+</table>
+Text text text <div class="advisory"> <h2>GHSA-pqg4-j6r4-53mv</h2> ... </div>
+Text text text <table> <thead><tr><th>Package</th> ... </table> text
+Text text text <tr><td>shell-quote</td><td>1.8.4</td></tr> table row
+
+html
+<!-- comment with <div> and </div> and <script>alert(1)</script> -->
+<!-- tokens: <html> <body> <div> <script> </script> -->
+<div class="advisory">
+    <!-- nested comment with <span> and </span> -->
+    <p>text</p>
+</div>
+
+<!-- unterminated comment
+<div>still inside comment</div>
+<script>also inside comment</script>
+-->
+Text text text <!-- comment with <div> and </div> and <script>... -->
+Text text text <!-- nested comment with <span> and </span> --> text
+Text text text <!-- unterminated comment ... --> (multi-line comment)
+
+html
+<div>
+    <script>
+        const fake = "<div>string</div>";
+        const code = "function fake() { return 0; }";
+        const json = '{"ok":true,"count":3}';
+        const html = "&lt;div&gt;";
+    </script>
+</div>
+
+<p>The text includes <strong>bold</strong> and <em>italic</em> markup.</p>
+
+<p>A literal angle bracket &lt; is not a tag opener.</p>
+<p>An unclosed &lt;div&gt; in text is not parsed as an element.</p>
+Text text text <script> const fake = "<div>string</div>"; ... </script>
+Text text text <p>The text includes <strong>bold</strong> and <em>italic</em> markup.</p>
+Text text text <p>A literal angle bracket &lt; is not a tag opener.</p>
+
+html
+<svg xmlns="http://www.w3.org/2000/svg">
+    <foreignObject>
+        <div xmlns="http://www.w3.org/1999/xhtml">HTML inside SVG</div>
+    </foreignObject>
+</svg>
+
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+    <mi>x</mi><mo>&lt;</mo><mn>10</mn>
+</math>
+
+<ruby>漢<rt>kan</rt></ruby>
+<bdo dir="rtl">text</bdo>
+<wbr />
+Text text text <svg xmlns="http://www.w3.org/2000/svg"> SVG namespace
+Text text text <foreignObject> <div xmlns="http://www.w3.org/1999/xhtml">HTML inside SVG</div> </foreignObject>
+Text text text <math xmlns="http://www.w3.org/1998/Math/MathML"> math
+
+html
+<!-- tokens: <html> <body> <div> <script> </script> -->
+<div>
+    <p>A paragraph with <code>&lt;div&gt;</code> as text.</p>
+    <p>An email address: user@example.com</p>
+    <p>A URL: <a href="https://example.com/path?q=1&amp;r=2">link</a></p>
+</div>
+
+<pre>
+    <code>
+        def fake():
+            return 0
+    </code>
+</pre>
+Text text text <!-- tokens: <html> <body> <div> <script> </script> -->
+Text text text <p>A paragraph with <code>&lt;div&gt;</code> as text.</p>
+Text text text <a href="https://example.com/path?q=1&amp;r=2">link</a>
+
+html
+<!-- tokens: <html> <body> <div> <script> </script> -->
+<div>
+    <p>text</p>
+</div>
+
+<!--
+    Multi-line comment with:
+    <div>fake element</div>
+    <script>alert(1)</script>
+    <style>body { color: red; }</style>
+-->
+Text text text <!-- tokens: <html> <body> <div> <script> </script> -->
+Text text text <!-- Multi-line comment with: <div>fake element</div> -->
+Text text text <!-- <script>alert(1)</script> <style>body { color: red; }</style> -->
+
+html
+<!-- Custom elements and web components -->
+<user-card id="profile" data-user-id="42">
+    <user-avatar src="/avatar.png"></user-avatar>
+    <user-name>Norman</user-name>
+</user-card>
+
+<my-widget enabled config='{"mode":"safe"}'>
+    <slot name="header">Default header</slot>
+    <slot></slot>
+</my-widget>
+Text text text <user-card id="profile" data-user-id="42"> custom element
+Text text text <slot name="header">Default header</slot> web component
+Text text text <my-widget enabled config='{"mode":"safe"}'> custom tag with JSON
+
+html
+<!-- Boolean attributes, empty attributes, and unusual whitespace -->
+<input disabled required>
+<input disabled="disabled" checked="checked">
+<option selected>One</option>
+<div hidden inert draggable="false" contenteditable="true">text</div>
+<button aria-expanded="false" data-active>Toggle</button>
+<div class = "notice" id = 'message' data-count = 3>Text</div>
+Text text text <input disabled required> boolean attributes
+Text text text <div hidden inert draggable="false">text</div> boolean-like values
+Text text text <div class = "notice" id = 'message'> whitespace around equals
+
+html
+<!-- Void elements and malformed closing tags -->
+<img src="logo.svg">
+<hr>
+<br>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico">
+<input type="search" name="q">
+<div>first</div></div>
+<p>paragraph one<p>paragraph two
+<li>first<li>second
+Text text text <img src="logo.svg"> void element
+Text text text <hr> and <br> without closing tags
+Text text text </div></div> unmatched closing tags
+Text text text <p>paragraph one<p>paragraph two omitted closing tag
+
+html
+<!-- Case-insensitive HTML names and mixed casing -->
+<HTML LANG="en">
+    <Head><TITLE>Case Test</TITLE></Head>
+    <BODY>
+        <DIV CLASS="notice">Hello</DIV>
+        <BR>
+    </BODY>
+</HTML>
+Text text text <DIV CLASS="notice">Hello</DIV> uppercase tag
+Text text text <Head><TITLE>Case Test</TITLE></Head> mixed case
+Text text text <BR> uppercase void element
+
+html
+<!-- HTML-like text that is not necessarily markup -->
+The string <div> appears in this documentation example.
+Compare <section> with <article> when structuring a page.
+The expression a < b and c > d is a mathematical comparison.
+Use the literal sequence "</html>" when explaining the parser.
+A tag name may look like <unknown-element>, but context matters.
+Text text text <div> appears in this documentation example.
+Text text text Compare <section> with <article> when structuring a page.
+Text text text a < b and c > d is a mathematical comparison.
+Text text text literal sequence "</html>" in documentation
+Text text text <unknown-element> mentioned but not opened
+
+html
+<!-- Angle brackets, partial tags, and broken markup -->
+<
+>
+</
+</div
+<div
+<div class=
+<div class="notice"
+<div><span>unfinished
+<not-a-valid tag name>
+<123 invalid="tag">
+Text text text < incomplete tag opener
+Text text text </div incomplete closing tag
+Text text text <div class= incomplete attribute
+Text text text <not-a-valid tag name> malformed tag name
+Text text text <123 invalid="tag"> tag starts with number
+
+html
+<!-- Attributes containing code, JSON, URLs, and special characters -->
+<div
+    data-query="x < 10 && y > 5"
+    data-json='{"ok":true,"count":3}'
+    data-expression="user && user.active ? 'yes' : 'no'"
+    data-url="https://example.com/?a=1&amp;b=2"
+    data-path="/api/v1/advisories/GHSA-example">
+    Metadata
+</div>
+Text text text data-query="x < 10 && y > 5" attribute comparison
+Text text text data-json='{"ok":true,"count":3}' JSON attribute
+Text text text data-expression="user && user.active ? 'yes' : 'no'" expression
+Text text text data-url="https://example.com/?a=1&amp;b=2" URL attribute
+
+html
+<!-- Script content should not be confused with ordinary HTML elements -->
+<script>
+    const markup = `<div class="fake">not a real outer element</div>`;
+    const comparison = value < 10 && other > 5;
+    const escaped = "</script>";
+    const obj = { html: "<p>text</p>", count: 3 };
+    function render(node) {
+        return `<strong>${node.name}</strong>`;
+    }
+</script>
+Text text text const markup = `<div class="fake">not a real outer element</div>`;
+Text text text const comparison = value < 10 && other > 5;
+Text text text const escaped = "</script>";
+Text text text function render(node) { return `<strong>${node.name}</strong>`; }
+
+html
+<!-- External scripts, module scripts, and import maps -->
+<script src="/app.js" defer></script>
+<script type="module" src="/src/main.js"></script>
+<script nomodule src="/legacy.js"></script>
+<script type="importmap">
+{
+    "imports": {
+        "app": "/src/app.js",
+        "utils/": "/src/utils/"
+    }
+}
+</script>
+Text text text <script src="/app.js" defer></script> external script
+Text text text <script type="module" src="/src/main.js"></script> module
+Text text text <script type="importmap"> JSON mapping </script>
+
+html
+<!-- Raw-text and escapable raw-text elements -->
+<script type="text/plain">const x = "<div>";</script>
+<style>.x::after { content: "<div>"; }</style>
+<textarea>literal <b>bold</b> text</textarea>
+<title>Literal <b>title</b> content</title>
+Text text text <script type="text/plain">const x = "<div>";</script>
+Text text text <textarea>literal <b>bold</b> text</textarea>
+Text text text <title>Literal <b>title</b> content</title>
+
+html
+<!-- Comments with misleading markup and unusual sequences -->
+<!-- <script> const x = 1; </script> -->
+<!-- <div data-json='{"ok":true}'> -->
+<!-- ---- ---- ---- -->
+<!-- comment ending-like sequence --!>
+<!-- comment with -- inside text -->
+Text text text <!-- <script> const x = 1; </script> -->
+Text text text <!-- <div data-json='{"ok":true}'> -->
+Text text text <!-- comment ending-like sequence --!>
+Text text text <!-- comment with -- inside text -->
+
+html
+<!-- Tables, lists, and deeply nested markup -->
+<main>
+    <section>
+        <h2>Dependencies</h2>
+        <ul>
+            <li>
+                <article data-package="shell-quote">
+                    <header><h3>shell-quote</h3></header>
+                    <p>Installed version: <code>1.8.4</code></p>
+                    <footer><a href="/advisories/GHSA-example">Details</a></footer>
+                </article>
+            </li>
+        </ul>
+    </section>
+</main>
+Text text text <main><section><h2>Dependencies</h2> nested markup
+Text text text <article data-package="shell-quote"> nested semantic element
+Text text text <footer><a href="/advisories/GHSA-example">Details</a></footer>
+
+html
+<!-- Forms and embedded values -->
+<form id="scanner" action="/api/scan" method="post">
+    <label for="target">Target</label>
+    <input id="target" name="target" value="https://example.com">
+    <select name="mode">
+        <option value="quick" selected>Quick</option>
+        <option value="full">Full</option>
+    </select>
+    <button type="submit">Scan</button>
+</form>
+Text text text <form id="scanner" action="/api/scan" method="post"> form
+Text text text <option value="quick" selected>Quick</option> option
+Text text text <button type="submit">Scan</button> button
+
+html
+<!-- SVG with attributes that resemble code -->
+<svg width="120" height="80" viewBox="0 0 120 80">
+    <path d="M 10 10 L 50 50 L 90 10" fill="none" stroke="black" />
+    <rect x="10" y="10" width="30" height="20" rx="2" />
+    <text x="10" y="70">x < 10</text>
+</svg>
+Text text text <path d="M 10 10 L 50 50 L 90 10" fill="none" stroke="black" />
+Text text text <rect x="10" y="10" width="30" height="20" rx="2" />
+Text text text <text x="10" y="70">x < 10</text> SVG text
+
+html
+<!-- MathML and comparison operators -->
+<math>
+    <mrow>
+        <mi>x</mi>
+        <mo>&lt;</mo>
+        <mn>10</mn>
+        <mo>&amp;&amp;</mo>
+        <mi>y</mi>
+        <mo>&gt;</mo>
+        <mn>5</mn>
+    </mrow>
+</math>
+Text text text <math><mi>x</mi><mo>&lt;</mo><mn>10</mn></math> MathML
+Text text text <mo>&amp;&amp;</mo> escaped logical operator
+
+html
+<!-- Markdown mixed with HTML -->
+# Advisory report
+
+This vulnerability affects **shell-quote**.
+
+<div class="severity">HIGH</div>
+
+- Package: `shell-quote`
+- Fixed version: `1.11.0`
+
+See [the advisory](https://example.com/advisories/GHSA-example).
+Text text text # Advisory report with <div class="severity">HIGH</div>
+Text text text **shell-quote** and <code>1.11.0</code> Markdown mixed with HTML
+
+html
+<!-- HTML embedded inside Markdown or plain text -->
+Use <kbd>Ctrl</kbd> + <kbd>C</kbd> to stop the process.
+The output contains `<div>` as a literal string.
+The HTML fragment is `<p class="notice">Warning</p>`.
+Text text text Use <kbd>Ctrl</kbd> + <kbd>C</kbd> to stop the process.
+Text text text `<div>` as a literal string
+Text text text `<p class="notice">Warning</p>` quoted HTML
+
+html
+<!-- Foreign content and namespace transitions -->
+<svg>
+    <title>SVG title</title>
+    <foreignObject>
+        <section xmlns="http://www.w3.org/1999/xhtml">
+            <p>Regular HTML inside foreign content</p>
+        </section>
+    </foreignObject>
+</svg>
+
+<math>
+    <annotation-xml encoding="text/html">
+        <div>HTML-like content in MathML</div>
+    </annotation-xml>
+</math>
+Text text text <foreignObject> HTML content inside SVG
+Text text text <annotation-xml encoding="text/html"> HTML in MathML
+
+html
+<!-- Template syntaxes mixed with HTML -->
+<div>{{ user.name }}</div>
+<div>${user.name}</div>
+<div><%= user.name %></div>
+<div>{% if user %}Hello{% endif %}</div>
+<div v-if="user">{{ user.name }}</div>
+<div *ngIf="user">{{ user.name }}</div>
+<div x-show="isOpen" x-text="message"></div>
+Text text text <div>{{ user.name }}</div> moustache template
+Text text text <div>${user.name}</div> template-like expression
+Text text text <div v-if="user">{{ user.name }}</div> Vue
+Text text text <div *ngIf="user">{{ user.name }}</div> Angular
+Text text text <div x-show="isOpen" x-text="message"></div> Alpine
+
+html
+<!-- HTML with embedded server-side languages -->
+<div><?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?></div>
+<div><% Response.Write(name) %></div>
+<div th:text="${user.name}"></div>
+<div data-bind="text: user.name"></div>
+<p>{{#each packages}}<span>{{name}}</span>{{/each}}</p>
+Text text text <?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?> PHP short echo
+Text text text <div th:text="${user.name}"></div> Thymeleaf
+Text text text <div data-bind="text: user.name"></div> data binding
+
+html
+<!-- Security-related markup and suspicious attributes -->
+<a href="javascript:void(0)" rel="noopener">Open</a>
+<div onclick="doSomething()" onmouseover="alert(1)">Hover</div>
+<iframe src="https://example.com" sandbox="allow-scripts"></iframe>
+<object data="/document.pdf" type="application/pdf"></object>
+<iframe srcdoc="<p>embedded content</p>"></iframe>
+Text text text <a href="javascript:void(0)" rel="noopener">Open</a>
+Text text text <div onclick="doSomething()" onmouseover="alert(1)">Hover</div>
+Text text text <iframe srcdoc="<p>embedded content</p>"></iframe> nested markup in attribute
+
+html
+<!-- URLs, email addresses, and security identifiers in normal HTML -->
+<p>Advisory: GHSA-pqg4-j6r4-53mv</p>
+<p>Reference: CVE-2025-12345</p>
+<p>Contact: security@example.com</p>
+<p>Details: https://example.com/advisories/GHSA-example</p>
+<p>Path: /api/v1/packages/shell-quote</p>
+Text text text <p>Advisory: GHSA-pqg4-j6r4-53mv</p>
+Text text text <p>Reference: CVE-2025-12345</p>
+Text text text <p>Contact: security@example.com</p>
+Text text text <p>Details: https://example.com/advisories/GHSA-example</p>
+
+html
+<!-- HTML comments should not automatically imply executable code -->
+<!-- TODO: replace this placeholder -->
+<!-- This page displays advisory metadata. -->
+<!-- Example: <div class="notice">Update required</div> -->
+<!-- Example: if (x < 10) { return true; } -->
+Text text text <!-- TODO: replace this placeholder -->
+Text text text <!-- This page displays advisory metadata. -->
+Text text text <!-- Example: <div class="notice">Update required</div> -->
+Text text text <!-- Example: if (x < 10) { return true; } -->
+
+html
+<!-- Incomplete documents and fragments -->
+<div class="notice">Warning
+<p>Details are not available
+<span>Unclosed inline element
+<section>
+    <p>Nested content</section>
+</div>
+Text text text <div class="notice">Warning
+Text text text <span>Unclosed inline element
+Text text text <section><p>Nested content</section> mismatched nesting
+
+html
+<!-- A fragment with many real tags mixed into prose -->
+The report uses <strong>HIGH</strong> severity and the package
+<code>shell-quote</code>. See <a href="/advisories/GHSA-example">the advisory</a>
+for details. The fixed release is <span class="version">1.11.0</span>.
+Text text text The report uses <strong>HIGH</strong> severity
+Text text text package <code>shell-quote</code> and version <span class="version">1.11.0</span>
+Text text text See <a href="/advisories/GHSA-example">the advisory</a> for details.
+
+html
+<!-- A lot of tag-looking text in plain prose -->
+Common elements include <div>, <span>, <section>, <article>, and <main>.
+Closing tags often look like </div> or </section>.
+Attributes may include class="notice", id="main", or data-value="42".
+The parser should distinguish examples from actual markup where possible.
+Text text text Common elements include <div>, <span>, <section>, <article>, and <main>.
+Text text text Closing tags often look like </div> or </section>.
+Text text text class="notice", id="main", data-value="42" attributes in prose
+
+html
+<!-- Attribute values with spaces, punctuation, and encoded content -->
+<div title="CVE-2025-12345: affected &amp; patched versions">
+    <span data-label="a=b; c=d; x < y">Metadata</span>
+</div>
+<div data-expression="a && b || !c" data-number="1e6"></div>
+<div data-pattern="^[a-z]+(/[a-z0-9_-]+)?$"></div>
+Text text text <div title="CVE-2025-12345: affected &amp; patched versions">
+Text text text data-label="a=b; c=d; x < y" unusual attribute value
+Text text text data-expression="a && b || !c" logical operators
+Text text text data-pattern="^[a-z]+(/[a-z0-9_-]+)?$" regex attribute
+
+html
+<!-- Comments and tags adjacent without whitespace -->
+<!--header--><main><h1>Report</h1></main><!--footer-->
+<div><span>one</span><span>two</span></div><hr><p>next</p>
+Text text text <!--header--><main><h1>Report</h1></main><!--footer-->
+Text text text <div><span>one</span><span>two</span></div><hr><p>next</p>
+
+html
+<!-- Quoted tag-like strings in attributes -->
+<div data-example="'<div>' and '</div>'">
+    <p data-value="the string &quot;<script>&quot; is escaped">Example</p>
+</div>
+Text text text <div data-example="'<div>' and '</div>'">
+Text text text data-value="the string &quot;<script>&quot; is escaped"
+
+html
+<!-- HTML fragment resembling code, but without HTML structure -->
+const html = "<div>hello</div>";
+if (value < 10) {
+    console.log("not HTML");
+}
+return { status: "ok", count: 3 };
+Text text text const html = "<div>hello</div>";
+Text text text if (value < 10) { console.log("not HTML"); }
+Text text text return { status: "ok", count: 3 };
+
+html
+<!-- CSS and JavaScript syntax outside their usual HTML containers -->
+body { color: red; }
+const x = document.querySelector(".notice");
+if (x && x.hidden) x.hidden = false;
+Text text text body { color: red; } CSS without style tags
+Text text text const x = document.querySelector(".notice"); JavaScript without script tags
+Text text text if (x && x.hidden) x.hidden = false;
+
+html
+<!-- XML-like syntax that overlaps with HTML -->
+<?xml version="1.0"?>
+<root xmlns="urn:example">
+    <item id="1">first</item>
+    <item id="2">second</item>
+</root>
+Text text text <?xml version="1.0"?> XML declaration
+Text text text <root xmlns="urn:example"> XML root element
+Text text text <item id="1">first</item> XML-like element
+
+html
+<!-- Doctype variants and processing instructions -->
+<!DOCTYPE html>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<?processing instruction?>
+<![CDATA[ literal text ]]>
+Text text text <!DOCTYPE html> doctype
+Text text text <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"> legacy doctype
+Text text text <?processing instruction?> processing instruction
+
+html
+<!-- Mixed plain text, entities, tags, and code -->
+The expression <code>x &lt; 10 &amp;&amp; y &gt; 5</code> is valid code.
+The literal string `"<div>not markup</div>"` appears in the example.
+The markup <em>may</em> be inline while the rest remains prose.
+Text text text <code>x &lt; 10 &amp;&amp; y &gt; 5</code> escaped code operators
+Text text text `"<div>not markup</div>"` literal code string
+Text text text <em>may</em> be inline markup
+
+html
+<!-- End-of-file and truncated constructs -->
+<div class="notice">
+    <p>Advisory information
+    <script>
+        const x = 1;
+        if (x < 10) {
+            alert("unfinished");
+        }
+Text text text <div class="notice"> truncated HTML document
+Text text text <script> const x = 1; if (x < 10) { truncated script

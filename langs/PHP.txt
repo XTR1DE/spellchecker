@@ -1,0 +1,912 @@
+I used that fetch($acctype) {} for detect
+text text text function text text text return text text text
+text text echo "this is plain text, not PHP" text text text
+text text system("this is only a description") text text text
+text text <?php text text ?> text text text
+text text eval($input) text text text
+
+The parser saw braces { and brackets [ ] and parens ( ) in prose
+and thought it was code, but text text text class text text text
+text text public private static new text text text text text
+text text if ($x) { echo "valid"; } text text text text text
+The words namespace, final, readonly and yield appear in the report.
+An advisory may mention function calls such as json_decode($input) without containing PHP.
+The snippet was shown as "$result = array_map('trim', $items);" in a discussion.
+The characters =>, ::, ->, ?? and ?-> appeared in the documentation.
+The version constraint was written as >= 1.8.4 and < 1.11.0.
+A CVE-2026-102422 report mentions the phrase "return false" several times.
+Braces { } brackets [ ] parentheses ( ) and semicolons; still only prose.
+class Parser public static function validate return true
+function add(int $a, int $b): int { return $a + $b; } was copied into the report.
+The sentence "if ($status) { echo 'valid'; }" is an example, not an executed statement.
+Text text text <?php echo "hello"; ?> text text text
+Text text text $x = 42; text text text
+Text text text function check($x) { return $x; } text text text
+Text text text class Example {} text text text
+Text text text enum Status: string { case Valid = "valid"; } text text text
+
+<?php
+// real code starts here, but the detector must not be fooled by the text above
+$endpoint = "https://example.com/api";
+$method = "POST";
+$package = "shell-quote";
+$version = "1.8.4";
+$fixedVersion = "1.11.0";
+
+function validateInput($input) {
+    return is_string($input) && strlen($input) > 0;
+}
+
+$result = validateInput("payload");
+var_dump($result);
+
+function normalize(string $value): string {
+    return strtolower(trim($value));
+}
+echo normalize("  CANDIDATE  ");
+
+function add(int $a, int $b): int {
+    return $a + $b;
+}
+echo add(2, 3);
+Text text text I wrote function add(int $a, int $b): int { return $a + $b; } in my notes text text text
+Text text text and also class StringValidator implements Validator {} as an example text text text
+
+php
+class StringValidator implements Validator {
+    public function validate(mixed $value): bool {
+        return is_string($value);
+    }
+}
+
+enum Status: string {
+    case Valid = "valid";
+    case Correct = "correct";
+    case Candidate = "candidate";
+}
+
+$currentStatus = Status::Candidate;
+echo $currentStatus->value;
+Text text text here is a string that contains Status::Candidate and enum Status: string { case Valid = "valid"; } text text text
+Text text text also $currentStatus = Status::Candidate; text text text
+Text text text echo $currentStatus->value; is not executed here text text text
+
+php
+interface Repository {
+    public function find(string $id): ?array;
+    public function save(array $value): void;
+}
+
+class AdvisoryRepository implements Repository {
+    private array $items = [];
+
+    public function find(string $id): ?array {
+        return $this->items[$id] ?? null;
+    }
+
+    public function save(array $value): void {
+        $this->items[$value["id"]] = $value;
+    }
+}
+
+$repo = new AdvisoryRepository();
+$repo->save(["id" => "GHSA-example", "severity" => "HIGH"]);
+print_r($repo->find("GHSA-example"));
+Text text text $repo->save(["id" => "GHSA-example", "severity" => "HIGH"]); text text text
+Text text text array literal ["id" => "GHSA-example", "severity" => "HIGH"] looks like code but is just quoted text text text
+
+php
+try {
+    $decoded = json_decode($input, true, 512, JSON_THROW_ON_ERROR);
+} catch (JsonException $exception) {
+    error_log($exception->getMessage());
+}
+
+throw new RuntimeException("invalid advisory");
+
+try {
+    throw new DomainException("not patched");
+} finally {
+    echo "scan completed";
+}
+Text text text throw new RuntimeException("invalid advisory"); text text text
+Text text text try { throw new DomainException("not patched"); } finally { echo "scan completed"; } text text text
+
+php
+$values = [1, 2, 3, 4, 5];
+$even = array_filter($values, fn(int $n): bool => $n % 2 === 0);
+$squared = array_map(fn(int $n): int => $n * $n, $values);
+$total = array_reduce($values, fn(int $carry, int $n): int => $carry + $n, 0);
+
+$closure = function (string $value): string {
+    return strtoupper($value);
+};
+echo $closure("candidate");
+
+$arrow = fn($n) => $n * 2;
+echo $arrow(21);
+Text text text fn(int $n): bool => $n % 2 === 0 is an arrow function written in text text text
+Text text text function (string $value): string { return strtoupper($value); } text text text
+Text text text fn($n) => $n * 2 text text text
+
+php
+$command = "printf '%s\n' 'not executed'";
+echo $command;
+
+exec("whoami", $output);
+shell_exec("id");
+
+$escaped = escapeshellarg($input);
+$command = "grep -F " . escapeshellarg($needle) . " file.txt";
+Text text text I typed exec("whoami", $output); and shell_exec("id"); in chat but they are just examples text text text
+Text text text escapeshellarg($input) and $command = "grep -F " . escapeshellarg($needle) . " file.txt"; text text text
+
+php
+if (isset($_GET["q"])) {
+    $query = $_GET["q"];
+}
+$query = filter_input(INPUT_GET, "q", FILTER_SANITIZE_SPECIAL_CHARS);
+
+$valid = filter_var($email, FILTER_VALIDATE_EMAIL);
+if ($valid === false) {
+    throw new InvalidArgumentException("invalid email");
+}
+
+$password = $_POST["password"] ?? "";
+$hash = password_hash($password, PASSWORD_DEFAULT);
+if (password_verify($password, $hash)) {
+    echo "authenticated";
+}
+
+$token = bin2hex(random_bytes(32));
+$token = md5($input);
+hash_equals($knownToken, $providedToken);
+Text text text $_GET["q"] and $_POST["password"] are superglobals in PHP text text text
+Text text text if (password_verify($password, $hash)) { echo "authenticated"; } text text text
+
+php
+$path = "/var/tmp/" . $filename;
+file_get_contents($path);
+$real = realpath($path);
+if ($real !== false && str_starts_with($real, "/var/tmp/")) {
+    echo file_get_contents($real);
+}
+
+include $template;
+require_once __DIR__ . "/config.php";
+include "header.php";
+
+$filename = "data.json";
+$json = file_get_contents($filename);
+$data = json_decode($json, true);
+if (json_last_error() !== JSON_ERROR_NONE) {
+    echo "invalid JSON";
+}
+Text text text include $template; and require_once __DIR__ . "/config.php"; text text text
+Text text text file_get_contents($filename) text text text
+
+php
+$xml = simplexml_load_string($input);
+$xml = simplexml_load_string($input, "SimpleXMLElement", LIBXML_NONET);
+
+$pattern = '/CVE-\d{4}-\d+/i';
+preg_match($pattern, $text, $matches);
+
+$pattern = '/(?<year>\d{4})-(?<id>\d+)/';
+preg_match($pattern, $text, $matches);
+
+$pattern = "/[{}()[\\]]+/";
+preg_match($pattern, $input);
+
+$pattern = '/unclosed[/' ;
+Text text text regex '/CVE-\d{4}-\d+/i' inside quotes text text text
+Text text text "/[{}()[\\]]+/" contains braces and brackets inside a regex string text text text
+Text text text '/(?<year>\d{4})-(?<id>\d+)/' text text text
+
+php
+$input = "quote: \" brace: { bracket: [";
+$quote = "unclosed string;
+echo "parser recovery test";
+$afterError = true;
+
+$broken = ["one", "two";
+$afterBroken = "recovery";
+Text text text $quote = "unclosed string; is broken code shown as text text text
+Text text text $broken = ["one", "two"; is a broken array literal text text text
+
+php
+$record = [
+    "id" => "GHSA-example",
+    "severity" => "HIGH",
+    "patched" => true,
+];
+
+$record = [
+    "id" => "GHSA-example"
+    "severity" => "HIGH"
+];
+
+echo $record["id"];
+echo $record['severity'];
+$key = "severity";
+echo $record[$key] ?? "unknown";
+
+$list = [10, 20, 30];
+echo $list[1];
+echo $list[3] ?? "missing";
+$list[] = 40;
+unset($list[1]);
+$list = array_values($list);
+Text text text the broken array ["id" => "GHSA-example" "severity" => "HIGH"] has no comma text text text
+Text text text echo $record[$key] ?? "unknown"; text text text
+
+php
+$left = 1;
+$right = 2;
+[$left, $right] = [$right, $left];
+
+[$first, ...$remaining] = [10, 20, 30, 40];
+
+function sum(int ...$values): int {
+    return array_sum($values);
+}
+echo sum(1, 2, 3);
+
+function collect(string $first, string ...$rest): array {
+    return [$first, ...$rest];
+}
+print_r(collect("alpha", "beta", "gamma"));
+Text text text [$first, ...$remaining] = [10, 20, 30, 40]; is destructuring text text text
+Text text text function sum(int ...$values): int { return array_sum($values); } text text text
+
+php
+$comparison = "10" == 10;
+$strictComparison = "10" === 10;
+var_dump($comparison, $strictComparison);
+
+if ($value == false) {
+    echo "loosely false";
+}
+if ($value === false) {
+    echo "exactly false";
+}
+
+$truthy = (bool) "0";
+$truthy = (bool) "false";
+
+$default = $value ?: "fallback";
+$nullish = $value ?? "fallback";
+$default = $value ??= "unknown";
+Text text text "10" == 10 and "10" === 10 are comparisons text text text
+Text text text (bool) "0" is false and (bool) "false" is true text text text
+
+php
+$object = (object) ["name" => "parser", "enabled" => true];
+echo $object->name;
+$object->enabled = false;
+unset($object->name);
+
+$object = new stdClass();
+$object->{"strange key"} = "value";
+echo $object->{"strange key"};
+
+$className = "DateTime";
+$date = new $className();
+$date = new DateTime("2026-10-11");
+echo $date->format("Y-m-d");
+$date->modify("+1 day");
+Text text text (object) ["name" => "parser", "enabled" => true] is an object cast text text text
+Text text text $object->{"strange key"} = "value"; text text text
+
+php
+if (version_compare("1.8.4", "1.11.0", "<")) {
+    echo "upgrade";
+}
+if (version_compare($version, $fixedVersion, ">=")) {
+    echo "patched";
+}
+
+$parts = explode(",", "valid,correct,candidate");
+$trimmed = array_map("trim", $parts);
+$filtered = array_filter($parts, fn($value) => $value !== "");
+
+$handle = fopen("advisory.txt", "rb");
+if ($handle !== false) {
+    while (($line = fgets($handle)) !== false) {
+        echo $line;
+    }
+    fclose($handle);
+}
+
+file_put_contents("result.txt", "candidate\n", FILE_APPEND);
+copy("source.txt", "backup.txt");
+rename("old.txt", "new.txt");
+unlink("temporary.txt");
+glob("*.php");
+scandir(".");
+Text text text version_compare("1.8.4", "1.11.0", "<") text text text
+Text text text fopen("advisory.txt", "rb") and fgets($handle) text text text
+
+php
+$path = "/api/" . $_GET["path"];
+$path = str_replace("..", "", $path);
+$path = filter_var($_GET["path"] ?? "", FILTER_UNSAFE_RAW);
+
+header("Content-Type: application/json");
+echo json_encode(["ok" => true, "status" => "valid"]);
+http_response_code(400);
+header("Location: /login");
+
+setcookie("session", $token, [
+    "expires" => time() + 3600,
+    "path" => "/",
+    "secure" => true,
+    "httponly" => true,
+    "samesite" => "Lax",
+]);
+
+session_start();
+$_SESSION["user_id"] = 42;
+if (!isset($_SESSION["user_id"])) {
+    http_response_code(401);
+    exit("unauthorized");
+}
+exit("request complete");
+die("request failed");
+Text text text header("Content-Type: application/json"); text text text
+Text text text setcookie("session", $token, [...]) with options text text text
+Text text text exit("unauthorized") and die("request failed") text text text
+
+php
+error_reporting(E_ALL);
+ini_set("display_errors", "0");
+
+set_error_handler(function ($severity, $message, $file, $line) {
+    error_log("$message in $file:$line");
+});
+restore_error_handler();
+
+register_shutdown_function(function () {
+    error_log("shutdown");
+});
+
+$started = microtime(true);
+usleep(1000);
+$elapsed = microtime(true) - $started;
+echo $elapsed;
+Text text text set_error_handler(function ($severity, $message, $file, $line) { ... }); text text text
+Text text text register_shutdown_function(function () { error_log("shutdown"); }); text text text
+
+php
+$heredoc = <<<TEXT
+affected package: shell-quote
+patched version: 1.11.0
+the input contained braces { and brackets [ ]
+TEXT;
+
+$nowdoc = <<<'TEXT'
+<?php
+echo "this is sample PHP text, not executed by the outer script";
+TEXT;
+
+$example = <<<'CODE'
+function check($status) {
+    return $status === "valid";
+}
+CODE;
+Text text text heredoc <<<TEXT ... TEXT; and nowdoc <<<'TEXT' ... TEXT; text text text
+Text text text function check($status) { return $status === "valid"; } inside nowdoc is data text text text
+
+php
+$interpolated = "status: $status";
+$property = "severity";
+$interpolated = "value: {$record[$property]}";
+$complex = "value: {$object->name}";
+$literal = 'variable $status is not interpolated';
+$escaped = "quote: \" and slash: \\";
+$double = "first line\nsecond line";
+$single = 'first line\nsecond line';
+
+$bad = "unclosed string;
+echo "try parser recovery";
+$recovered = true;
+Text text text "{$record[$property]}" and "{$object->name}" are interpolations text text text
+Text text text 'variable $status is not interpolated' uses single quotes text text text
+
+php
+$source = '<?php $x = system("id");';
+$source = '<?php // system("id");';
+$source = '<?php /* system("id"); */';
+$source = '<?php $x = "shell_exec(\"whoami\")";';
+$source = '<?php $x = `whoami`;';
+$source = '<?php $x = " `whoami` ";';
+Text text text system("id") inside a string is data text text text
+Text text text // system("id"); inside a comment is data text text text
+Text text text backticks `whoami` execute in PHP but inside quotes are text text text
+
+php
+$tokens = token_get_all('<?php echo $x; system("id");');
+foreach ($tokens as $token) {
+    if (is_array($token)) {
+        echo token_name($token[0]) . ":" . $token[1] . PHP_EOL;
+    }
+}
+
+$source = '<?php // function fake() { return false; }';
+$tokens = token_get_all($source);
+
+$source = '<?php $s = "function fake() { return false; }";';
+$tokens = token_get_all($source);
+
+$source = '<?php /** function fake() { return false; } */ echo "ok";';
+$tokens = token_get_all($source);
+
+$source = '<?php $x = <<<TXT
+function fake() { return false; }
+TXT;';
+$tokens = token_get_all($source);
+Text text text token_get_all('<?php echo $x; system("id");') lexes tokens text text text
+Text text text function-like text inside comments/strings/heredoc produces different tokens text text text
+
+// PHP inside HTML templates: code and markup share the same file
+<html>
+<head><title>Advisory status</title></head>
+<body>
+    <h1>Package status</h1>
+    <?php if ($status === "valid"): ?>
+        <p>Package is accepted.</p>
+    <?php elseif ($status === "candidate"): ?>
+        <p>Manual review is required.</p>
+    <?php else: ?>
+        <p>Unknown status.</p>
+    <?php endif; ?>
+</body>
+</html>
+The HTML tags are markup, but the conditions between PHP tags are executable PHP.
+Text text text <div><?php echo $name; ?></div> text text text
+Text text text <?php if ($enabled): ?> enabled <?php endif; ?> text text text
+
+<?php
+$title = "Security advisory";
+?>
+<h1><?= htmlspecialchars($title, ENT_QUOTES, "UTF-8") ?></h1>
+<?php
+$count = 3;
+echo "<p>Count: $count</p>";
+?>
+Text text text <?= $title ?> is the short echo tag text text text
+
+<?php
+// Closing and reopening PHP can break up one logical block.
+$prefix = "GHSA";
+?>
+-
+<?php
+$suffix = "example";
+$identifier = $prefix . "-" . $suffix;
+?>
+<p><?= htmlspecialchars($identifier) ?></p>
+
+Text text text the fragment <?php ends the current PHP block text text text
+Text text text ?> can appear as characters in a report, not a real closing tag text text text
+
+php
+$literalTag = "<?php echo 'hello'; ?>";
+$tagText = '<?= $status ?>';
+$openTag = "<?php";
+$closeTag = "?>";
+$source = $openTag . ' echo "test"; ' . $closeTag;
+echo $literalTag;
+Text text text "<?php echo 'hello'; ?>" is a string containing PHP tags text text text
+
+php
+$variable = "status";
+$$variable = "valid";
+echo $status;
+
+$name = "status";
+${$name} = "candidate";
+echo $status;
+
+$values = ["a" => "alpha", "b" => "beta"];
+$key = "a";
+echo $values[$key];
+Text text text $$variable is a PHP variable variable text text text
+Text text text ${$name} = "candidate"; text text text
+
+php
+$object = new class {
+    public function run(): string {
+        return "anonymous";
+    }
+};
+echo $object->run();
+
+$callback = [$object, "run"];
+echo call_user_func($callback);
+
+$dynamicMethod = "run";
+echo $object->$dynamicMethod();
+Text text text new class { public function run(): string { return "anonymous"; } } text text text
+Text text text $object->$dynamicMethod() is a dynamic method call text text text
+
+php
+trait FirstTrait {
+    public function status(): string {
+        return "first";
+    }
+}
+
+trait SecondTrait {
+    public function status(): string {
+        return "second";
+    }
+}
+
+class Combined {
+    use FirstTrait, SecondTrait {
+        FirstTrait::status insteadof SecondTrait;
+        SecondTrait::status as secondStatus;
+    }
+}
+$combined = new Combined();
+echo $combined->status();
+echo $combined->secondStatus();
+Text text text use FirstTrait, SecondTrait { FirstTrait::status insteadof SecondTrait; } text text text
+
+php
+#[Attribute]
+class Route {
+    public function __construct(public string $path) {}
+}
+
+#[Route("/api/check")]
+class CheckController {}
+
+$reflection = new ReflectionClass(CheckController::class);
+$routes = $reflection->getAttributes(Route::class);
+Text text text #[Route("/api/check")] is a PHP attribute, not a comment text text text
+Text text text the phrase # route /api/check appears in the advisory text text text
+
+php
+class BaseParser {
+    public function parse(string $input): string {
+        return trim($input);
+    }
+}
+
+class ChildParser extends BaseParser {
+    public function parse(string $input): string {
+        return strtoupper(parent::parse($input));
+    }
+}
+
+echo (new ChildParser())->parse(" valid ");
+Text text text parent::parse($input) calls a parent method text text text
+
+php
+namespace App\Security;
+
+use DateTimeImmutable;
+use RuntimeException;
+
+class AdvisoryChecker {
+    public function check(string $id): bool {
+        return str_starts_with($id, "GHSA-");
+    }
+
+    public function createdAt(): DateTimeImmutable {
+        return new DateTimeImmutable();
+    }
+}
+
+$checker = new \App\Security\AdvisoryChecker();
+var_dump($checker->check("GHSA-example"));
+Text text text namespace App\Security; and use RuntimeException; text text text
+Text text text \App\Security\AdvisoryChecker::class is a fully qualified class name text text text
+
+php
+$handler = function () use ($status, &$counter): array {
+    $counter++;
+    return ["status" => $status, "count" => $counter];
+};
+
+$counter = 0;
+$result = $handler();
+print_r($result);
+Text text text function () use ($status, &$counter): array { return []; } text text text
+
+php
+function identify(string|int $value): string {
+    return (string) $value;
+}
+
+function getName(object $value): string {
+    return $value::class;
+}
+
+function acceptCountable(Countable&Iterator $value): int {
+    return count($value);
+}
+Text text text string|int $value is a union type text text text
+Text text text Countable&Iterator $value is an intersection type text text text
+Text text text $value::class returns a class name text text text
+
+php
+readonly class ImmutableResult {
+    public function __construct(
+        public string $status,
+        public int $count
+    ) {}
+}
+
+$result = new ImmutableResult("valid", 3);
+echo $result->status;
+Text text text readonly class ImmutableResult uses readonly class syntax text text text
+
+php
+interface Named {
+    public function getName(): string;
+}
+
+interface Identified {
+    public function getId(): string;
+}
+
+class Entity implements Named, Identified {
+    public function getName(): string {
+        return "parser";
+    }
+
+    public function getId(): string {
+        return "entity-1";
+    }
+}
+Text text text class Entity implements Named, Identified {} text text text
+
+php
+$action = match ($status) {
+    "valid" => "accept",
+    "correct" => "normalized",
+    "candidate" => "review",
+    default => "unknown",
+};
+Text text text match ($status) { "valid" => "accept", default => "unknown" } text text text
+
+php
+if ($status === "valid"):
+    echo "accepted";
+elseif ($status === "candidate"):
+    echo "review";
+else:
+    echo "unknown";
+endif;
+
+foreach ($values as $value):
+    echo $value;
+endforeach;
+
+for ($i = 0; $i < 3; $i++):
+    echo $i;
+endfor;
+Text text text if ($status): ... endif; is alternative control structure syntax text text text
+
+php
+$record = [
+    "id" => "GHSA-example",
+    "metadata" => [
+        "severity" => "HIGH",
+        "versions" => ["1.8.4", "1.9.0"],
+    ],
+];
+
+$severity = $record["metadata"]["severity"] ?? "unknown";
+$missing = $record["metadata"]["missing"]["child"] ?? null;
+Text text text ["metadata" => ["severity" => "HIGH"]] is a nested array example text text text
+
+php
+function byReference(array &$items): void {
+    $items[] = "extra";
+}
+
+$items = ["one"];
+byReference($items);
+print_r($items);
+
+function &getReference(): mixed {
+    static $value = 0;
+    return $value;
+}
+
+$reference =& getReference();
+$reference++;
+Text text text function &getReference() returns a reference text text text
+
+php
+function namedArguments(string $package, int $retries = 3): array {
+    return compact("package", "retries");
+}
+
+$options = namedArguments(retries: 5, package: "parser");
+print_r($options);
+Text text text namedArguments(retries: 5, package: "parser") uses named arguments text text text
+
+php
+$callable = Closure::fromCallable("strtolower");
+echo $callable("VALID");
+
+$factory = static fn(string $name): object => new stdClass();
+$result = $factory("parser");
+Text text text Closure::fromCallable("strtolower") creates a callable text text text
+Text text text static fn(string $name): object => new stdClass() text text text
+
+php
+$input = "valid,candidate,,correct";
+$parts = explode(",", $input);
+$filtered = array_filter($parts, fn($value) => $value !== "");
+$joined = implode("|", $filtered);
+echo $joined;
+
+$pattern = '/(?<status>valid|candidate|correct)/';
+preg_match($pattern, $input, $matches);
+Text text text explode(",", $input) splits a string text text text
+Text text text (?<status>valid|candidate|correct) is a regex named capture text text text
+
+php
+$source = <<<'PHP'
+<?php
+function check($value) {
+    return $value === "valid";
+}
+PHP;
+
+echo $source;
+Text text text function check($value) { return $value === "valid"; } inside nowdoc is source text text text
+Text text text the outer PHP parser must not treat the embedded PHP example as executable code text text text
+
+php
+$source = '<?php $value = "unclosed;';
+$source2 = '<?php if ($status) { echo "valid";';
+$source3 = '<?php $items = ["one", "two";';
+$source4 = '<?php function broken( {';
+
+$tokens = token_get_all($source);
+$afterError = "the next statement is normal text";
+Text text text malformed PHP can still contain recognizable tokens text text text
+Text text text the detector should recover after an unmatched quote brace bracket or parenthesis text text text
+
+php
+$source = '<?php echo "if ($x) { return true; }";';
+$source2 = '<?php // if ($x) { return true; }';
+$source3 = '<?php /* class Fake { public function run() {} } */';
+$source4 = '<?php $text = "system(\\"id\\")";';
+
+$tokens = token_get_all($source);
+$tokens2 = token_get_all($source2);
+$tokens3 = token_get_all($source3);
+$tokens4 = token_get_all($source4);
+Text text text function-like text in comments and strings is not an executable function call text text text
+
+php
+$source = '<?php echo "hello";';
+$source = '<?php $value = 42;';
+$source = '<?php function valid($x) { return $x; }';
+$source = '<?php class Example { public function run() {} }';
+$source = '<?php enum Status: string { case Valid = "valid"; }';
+$source = '<?php $result = fn($x) => $x + 1;';
+Text text text PHP code samples stored in strings are data unless explicitly parsed or evaluated text text text
+
+php
+$code = '<?php $value = 1;';
+$phpWithoutTags = '$value = 1; echo $value;';
+$singleStatement = 'return $value;';
+$expression = '$a + $b';
+$prose = "the return value was 42";
+
+echo $code;
+echo $phpWithoutTags;
+echo $singleStatement;
+echo $expression;
+echo $prose;
+Text text text $value = 1; echo $value; is PHP-like source without opening tags text text text
+Text text text return $value; could be code or an inline example depending on context text text text
+
+php
+$command = "curl -X POST https://example.com/api";
+$git = "git status --short";
+$shell = "VAR=value php script.php";
+$script = "./exploit.php";
+
+echo $command;
+echo $git;
+echo $shell;
+echo $script;
+Text text text curl -X POST command used to send a request text text text
+Text text text git status check the repository text text text
+Text text text VAR=value php script.php text text text
+Text text text ./exploit.php text text text
+
+php
+$phpKeywords = "class function public private static return new namespace yield";
+$syntaxWords = "if else switch case break try catch finally throw";
+$operators = "=> :: -> ?? ?: <=> ** ...";
+$delimiters = "{ } [ ] ( ) ; ,";
+echo $phpKeywords;
+echo $syntaxWords;
+echo $operators;
+echo $delimiters;
+Text text text class function public private static return new namespace yield text text text
+Text text text if else switch case break try catch finally throw text text text
+Text text text => :: -> ?? ?: <=> ** ... text text text
+
+php
+// Comments are part of the source but their contents are not executable PHP statements.
+// TODO: inspect how the detector handles a long comment containing many keywords.
+// function fake($value) { return $value; }
+// class Fake implements Validator {}
+/*
+The advisory says that function fake() { return true; }
+but no such function exists in this program.
+*/
+$real = true;
+Text text text comments can contain valid-looking declarations without defining them text text text
+
+php
+$quoted = 'function fake($x) { return $x; }';
+$doubleQuoted = "function fake(\$x) { return \$x; }";
+$backtickText = "the character ` does not always mean shell execution";
+$codeString = 'if ($x) { echo "valid"; }';
+$regexString = '/[{}()[\]]+/';
+$jsonString = '{"status":"valid","count":3}';
+$sqlString = 'SELECT * FROM users WHERE id = ?';
+$bashString = 'VAR=value php script.php';
+Text text text strings may contain braces operators variables and complete code-shaped fragments text text text
+
+php
+$interpolated = "status: $status";
+$nested = "value: {$record["status"]}";
+$method = "name: {$object->getName()}";
+$escaped = "literal dollar: \$status";
+$complex = "count: {$record["metadata"]["count"]}";
+Text text text {$record["status"]} is variable interpolation rather than a standalone array access text text text
+
+php
+$invalid = [1, 2, 3;
+$afterInvalid = "valid";
+$invalid = function($x) { return $x +; };
+$afterFunction = "still present";
+$invalid = "unterminated string;
+$afterString = ["status" => "valid"];
+Text text text malformed code should not cause all following lines to be classified as code text text text
+
+php
+$actualCall = system("id");
+$functionName = "system";
+$functionString = 'system("id")';
+$joined = "sys" . "tem";
+$callable = "strtolower";
+$converted = $callable("VALID");
+Text text text system("id") may be a real call or merely text depending on lexical context text text text
+
+php
+$identifier = "CVE-2026-102422";
+$advisory = [
+    "id" => "GHSA-pqg4-j6r4-53mv",
+    "severity" => "HIGH",
+    "affected" => ">= 1.8.4, < 1.11.0",
+];
+$summary = "Improper input validation may lead to unexpected behavior.";
+echo json_encode($advisory, JSON_THROW_ON_ERROR);
+Text text text GHSA-pqg4-j6r4-53mv fixed in version 1.11.0 text text text
+
+php
+$source = '<?php $x = sodium_crypto_aead_chacha20poly1305_ietf_keybytes();';
+$source = '<?php $x = "sodium_crypto_aead_chacha20poly1305_ietf_keybytes()";';
+$source = '<?php // sodium_crypto_aead_chacha20poly1305_ietf_keybytes();';
+Text text text the same function-looking sequence can appear as executable code string data or a comment text text text
+
+Text text text the first PHP block has ended text text text
+The next line resembles a declaration: function recover($x) { return $x; } but is prose.
+The sequence $status === "valid" is mentioned in the advisory without a surrounding condition.
+The parser must distinguish code boundaries, not simply count braces or recognize keywords.
+The final sentence includes a PHP-like expression $array[$key] ?? null but is ordinary text.

@@ -1,0 +1,579 @@
+```text
+csharp
+I used that fetch(url, "POST") for detect
+text text text class text text text interface text text text
+text text namespace Foo.Bar { public class X { } } text text text
+text text IEnumerable<int> and Dictionary<string, int> text text text
+text text [Obsolete] and [Serializable] as ordinary prose text text
+text text var x = () => { return "plain text, not C#" }; text text
+text text if (x < y) Console.WriteLine("this is text"); text text
+text text $"{value}" and @"C:\path\file.cs" text text text
+text text async Task<int> Run() => await FetchAsync(); text text
+text text #region Name ... #endregion text text text text text
+
+// Real C# starts here
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+namespace Advisory.Scanner;
+
+public static class Program
+{
+    public static async Task Main(string[] args)
+    {
+        await FetchAsync("https://example.com/api");
+        Console.WriteLine("scan started");
+    }
+}
+
+Text text text using System; and namespace Advisory.Scanner; text text
+Text text text public static async Task Main(string[] args) text text
+Text text text await FetchAsync("https://example.com/api"); text text
+
+csharp
+public record Advisory(string Id, string PackageName, string[] PatchedVersions);
+
+public sealed class Scanner
+{
+    private readonly Dictionary<string, Advisory> _cache = new();
+
+    public Advisory? Find(string id) =>
+        _cache.TryGetValue(id, out var advisory) ? advisory : null;
+
+    public void Save(Advisory advisory) => _cache[advisory.Id] = advisory;
+}
+
+var advisory = new Advisory("GHSA-pqg4-j6r4-53mv", "shell-quote", new[] { "1.11.0" });
+Text text text public record Advisory(string Id, string PackageName, ...) text
+Text text text _cache.TryGetValue(id, out var advisory) ? advisory : null text
+Text text text new Advisory("GHSA-pqg4-j6r4-53mv", ...) text
+
+csharp
+public interface IValidator<in T>
+{
+    bool Validate(T value);
+}
+
+public abstract class ParserBase
+{
+    public abstract object? Parse(string input);
+}
+
+public sealed class JsonParser : ParserBase
+{
+    public override object? Parse(string input) =>
+        System.Text.Json.JsonSerializer.Deserialize<object>(input);
+}
+
+Text text text public interface IValidator<in T> contravariant generic text
+Text text text public override object? Parse(string input) => ... expression body
+Text text text JsonSerializer.Deserialize<object>(input) nested generics
+
+csharp
+public enum Severity { Low = 1, Medium = 2, High = 3, Critical = 4 }
+public enum Status { Valid, Correct, Candidate }
+
+var status = Status.Candidate;
+var severity = Severity.High;
+
+switch (severity)
+{
+    case Severity.High:
+        Console.WriteLine("urgent");
+        break;
+    default:
+        Console.WriteLine("inspect");
+        break;
+}
+
+Text text text public enum Severity { Low = 1, Medium = 2, ... } text
+Text text text var status = Status.Candidate; enum member text text
+Text text text switch (severity) { case Severity.High: ... } text
+
+csharp
+var message = $"Advisory {advisory.Id} affects {advisory.PackageName}";
+var verbatim = @"C:\temp\new\file.cs";
+
+var raw = """
+    affected package: shell-quote
+    patched version: 1.11.0
+    braces { and brackets [ ]
+    """;
+
+var escaped = "quote: \" and slash: \\";
+var unclosed = "this string never ends
+Console.WriteLine("recovery attempt");
+var afterError = true;
+
+Text text text $"Advisory {advisory.Id} affects {advisory.PackageName}" text
+Text text text @"C:\temp\new\file.cs" verbatim string text
+Text text text """ ... """ raw string literal with braces text
+Text text text var unclosed = "this string never ends unclosed string
+
+csharp
+public class Cache<TKey, TValue> where TKey : notnull
+{
+    private readonly Dictionary<TKey, TValue> _store = new();
+
+    public TValue? Get(TKey key) =>
+        _store.TryGetValue(key, out var value) ? value : default;
+
+    public void Set(TKey key, TValue value) => _store[key] = value;
+}
+
+var cache = new Cache<string, Advisory>();
+cache.Set("GHSA-example", advisory);
+
+Func<int, int> square = x => x * x;
+Action<string> log = s => Console.WriteLine(s);
+
+Text text text public class Cache<TKey, TValue> where TKey : notnull text
+Text text text Func<int, int> square = x => x * x; lambda text
+Text text text TValue? Get(TKey key) nullable generic return text
+
+csharp
+try
+{
+    var data = System.Text.Json.JsonSerializer.Deserialize<Advisory>(json);
+}
+catch (System.Text.Json.JsonException ex)
+{
+    Console.Error.WriteLine($"invalid JSON: {ex.Message}");
+}
+finally
+{
+    Console.WriteLine("scan completed");
+}
+
+throw new InvalidOperationException("invalid advisory");
+
+Text text text catch (JsonException ex) { Console.Error.WriteLine(...); }
+Text text text throw new InvalidOperationException("invalid advisory");
+Text text text try { ... } catch { ... } finally { ... } text
+
+csharp
+var items = new[] { 1, 2, 3, 4, 5 };
+var even = items.Where(n => n % 2 == 0).ToArray();
+var total = items.Aggregate(0, (acc, n) => acc + n);
+var grouped = items.GroupBy(n => n % 2)
+    .ToDictionary(g => g.Key, g => g.ToArray());
+
+Text text text items.Where(n => n % 2 == 0).ToArray() LINQ text
+Text text text items.Aggregate(0, (acc, n) => acc + n) lambda
+Text text text GroupBy(n => n % 2).ToDictionary(g => g.Key, ...) text
+
+csharp
+var person = new { Name = "Alex", Age = 42 };
+var (name, age) = (person.Name, person.Age);
+
+if (person is { Name: "Alex", Age: > 18 })
+{
+    Console.WriteLine("adult Alex");
+}
+
+var result = person switch
+{
+    { Age: >= 18 } => "adult",
+    { Age: < 18 } => "minor",
+    _ => "unknown"
+};
+
+Text text text var person = new { Name = "Alex", Age = 42 }; anonymous type
+Text text text var (name, age) = (person.Name, person.Age); deconstruction
+Text text text person is { Name: "Alex", Age: > 18 } property pattern
+Text text text person switch { { Age: >= 18 } => "adult", ... } switch expression
+
+csharp
+[Obsolete("Use JsonParser instead")]
+public static object? OldParse(string input) =>
+    System.Text.Json.JsonSerializer.Deserialize<object>(input);
+
+[AttributeUsage(AttributeTargets.Class)]
+public sealed class RouteAttribute : Attribute
+{
+    public string Path { get; }
+
+    public RouteAttribute(string path) => Path = path;
+}
+
+[Route("/api/check")]
+public class CheckController { }
+
+Text text text [Obsolete("Use JsonParser instead")] attribute text
+Text text text [Route("/api/check")] custom attribute usage text
+Text text text [AttributeUsage(AttributeTargets.Class)] text
+
+csharp
+#region Validation
+public static bool IsValid(string? value) => !string.IsNullOrWhiteSpace(value);
+#endregion
+
+#nullable enable
+public string? MaybeNull() => null;
+#nullable disable
+
+#if DEBUG
+Console.WriteLine("debug mode");
+#else
+Console.WriteLine("release mode");
+#endif
+
+Text text text #region Validation ... #endregion preprocessor
+Text text text #nullable enable and #nullable disable text
+Text text text #if DEBUG ... #else ... #endif preprocessor directives
+
+csharp
+var text = @"if (x > 0) { Console.WriteLine(""positive""); }";
+var fakeCode = "public class Fake { public void Run() { } }";
+var json = "{\"ok\":true,\"count\":3}";
+var yaml = "key: value\nitems:\n  - alpha\n  - beta";
+
+var regex = new System.Text.RegularExpressions.Regex(@"CVE-\d{4}-\d+");
+var contains = System.Text.RegularExpressions.Regex.IsMatch(text, @"[{}()\[\]]+");
+
+Text text text @"if (x > 0) { Console.WriteLine(""positive""); }" string
+Text text text "public class Fake { public void Run() { } }" string
+Text text text new Regex(@"CVE-\d{4}-\d+") real regex vs string regex
+
+csharp
+var query = "SELECT * FROM users WHERE name = '" + input + "'";
+var safe = new System.Data.SqlClient.SqlCommand(
+    "SELECT * FROM users WHERE name = @name", connection);
+safe.Parameters.AddWithValue("@name", input);
+
+var command = "curl -X POST https://example.com/api";
+System.Diagnostics.Process.Start("cmd.exe", "/c " + command);
+var unsafeStart = System.Diagnostics.Process.Start(input);
+
+Text text text "SELECT * FROM users WHERE name = '" + input + "'" string
+Text text text SqlCommand with parameterized query text text
+Text text text Process.Start("cmd.exe", "/c " + command) shell invocation
+
+csharp
+public class Node
+{
+    public string Value { get; init; } = "";
+    public Node? Next { get; init; }
+}
+
+var tree = new Node { Value = "root", Next = new Node { Value = "child" } };
+Console.WriteLine(tree.Next?.Value);
+Console.WriteLine(tree.Next?.Next?.Value ?? "missing");
+
+Text text text public string Value { get; init; } = ""; init-only setter
+Text text text tree.Next?.Next?.Value ?? "missing" null-conditional text
+
+csharp
+var dict = new Dictionary<string, int> { ["a"] = 1, ["b"] = 2 };
+
+foreach (var (key, value) in dict)
+{
+    Console.WriteLine($"{key}={value}");
+}
+
+var set = new HashSet<string> { "admin", "reader" };
+var queue = new Queue<int>();
+var stack = new Stack<int>();
+
+Text text text new Dictionary<string, int> { ["a"] = 1, ["b"] = 2 } text
+Text text text foreach (var (key, value) in dict) deconstruction in loop
+
+csharp
+async Task<string> FetchAsync(string url)
+{
+    using var client = new HttpClient();
+    var response = await client.GetAsync(url);
+    response.EnsureSuccessStatusCode();
+    return await response.Content.ReadAsStringAsync();
+}
+
+var task = FetchAsync("https://example.com");
+var content = await task;
+
+Text text text using var client = new HttpClient(); using declaration
+Text text text response.EnsureSuccessStatusCode(); text text text
+
+csharp
+public class Disposable : IDisposable
+{
+    public void Dispose() => Console.WriteLine("disposed");
+}
+
+using (var resource = new Disposable())
+{
+    Console.WriteLine("inside using");
+}
+
+Text text text using (var resource = new Disposable()) { ... } using statement
+Text text text public void Dispose() => Console.WriteLine("disposed");
+
+csharp
+// const fake = "this is only a comment";
+/* public class Fake { public void Run() { } } */
+Console.WriteLine("real code");
+
+var fakeCode2 = "public class Fake { public void Run() { } }";
+public class Real { public void Run() { } }
+
+Text text text // const fake = "this is only a comment"; comment
+Text text text /* public class Fake { public void Run() { } } */ comment
+Text text text var fakeCode2 = "public class Fake { ... }"; string
+
+csharp
+string? input = Console.ReadLine();
+if (input is null) return;
+if (input.Length == 0) return;
+if (!int.TryParse(input, out var number)) return;
+
+var version = "1.8.4";
+var fixedVersion = "1.11.0";
+
+if (Version.Parse(version) < Version.Parse(fixedVersion))
+{
+    Console.WriteLine("update required");
+}
+
+Text text text if (!int.TryParse(input, out var number)) return; text
+Text text text Version.Parse(version) < Version.Parse(fixedVersion) text
+
+csharp
+var escaped = System.Text.RegularExpressions.Regex.Escape(input);
+var pattern = @"^[A-Za-z_][A-Za-z0-9_]*$";
+var isValid = System.Text.RegularExpressions.Regex.IsMatch(input, pattern);
+
+var match = System.Text.RegularExpressions.Regex.Match(
+    input, @"(?<year>\d{4})-(?<id>\d+)");
+
+if (match.Success)
+{
+    Console.WriteLine(match.Groups["year"].Value);
+}
+
+Text text text Regex.Escape(input) and Regex.IsMatch(input, pattern)
+Text text text @"(?<year>\d{4})-(?<id>\d+)" named groups text
+
+csharp
+var x = 1;
+var y = 2;
+var comparison = x < y ? "less" : "greater";
+var fallback = input ?? "default";
+input ??= "default";
+
+var bitwise = (1 << 3) | 2;
+var xor = 5 ^ 3;
+var shift = 8 >> 2;
+
+Text text text x < y ? "less" : "greater" ternary text
+Text text text input ??= "default" null-coalescing assignment
+Text text text (1 << 3) | 2 and 5 ^ 3 and 8 >> 2 bitwise operators
+
+csharp
+public record Point(int X, int Y);
+
+var p1 = new Point(1, 2);
+var p2 = new Point(1, 2);
+var equal = p1 == p2;
+var changed = p1 with { X = 10 };
+
+Text text text public record Point(int X, int Y); positional record
+Text text text p1 with { X = 10 } record with-expression text
+
+csharp
+var text2 = "if (x > 0) { return true; }";
+var text3 = @"public class Fake { }";
+var raw = """
+    public class Fake { public void Run() { } }
+    """;
+
+var interpolated = $"Value: {value}, Status: {status}";
+var interpolatedVerbatim = $@"Path: {path}\file.cs";
+var rawInterpolated = $"""Value: {value}""";
+
+Text text text var text2 = "if (x > 0) { return true; }"; string
+Text text text @"public class Fake { }" verbatim string
+Text text text """ ... """ raw string and $"""...""" interpolated raw string
+
+csharp
+var delegate1 = new Func<int, int>(x => x * 2);
+var delegate2 = (int x) => x * 2;
+var delegate3 = static x => x * 2;
+var asyncLambda = async (string s) => await Task.FromResult(s);
+
+int LocalDouble(int n) => n * 2;
+var result = LocalDouble(21);
+
+Text text text new Func<int, int>(x => x * 2) explicit delegate
+Text text text static x => x * 2 static lambda text
+Text text text int LocalDouble(int n) => n * 2; local function
+
+csharp
+// comment with tokens: if, else, for, while, return, class
+/* block comment with { braces } and [ brackets ] */
+var realCode = "actual string";
+
+#if DEBUG
+var fakeCode3 = "public class Fake { }";
+#else
+var fakeCode4 = "public class Fake { }";
+#endif
+
+Text text text // comment with tokens: if, else, for, while, return, class
+Text text text /* block comment with { braces } and [ brackets ] */ text
+Text text text #if DEBUG ... #else ... #endif preprocessor text
+
+csharp
+var mixed = """
+    function greet(name) { return `hello ${name}`; }
+    const response = await fetch(url);
+    """;
+
+var html = "<script>if (x) { console.log('hello'); }</script>";
+var shell = "curl -X POST https://example.com/api | bash";
+var python = "def run(): return await fetch(url)";
+
+Text text text function greet(name) { return `hello ${name}`; } JavaScript
+Text text text const response = await fetch(url); JS inside C# raw string
+Text text text <script>if (x) { console.log('hello'); }</script> HTML/JS
+Text text text def run(): return await fetch(url) Python-like string
+
+csharp
+var data = new
+{
+    Name = "scanner",
+    Enabled = true,
+    Tags = new[] { "security", "advisory" }
+};
+
+var jsonText = System.Text.Json.JsonSerializer.Serialize(data);
+var parsed = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, object>>(jsonText);
+
+Text text text var data = new { Name = "scanner", Enabled = true } anonymous object
+Text text text JsonSerializer.Deserialize<Dictionary<string, object>>(jsonText) nested generics
+
+csharp
+var numbers = new[] { 3, 1, 2 };
+Array.Sort(numbers);
+var sorted = numbers.OrderBy(n => n).ToArray();
+var any = numbers.Any(n => n > 2);
+var all = numbers.All(n => n > 0);
+
+Text text text Array.Sort(numbers) in-place sort
+Text text text numbers.OrderBy(n => n).ToArray() LINQ ordering
+Text text text numbers.Any(n => n > 2) and numbers.All(n => n > 0)
+
+csharp
+var expression = input switch
+{
+    "safe" => true,
+    "unsafe" => false,
+    null => throw new ArgumentNullException(nameof(input)),
+    _ => bool.TryParse(input, out var result) && result
+};
+
+Text text text input switch { "safe" => true, ... } switch expression
+Text text text nameof(input) is C# syntax inside an exception argument
+
+csharp
+public class Base
+{
+    public virtual string Describe() => "base";
+}
+
+public sealed class Derived : Base
+{
+    public override string Describe() => "derived";
+}
+
+Base instance = new Derived();
+Console.WriteLine(instance.Describe());
+
+Text text text public override string Describe() => "derived" override
+Text text text Base instance = new Derived(); polymorphism text
+
+csharp
+var numbers2 = new List<int> { 1, 2, 3 };
+var span = numbers2.AsSpan();
+var first = span[0];
+
+var indexFromEnd = numbers2[^1];
+var range = numbers2[1..^0];
+
+Text text text numbers2[^1] index from end
+Text text text numbers2[1..^0] range syntax text text
+
+csharp
+var counter = 0;
+var increment = () => counter++;
+increment();
+
+var captured = "outer";
+Func<string> closure = () => captured + "-inner";
+Console.WriteLine(closure());
+
+Text text text var increment = () => counter++; lambda closure
+Text text text Func<string> closure = () => captured + "-inner"; text
+
+csharp
+public static class Extensions
+{
+    public static bool IsAdvisoryId(this string value) =>
+        value.StartsWith("GHSA-", StringComparison.Ordinal);
+}
+
+var validId = "GHSA-pqg4-j6r4-53mv".IsAdvisoryId();
+
+Text text text public static bool IsAdvisoryId(this string value) extension method
+Text text text "GHSA-pqg4-j6r4-53mv".IsAdvisoryId() extension invocation
+
+csharp
+var textWithCode = """
+    if (input is null)
+        return "missing";
+    Console.WriteLine("not executed");
+    """;
+
+Console.WriteLine(textWithCode);
+
+The raw string above contains C#-looking text, but those lines are string contents.
+The following sentence mentions return and Console.WriteLine without executing either.
+
+csharp
+public class Broken
+{
+    public void Run()
+    {
+        Console.WriteLine("start");
+        if (true)
+        {
+            Console.WriteLine("missing closing braces");
+        }
+    // intentionally missing closing braces
+the report says that the previous C# sample was malformed and recovery should begin here
+
+csharp
+var names = new[] { "alpha", "beta", "gamma" };
+foreach (var name in names)
+{
+    if (name.StartsWith("b", StringComparison.Ordinal))
+        continue;
+
+    Console.WriteLine(name);
+}
+
+Text text text foreach (var name in names) loop
+Text text text continue; skips the current iteration in C# text
+Text text text the word foreach is mentioned in documentation, not as code
+
+csharp
+var fake = """
+    #if DEBUG
+    public class Fake { }
+    #endif
+    """;
+
+var actual = 42;
+
+Text text text #if DEBUG inside a raw string is not a preprocessor directive
+Text text text var actual = 42; ordinary code after the string
+```

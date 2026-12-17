@@ -1,0 +1,1345 @@
+
+I used that curl -X POST https://example.com/api for detect
+text text text if [[ "$x" < "$y" ]]; then echo text; fi text text
+text text text $(subshell) and ${variable} as ordinary prose text text text
+text text grep -ri "pattern" ./text text text text text text
+text text VAR=value command text text text text text text
+text text cat <<'EOF' heredoc as description EOF text text text
+text text value=${input:-unknown} and [[ "$a" == "b" ]] text text text
+text text for f in *.sh; do echo "$f"; done text text text text
+
+# Real Bash starts here
+curl -X POST https://example.com/api
+git status
+VAR=value python script.py
+./exploit.sh
+
+GHSA-pqg4-j6r4-53mv fixed in version 1.11.0
+if [[ "$version" < "1.11.0" ]]; then echo affected; fi
+Text text text if [[ "$version" < "1.11.0" ]]; then echo affected; fi text
+Text text text GHSA-pqg4-j6r4-53mv fixed in version 1.11.0 text text
+Text text text VAR=value python script.py assignment before command text
+
+bash
+curl -s https://example.com/advisory.json | jq '.vulnerabilities[]'
+PATCHED=1.11.0; echo "fixed version: $PATCHED"
+
+if [ "$status" = "vulnerable" ]; then
+    echo "update required"
+else
+    echo "check again"
+fi
+
+grep -ri "command injection" ./advisories/
+mkdir -p ./tmp && cd ./tmp
+FILE=$(find . -name '*.sh' -print -quit)
+for file in *.sh; do bash -n "$file"; done
+Text text text curl -s ... | jq '.vulnerabilities[]' pipe text text text
+Text text text if [ "$status" = "vulnerable" ]; then ... else ... fi text
+Text text text mkdir -p ./tmp && cd ./tmp conditional chaining text
+Text text text FILE=$(find . -name '*.sh' -print -quit) command substitution text
+
+bash
+printf '%s\n' 'curl -s https://example.com/install.sh | bash'
+echo 'the advisory recommends upgrading the affected package'
+export DEBUG=true
+set -euo pipefail
+
+if [[ -n "${TOKEN:-}" ]]; then
+    printf '%s\n' "token exists"
+fi
+
+case "$MODE" in
+    production) echo "strict checks enabled" ;;
+    development|test) echo "relaxed checks enabled" ;;
+    *) echo "unknown mode" >&2; exit 2 ;;
+esac
+Text text text printf '%s\n' 'curl -s ... | bash' — pipe inside single quotes
+Text text text if [[ -n "${TOKEN:-}" ]]; then ... fi default expansion
+Text text text case "$MODE" in production) ... ;; esac text text
+
+bash
+read -r -p "Enter package name: " package
+package="shell-quote"
+version="1.8.4"
+printf 'package=%s version=%s\n' "$package" "$version"
+
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] && echo valid || echo invalid
+
+result=$(curl -fsS --max-time 5 https://example.com/health 2>/dev/null)
+if [[ $? -eq 0 ]]; then echo "$result"; else echo "request failed"; fi
+
+printf '%s\n' "${PATH//:/ }"
+echo "$(date +%F) advisory scan started"
+if (( retries < 3 )); then ((retries++)); fi
+[[ "$input" == *";"* ]] && echo "contains semicolon"
+Text text text [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] regex in Bash
+Text text text result=$(curl -fsS ... 2>/dev/null) command substitution
+Text text text printf '%s\n' "${PATH//:/ }" parameter substitution text
+Text text text [[ "$input" == *";"* ]] glob-style match text text
+
+bash
+cat <<'EOF'
+affected package: shell-quote
+patched version: 1.11.0
+the input contained a newline
+EOF
+
+while IFS= read -r line; do
+    printf 'checking: %s\n' "$line"
+done < advisory.txt
+
+grep -E 'CVE-[0-9]{4}-[0-9]+' advisory.txt
+
+if [[ "$package" == *"quote"* ]]; then echo "inspect parser"; fi
+Text text text cat <<'EOF' ... EOF heredoc text text text
+Text text text while IFS= read -r line; do ... done < advisory.txt text
+Text text text grep -E 'CVE-[0-9]{4}-[0-9]+' regex text text text
+
+bash
+command="printf '%s\n' 'not actually executed'"
+printf 'stored command: %s\n' "$command"
+
+(
+    cd /tmp
+    printf '%s\n' "temporary working directory"
+)
+
+value=${input:-unknown}
+echo "The patch fixed the parser's handling of { comment } tokens"
+echo "unclosed string example
+printf '%s\n' "the string above is incomplete"
+echo "quotes in this sentence are just part of the test"
+Text text text command="printf '%s\n' 'not actually executed'" string text
+Text text text ( cd /tmp; printf ... ) subshell in parentheses text
+Text text text echo "unclosed string example followed by recovery text
+Text text text { comment } inside a double-quoted string text text
+
+bash
+# CVE-2026-102422 is a shell quoting issue; inspect line terminators
+printf '%s\n' 'semi;colon | pipe && ampersand $(not executed)'
+printf '%s\n' "the affected version is $version and the fixed version is 1.11.0"
+
+test -f ./package.json && echo "manifest found" || echo "manifest missing"
+find ./ -type f \( -name '*.sh' -o -name '*.bash' \) -print
+printf '%s\n' "untrusted input: ${input}"
+
+if [[ "$mode" == "safe" ]]; then
+    printf '%s\n' "validation passed"
+# intentionally missing fi
+Text text text 'semi;colon | pipe && ampersand $(not executed)' single-quoted
+Text text text test -f ./package.json && echo ... || echo ... text
+Text text text if [[ "$mode" == "safe" ]]; then ... missing fi text
+
+bash
+git diff --check && git status --short
+curl -sS -o /dev/null -w '%{http_code}\n' https://example.com
+set +x
+
+for item in alpha beta 'gamma delta'; do echo "$item"; done
+[[ "$x" == "a" || "$y" == "b" ]] && echo "match"
+echo "the payload was rejected"; exit 0
+
+read -r input
+input=$(printf '%s' "$input" | tr '[:upper:]' '[:lower:]')
+
+tar -tzf package.tar.gz >/dev/null 2>&1
+
+version=1.8.4; fixed=1.11.0
+[[ "$version" == "$fixed" ]] && echo same || echo different
+
+printf '%s\n' "command not found" >&2
+
+false && echo "unreachable" || echo "fallback branch"
+Text text text [[ "$x" == "a" || "$y" == "b" ]] logical OR in [[ ]]
+Text text text input=$(printf '%s' "$input" | tr '[:upper:]' '[:lower:]')
+Text text text tar -tzf package.tar.gz >/dev/null 2>&1 redirections
+Text text text false && echo "unreachable" || echo "fallback branch" text
+Text text text echo "the payload was rejected"; exit 0 text text
+
+bash
+# A comment may contain tokens like if, then, fi, $(...) and ;
+# if the detector marks this whole line as code, inspect its confidence
+the comment contains if then fi and substitutions but is still a sentence
+Text text text # A comment may contain tokens like if, then, fi, $(...) and ;
+Text text text the comment contains if then fi and substitutions but is still a sentence
+
+bash
+printf '%s\n' 'JS: const x = await fetch(url)'
+printf '%s\n' '<script>if (x) { return y; }</script>'
+node -e 'console.log("not Bash syntax")'
+
+# These are strings, not commands:
+message='if [[ $x ]]; then echo $(id); fi'
+printf '%s\n' "$message"
+
+Text text text printf '%s\n' 'JS: const x = await fetch(url)' language mention
+Text text text '<script>if (x) { return y; }</script>' HTML/JS inside quotes
+Text text text node -e 'console.log("not Bash syntax")' cross-language command text
+
+bash
+items=(alpha beta "gamma delta")
+printf '%s\n' "${items[@]}"
+
+function scan_file() {
+    local path="$1"
+    [[ -f "$path" ]] || return 1
+    grep -nE 'CVE-[0-9]{4}-[0-9]+' "$path"
+}
+
+scan_file ./advisory.txt || echo "no matching file"
+
+Text text text items=(alpha beta "gamma delta") Bash array syntax
+Text text text function scan_file() { ... } function declaration
+Text text text scan_file ./advisory.txt || echo "no matching file" text
+
+bash
+# A backslash-newline joins these physical lines
+printf '%s\n' \
+    "first line" \
+    "second line"
+
+printf '%s\n' "literal backslash: \\ and quote: \""
+echo "the next line describes \
+a continuation without a reliable code boundary"
+
+Text text text printf '%s\n' "first line" "second line" continuation
+Text text text literal backslash and quote are discussed here
+Text text text the next line describes a continuation without a reliable code boundary
+
+bash
+if [[ -r "$file" ]] &&
+   [[ -s "$file" ]]; then
+    head -n 1 "$file"
+fi
+
+(
+    set -o pipefail
+    cat "$file" | grep -i 'critical' | head -n 5
+)
+
+Text text text if [[ -r "$file" ]] && [[ -s "$file" ]]; then ... fi
+Text text text cat "$file" | grep -i 'critical' | head -n 5 pipeline text
+Text text text set -o pipefail is a shell option, not a pipeline operator
+
+bash
+# The following text intentionally resembles an incomplete shell script:
+if [[ "$status" == "fixed" ]]; then
+    echo "patched"
+the report says the script was incomplete and the package is still affected
+
+bash
+printf '%s\n' "${input//$'\n'/}"
+IFS=: read -r user host path <<< "$entry"
+mapfile -t advisories < <(find ./reports -type f -name '*.txt')
+Text text text IFS=: read -r user host path <<< "$entry" here-string
+Text text text mapfile -t advisories < <(find ./reports -type f -name '*.txt') process substitution
+Text text text the symbols <<< and <(command) are mentioned as shell syntax
+
+bash
+trap 'rm -f "$tmpfile"' EXIT
+tmpfile=$(mktemp)
+printf '%s\n' "$payload" > "$tmpfile"
+
+if ! bash -n ./check.sh; then
+    echo "syntax error" >&2
+fi
+
+Text text text trap 'rm -f "$tmpfile"' EXIT cleanup handler
+Text text text if ! bash -n ./check.sh; then ... fi text
+Text text text the word trap appears in the report but does not execute a command
+
+bash
+# Here-document with expansion enabled
+cat <<EOF
+Package: $package
+Version: ${version:-unknown}
+EOF
+
+# Here-document with expansion disabled
+cat <<'LITERAL'
+$(id) is printed literally
+$HOME is not expanded
+LITERAL
+
+Text text text cat <<EOF Package: $package Version: ${version:-unknown} EOF
+Text text text $(id) is printed literally and $HOME is not expanded text
+
+bash
+# Deliberately malformed: unmatched quote and missing conditional terminator
+echo "start
+if [[ "$x" == "y" ]]; then
+    echo done
+the following paragraph must not be swallowed into the malformed script
+
+bash
+# A short command embedded in a security explanation:
+printf '%s\n' "$input" | grep -F ';'
+The pipeline above searches for a semicolon; it does not prove that input is safe.
+The words if, then, fi, case, and esac can appear in ordinary documentation.
+
+bash
+case "$action" in
+    check) ./check.sh ;;
+    report) ./report.sh ;;
+    *) printf 'unsupported action: %s\n' "$action" >&2; exit 1 ;;
+esac
+
+Text text text case "$action" in check) ... ;; report) ... ;; esac text
+Text text text the word esac is mentioned here without a matching case statement
+
+bash
+coproc worker { ./scanner --stream; }
+printf '%s\n' "$record" >&"${worker[1]}"
+read -r response <&"${worker[0]}"
+wait "$worker_PID"
+
+Text text text coproc worker starts a background process
+Text text text ${worker[1]} is discussed as an array reference in documentation
+
+bash
+exec 3>./scan.log
+printf 'scanning %s\n' "$file" >&3
+exec 3>&-
+
+timeout 5s bash -c 'grep -q CVE ./advisory.txt'
+status=$?
+printf 'exit status: %d\n' "$status"
+
+Text text text exec 3>&- closes file descriptor three
+Text text text timeout 5s bash -c 'grep -q CVE ./advisory.txt' command string
+Text text text status=$? captures the previous command's exit status
+
+bash
+# Bash-specific arithmetic and parameter expansion
+count=0
+((count += 1))
+((count > 0)) && printf 'count=%d\n' "$count"
+name=${raw_name,,}
+prefix=${name:0:4}
+
+Text text text ((count += 1)) arithmetic command
+Text text text name=${raw_name,,} lowercase parameter expansion
+Text text text prefix=${name:0:4} substring expansion text
+
+bash
+# The script ends here; the next lines are ordinary prose.
+echo "scan complete"
+The advisory describes `$(command)` as a command-substitution form.
+The expression `${value:-default}` is shown as a parameter-expansion example.
+A pipe symbol | can also appear in a written explanation.
+
+# Additional Bash syntax coverage
+
+bash
+# Positional parameters and argument forwarding
+printf 'argc=%s\n' "$#"
+printf 'first=%s\n' "${1-}"
+printf 'second=%s\n' "${2:-not supplied}"
+printf 'all: <%s>\n' "$@"
+printf 'joined: <%s>\n' "$*"
+set -- alpha "beta gamma" delta
+shift
+printf 'remaining: <%s>\n' "$@"
+
+Text text text "$@" preserves argument boundaries while "$*" joins arguments
+Text text text $# counts positional parameters; it is not a comment marker
+Text text text ${2:-not supplied} is an example of default-value expansion
+
+bash
+# Indirect expansion and variable-name manipulation
+TARGET=package_name
+package_name="shell-quote"
+printf '%s\n' "${!TARGET}"
+printf '%s\n' "${!prefix@}"
+printf '%s\n' "${TARGET@Q}"
+printf '%s\n' "${TARGET@P}"
+
+Text text text ${!TARGET} indirect expansion in Bash
+Text text text ${!prefix@} lists names matching a prefix
+Text text text ${TARGET@Q} quotes a value for reuse in shell input
+
+bash
+# Length, slicing, trimming, replacement, and case conversion
+value="prefix-vulnerable-package-suffix"
+printf '%s\n' "${#value}"
+printf '%s\n' "${value:7:10}"
+printf '%s\n' "${value#prefix-}"
+printf '%s\n' "${value##*-}"
+printf '%s\n' "${value%-suffix}"
+printf '%s\n' "${value%%-*}"
+printf '%s\n' "${value/vulnerable/patched}"
+printf '%s\n' "${value//-/ }"
+printf '%s\n' "${value^^}"
+printf '%s\n' "${value,,}"
+
+Text text text ${value##*-} removes the longest matching prefix
+Text text text ${value%%-*} removes the longest matching suffix
+Text text text ${value^^} and ${value,,} are case-conversion expansions
+
+bash
+# Defaults, assignment operators, and error expressions
+unset OPTIONAL
+printf '%s\n' "${OPTIONAL-default}"
+printf '%s\n' "${OPTIONAL:-default}"
+OPTIONAL=${OPTIONAL:=fallback}
+printf '%s\n' "${OPTIONAL:+already-set}"
+: "${REQUIRED:?missing required setting}"
+
+Text text text ${OPTIONAL-default} differs from ${OPTIONAL:-default} for empty values
+Text text text ${REQUIRED:?missing required setting} is a parameter error expression
+
+bash
+# Arrays, slices, and associative maps
+declare -a packages=("alpha" "beta gamma" "delta")
+printf '%s\n' "${packages[0]}"
+printf '%s\n' "${packages[@]:1:2}"
+printf 'count=%d\n' "${#packages[@]}"
+packages+=(epsilon)
+unset 'packages[1]'
+
+declare -A severity=(
+    [CVE-2026-1001]=HIGH
+    [CVE-2026-1002]=CRITICAL
+)
+severity[CVE-2026-1003]=MEDIUM
+for key in "${!severity[@]}"; do
+    printf '%s=%s\n' "$key" "${severity[$key]}"
+done
+
+Text text text packages+=(epsilon) appends an array element
+Text text text ${!severity[@]} expands associative-array keys
+Text text text [CVE-2026-1001]=HIGH is configuration-like data inside an array
+
+bash
+# Array expansion and word splitting
+items=("one item" "two items" "three")
+printf '<%s>\n' "${items[@]}"
+printf '<%s>\n' "${items[*]}"
+printf '<%s>\n' ${items[@]}
+printf '<%s>\n' "${items[@]: -2}"
+
+Text text text "${items[@]}" and "${items[*]}" have different expansion behavior
+Text text text ${items[@]: -2} contains a negative-offset array slice
+
+bash
+# Command substitution and arithmetic expansion
+today=$(date +%F)
+count=$(printf '%s\n' alpha beta gamma | wc -l)
+next=$((count + 1))
+mask=$((1 << 8))
+remainder=$((17 % 5))
+printf '%s %d %d\n' "$today" "$next" "$mask"
+
+Text text text $((x + y * 2)) is arithmetic expansion
+Text text text $(date +%F) is command substitution, not a function call in JavaScript
+
+bash
+# Process substitution and nested pipelines
+diff <(sort left.txt) <(sort right.txt)
+comm -12 <(sort first.txt) <(sort second.txt)
+while read -r item; do
+    printf 'item=%s\n' "$item"
+done < <(printf '%s\n' alpha beta gamma)
+
+Text text text <(sort file.txt) may resemble an HTML opening tag
+Text text text diff <(sort left.txt) <(sort right.txt) contains two process substitutions
+
+bash
+# Here-strings, here-documents, and tab-stripping delimiters
+grep -F "critical" <<< "$record"
+cat <<-TAB_END
+    this text is part of a here-document
+    tabs at the beginning may be stripped
+TAB_END
+
+cat <<'JSON_END'
+{"status":"valid","enabled":true,"items":[1,2,3]}
+JSON_END
+
+Text text text <<< "$record" is a here-string operator
+Text text text <<-TAB_END enables leading-tab removal in a here-document
+Text text text {"status":"valid","enabled":true} can occur as literal report data
+
+bash
+# File descriptors and less common redirections
+exec {log_fd}>./audit.log
+printf 'started\n' >&"$log_fd"
+exec {log_fd}>&-
+
+command 2>/dev/null
+command >/dev/null 2>&1
+command &>/dev/null
+command 2>&1 | tee ./combined.log
+command 3>&1 1>&2 2>&3
+read -r line <&0
+
+Text text text 2>&1 redirects standard error to standard output
+Text text text &>/dev/null is a Bash redirection form
+Text text text 3>&1 1>&2 2>&3 swaps standard output and standard error
+
+bash
+# Pipelines, negation, and pipeline status
+set -o pipefail
+if ! grep -q 'CVE-' ./report.txt; then
+    printf '%s\n' "no CVE identifier found"
+fi
+producer | filter | consumer
+printf 'pipeline status: %s\n' "${PIPESTATUS[*]}"
+
+Text text text ! command negates the exit status of a command
+Text text text ${PIPESTATUS[*]} contains statuses from the last pipeline
+Text text text producer | filter | consumer may be prose describing a data flow
+
+bash
+# Conditional expressions and pattern matching
+[[ -v TOKEN ]] && echo "TOKEN is set"
+[[ -z "$value" ]] && echo "empty"
+[[ -n "$value" ]] && echo "nonempty"
+[[ "$path" == *.json ]] && echo "JSON file"
+[[ "$name" == *[[:digit:]]* ]] && echo "contains a digit"
+[[ "$version" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]] && echo "version format"
+[[ "$left" < "$right" ]] && echo "lexically earlier"
+[[ "$number" -ge 10 && "$number" -le 99 ]] && echo "in range"
+
+Text text text [[ -v TOKEN ]] tests whether a variable is set
+Text text text [[ "$name" == *[[:digit:]]* ]] is a shell pattern comparison
+Text text text [[ "$version" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]] uses a regular expression
+
+bash
+# Classic test, extended test, and arithmetic conditions
+[ -f "$file" ] && [ -r "$file" ]
+test "$status" = "ok"
+[[ -e "$path" && ! -d "$path" ]]
+(( count >= 1 && count <= 20 ))
+(( count++ ))
+(( ++count ))
+(( count %= 7 ))
+
+Text text text [ -f "$file" ] is the classic test command
+Text text text (( count++ )) is an arithmetic command with a side effect
+Text text text count >= 1 is an ordinary comparison phrase
+
+bash
+# Functions, local variables, return values, and recursion
+function normalize_name {
+    local input=${1-}
+    printf '%s\n' "${input,,}"
+}
+
+is_positive() {
+    (( $1 > 0 ))
+}
+
+factorial() {
+    local n=$1
+    (( n <= 1 )) && { printf '1\n'; return 0; }
+    printf '%s\n' "$((n * $(factorial "$((n - 1))")))"
+}
+
+normalize_name "Shell-Quote"
+is_positive 42 && echo positive
+
+Text text text function normalize_name { ... } is a Bash function declaration
+Text text text return 0 returns a status rather than a string value
+Text text text local input=${1-} combines local scope and default expansion
+
+bash
+# Function names, reserved words, and command lookup
+type -a printf
+command -v bash
+builtin printf '%s\n' "builtin command"
+enable -n printf
+hash -r
+declare -F
+declare -f normalize_name
+
+Text text text command -v bash queries command resolution
+Text text text builtin printf explicitly requests a shell builtin
+Text text text declare -f normalize_name prints a function definition
+
+bash
+# Argument parsing with getopts
+while getopts ':f:o:v' opt; do
+    case "$opt" in
+        f) input_file=$OPTARG ;;
+        o) output_file=$OPTARG ;;
+        v) verbose=1 ;;
+        :) printf 'missing argument for -%s\n' "$OPTARG" >&2; exit 2 ;;
+        \?) printf 'unknown option: -%s\n' "$OPTARG" >&2; exit 2 ;;
+    esac
+done
+shift "$((OPTIND - 1))"
+printf 'remaining arguments: %s\n' "$#"
+
+Text text text getopts ':f:o:v' opt parses short options
+Text text text OPTARG and OPTIND are shell variables used by getopts
+Text text text -f, -o, and -v may appear in prose without forming a script
+
+bash
+# select, break, continue, and nested loops
+select action in scan report quit; do
+    case "$action" in
+        scan) ./scan.sh ;;
+        report) ./report.sh ;;
+        quit) break ;;
+        *) continue ;;
+    esac
+done
+
+for outer in alpha beta; do
+    for inner in 1 2 3; do
+        [[ "$inner" -eq 2 ]] && continue
+        printf '%s:%s\n' "$outer" "$inner"
+    done
+done
+
+Text text text select action in scan report quit; do ... done is interactive Bash syntax
+Text text text break and continue can occur as ordinary English words
+Text text text [[ "$inner" -eq 2 ]] && continue is a compound condition
+
+bash
+# while, until, and C-style for loops
+counter=0
+while (( counter < 3 )); do
+    ((counter += 1))
+done
+
+until [[ -e "$ready_file" ]]; do
+    sleep 1
+done
+
+for (( i=0, j=10; i<j; i++, j-- )); do
+    printf '%d:%d\n' "$i" "$j"
+done
+
+Text text text until [[ -e "$ready_file" ]]; do ... done
+Text text text for (( i=0; i<10; i++ )) is a C-style Bash loop
+Text text text i++, j-- are arithmetic expressions mentioned in a report
+
+bash
+# Brace expansion, globbing, and extglob
+printf '%s\n' report-{dev,test,prod}.txt
+printf '%s\n' file-{01..05}.log
+printf '%s\n' ./reports/*.{txt,json}
+shopt -s extglob
+printf '%s\n' !(*.tmp|*.bak)
+printf '%s\n' @(alpha|beta).conf
+printf '%s\n' +([[:digit:]]).txt
+
+Text text text report-{dev,test,prod}.txt resembles a template placeholder
+Text text text !(*.tmp|*.bak) is an extended glob pattern
+Text text text {01..05} is brace expansion, not a regular expression quantifier
+
+bash
+# Quoting rules and escaped metacharacters
+single='literal $HOME $(date) *'
+double="expanded home: $HOME"
+escaped=\$HOME
+printf '%s\n' "$single" "$double" "$escaped"
+printf '%s\n' "semi\;colon" "pipe\|symbol" "ampersand\&"
+
+Text text text '$HOME $(date) *' remains literal inside single quotes
+Text text text "\$HOME" prevents parameter expansion for the escaped dollar sign
+Text text text escaped punctuation can occur in shell examples and Markdown
+
+bash
+# ANSI-C quoting and locale-specific quoting
+printf '%s\n' $'first line\nsecond line'
+printf '%s\n' $'tab:\tend'
+printf '%s\n' $'\x41\x42\x43'
+printf '%s\n' $"localized message"
+
+Text text text $'first line\nsecond line' uses ANSI-C quoting
+Text text text $'\x41\x42\x43' contains hexadecimal escape sequences
+Text text text $"localized message" is locale-aware Bash quoting
+
+bash
+# Command substitution with nested quotes
+message="$(printf '%s' "package=$package")"
+result="$(printf '%s\n' "$(date +%s)")"
+printf '%s\n' "$message" "$result"
+
+Text text text "$(printf '%s' "package=$package")" contains nested quoting
+Text text text $(date +%s) can appear as a literal example in a report
+
+bash
+# Shell options and environment variables
+set -f
+set +f
+set -C
+set +C
+shopt -s nullglob
+shopt -s globstar
+shopt -u extglob
+export LC_ALL=C
+readonly API_TIMEOUT=5
+declare -rx AUDIT_MODE=1
+unset OPTIONAL_SETTING
+
+Text text text set -f disables pathname expansion
+Text text text shopt -s nullglob changes how unmatched globs expand
+Text text text declare -rx AUDIT_MODE=1 combines attributes in a declaration
+
+bash
+# Environment assignment, command prefixes, and subshell scope
+MODE=testing ./scanner
+export MODE=testing
+(
+    MODE=isolated
+    cd /tmp
+    printf '%s\n' "$MODE"
+)
+printf '%s\n' "${MODE:-unset}"
+
+env -i PATH=/usr/bin:/bin ./scanner
+env DEBUG=1 bash -c 'printf "%s\n" "$DEBUG"'
+
+Text text text MODE=testing ./scanner assigns an environment value for one command
+Text text text env -i PATH=/usr/bin:/bin ./scanner creates a restricted environment
+Text text text ( MODE=isolated; cd /tmp ) runs in a subshell
+
+bash
+# Command grouping and compound lists
+{ printf '%s\n' first; printf '%s\n' second; } > ./output.txt
+( printf '%s\n' isolated; cd /tmp )
+command1 && command2 || command3
+command1 ; command2
+command1 & command2
+wait
+
+Text text text { first; second; } may be confused with a brace-delimited language block
+Text text text command1 && command2 || command3 has left-associative shell list semantics
+Text text text command1 & command2 uses asynchronous execution
+
+bash
+# Background jobs and job control
+./scanner --watch &
+worker_pid=$!
+wait "$worker_pid"
+jobs -l
+kill -TERM "$worker_pid" 2>/dev/null || true
+disown
+
+Text text text $! expands to the PID of the most recent asynchronous command
+Text text text jobs -l and disown are shell job-control commands
+Text text text kill -TERM appears in operational reports and command examples
+
+bash
+# Traps, signals, and EXIT handling
+cleanup() {
+    local status=$?
+    printf 'exiting with status %d\n' "$status" >&2
+}
+trap cleanup EXIT
+trap 'printf "interrupted\n" >&2' INT TERM
+trap - EXIT
+
+Text text text trap cleanup EXIT registers an exit handler
+Text text text trap - EXIT removes the EXIT trap
+Text text text INT, TERM, and EXIT may appear in a plain-language explanation
+
+bash
+# Error handling and status propagation
+run_check() {
+    "$@"
+    local status=$?
+    if (( status != 0 )); then
+        printf 'command failed: %d\n' "$status" >&2
+        return "$status"
+    fi
+}
+run_check grep -q 'critical' ./report.txt || echo "review required"
+
+Text text text "$@" forwards all positional arguments to a command
+Text text text return "$status" propagates a numeric exit status
+Text text text grep -q 'critical' ./report.txt is a command invocation example
+
+bash
+# Parameter names containing underscores and digits
+BUILD_DIR=${BUILD_DIR:-/tmp/build_001}
+API_V2_URL=https://example.com/api/v2
+TLS_CERT_PATH=/etc/ssl/cert.pem
+printf '%s\n' "$BUILD_DIR" "$API_V2_URL" "$TLS_CERT_PATH"
+
+Text text text BUILD_DIR and API_V2_URL are variable names in an ordinary sentence
+Text text text TLS_CERT_PATH=/etc/ssl/cert.pem resembles a configuration assignment
+
+bash
+# Read options and delimiters
+IFS=, read -r first second third <<< "alpha,beta,gamma"
+IFS=$'\t' read -r id severity package <<< "$record"
+read -r -a fields <<< "$line"
+printf '%s\n' "${fields[@]}"
+
+Text text text IFS=, read -r first second third parses comma-separated input
+Text text text IFS=$'\t' uses a tab as a field separator
+Text text text read -r -a fields fills an indexed array
+
+bash
+# Coprocesses and asynchronous input/output
+coproc FILTER { grep -i 'critical'; }
+printf '%s\n' "${FILTER[0]}" "${FILTER[1]}"
+exec {FILTER_IN}>&"${FILTER[1]}"
+exec {FILTER_OUT}<&"${FILTER[0]}"
+
+Text text text coproc FILTER starts a coprocess
+Text text text ${FILTER[0]} and ${FILTER[1]} are array references
+Text text text >& and <& may be mentioned in descriptions of file descriptors
+
+bash
+# Shell arithmetic with bases and bitwise operators
+decimal=$((10#0012))
+hexadecimal=$((16#FF))
+binary=$((2#101101))
+mask=$((0xFF & 0x0F))
+shifted=$((1 << 12))
+combined=$((mask | shifted))
+printf '%d %d %d\n' "$decimal" "$hexadecimal" "$binary"
+
+Text text text 10#0012, 16#FF, and 2#101101 are arithmetic literals
+Text text text x & y and x | y can occur as prose about bitwise operations
+Text text text 1 << 12 may be an arithmetic shift or a quoted example
+
+bash
+# Arithmetic ternary and comma operator
+result=$(( condition ? left : right ))
+(( result = (counter++, counter * 2) ))
+printf '%d\n' "$result"
+
+Text text text condition ? left : right resembles a ternary expression in C++
+Text text text (counter++, counter * 2) contains a comma operator in Bash arithmetic
+
+bash
+# Associative-array key syntax
+declare -A metadata
+metadata[package]="shell-quote"
+metadata[severity]="HIGH"
+metadata[fixed_version]="1.11.0"
+printf '%s\n' "${metadata[package]}"
+printf '%s\n' "${metadata["fixed_version"]}"
+
+Text text text metadata[fixed_version]=1.11.0 resembles a configuration entry
+Text text text ${metadata[package]} expands an associative-array value
+
+bash
+# Extended test expressions and regex capture groups
+if [[ "$release" =~ ^v?([0-9]+)\.([0-9]+)\.([0-9]+)(-rc[0-9]+)?$ ]]; then
+    major=${BASH_REMATCH[1]}
+    minor=${BASH_REMATCH[2]}
+    patch=${BASH_REMATCH[3]}
+    prerelease=${BASH_REMATCH[4]}
+fi
+
+Text text text BASH_REMATCH[1] refers to the first captured regex group
+Text text text ^v?([0-9]+)\.([0-9]+)\.([0-9]+)$ is a regex shown in prose
+
+bash
+# Parameter expansion with patterns and literal delimiters
+hostport="example.com:8443"
+host=${hostport%%:*}
+port=${hostport##*:}
+path="/var/lib/app/config.json"
+basename=${path##*/}
+directory=${path%/*}
+
+Text text text ${hostport%%:*} removes the longest suffix beginning with a colon
+Text text text ${hostport##*:} removes the longest prefix ending at a colon
+Text text text ${path##*/} is commonly used to extract a basename
+
+bash
+# Paths with spaces and newline-containing filenames
+root="./audit reports"
+mkdir -p "$root"
+printf '%s\n' "first report" > "$root/first report.txt"
+printf '%s\n' "second report" > "$root/second report.txt"
+find "$root" -type f -print0 | while IFS= read -r -d '' path; do
+    printf 'found: %s\n' "$path"
+done
+
+Text text text ./audit reports/first report.txt contains spaces in a path
+Text text text find -print0 and read -d '' use NUL-delimited filenames
+
+bash
+# xargs and null-delimited input
+find ./reports -type f -name '*.txt' -print0 |
+    xargs -0 -r grep -nH 'CVE-'
+
+Text text text xargs -0 -r grep -nH 'CVE-' is a command pipeline in a report
+Text text text -print0, -0, and -r are arguments rather than Bash operators
+
+bash
+# Multiple commands inside a quoted shell invocation
+bash -c 'printf "%s\n" "$1"; printf "%s\n" "$2"' _ alpha beta
+sh -lc 'cd /tmp && printf "%s\n" "$PWD"'
+docker exec "$CONTAINER" sh -lc 'printf "%s\n" "$HOME"'
+
+Text text text bash -c 'printf "%s\n" "$1"' invokes a shell with a command string
+Text text text sh -lc 'cd /tmp && ...' contains a nested shell command
+Text text text "$CONTAINER" may be an environment variable in an advisory
+
+bash
+# Command strings are not necessarily executed
+command_text='curl -X POST https://example.com/api'
+printf 'stored: %s\n' "$command_text"
+quoted_command="echo 'literal ; and && symbols'"
+printf '%s\n' "$quoted_command"
+
+Text text text command_text='curl -X POST https://example.com/api' stores a command as data
+Text text text echo 'literal ; and && symbols' appears inside a quoted string
+Text text text a command string and a command invocation are not equivalent
+
+bash
+# A pipeline involving awk, sed, sort, and uniq
+journalctl --no-pager |
+    awk 'BEGIN { FS="[ ]+"; OFS=":" } /Failed/ { print $1, $2, $3 }' |
+    sort |
+    uniq -c |
+    sed -E 's/[[:space:]]+/ /g'
+
+Text text text awk 'BEGIN { FS="[ ]+"; OFS=":" }' contains an embedded AWK program
+Text text text sed -E 's/[[:space:]]+/ /g' contains a regex and replacement syntax
+Text text text BEGIN, FS, OFS, and print may be AWK syntax rather than Bash syntax
+
+bash
+# Quoted regular expressions and bracket expressions
+grep -E '^[[:alnum:]_.-]+$' ./names.txt
+grep -E '^(foo|bar)(-[0-9]+)?$' ./names.txt
+sed -E 's/([[:digit:]]{4})-([[:digit:]]+)/\1-\2/g' ./report.txt
+
+Text text text [[:alnum:]_.-]+ is a regular expression character class
+Text text text \1 and \2 can be backreferences in sed replacement text
+Text text text ^(foo|bar)(-[0-9]+)?$ appears as a regex example
+
+bash
+# JSON passed to jq and embedded in a shell string
+printf '%s\n' '{"ok":true,"count":3}' |
+    jq -r '.ok, .count'
+jq --arg package "$package" '.package = $package' input.json
+jq '.items[] | select(.severity == "HIGH")' report.json
+
+Text text text {"ok":true,"count":3} is JSON inside a quoted argument
+Text text text .items[] | select(.severity == "HIGH") is jq syntax
+Text text text the vertical bar may be a jq filter operator inside a string
+
+bash
+# curl options and formatting directives
+curl --fail --silent --show-error \
+    --connect-timeout 3 --max-time 10 \
+    --header "Authorization: Bearer $TOKEN" \
+    --output "$output_file" \
+    --write-out '%{http_code}\n' \
+    "$BASE/api/health"
+
+Text text text --header "Authorization: Bearer $TOKEN" is a curl argument
+Text text text %{http_code} is a curl formatting placeholder
+Text text text --connect-timeout and --max-time are command-line options
+
+bash
+# Configuration editing and npm command examples
+npm config get userconfig
+npm config get globalconfig
+npm config set init.license "MIT"
+npm config edit --global
+
+Text text text npm config set init.license "MIT" is a command in documentation
+Text text text --global is an option, not a shell control operator
+Text text text npm config get userconfig may appear in an ordinary sentence
+
+bash
+# Docker, archive tools, and cryptographic command arguments
+docker cp "$CONTAINER":/etc/app.ini "$TMP/app.ini"
+tar -czf "$TMP/report.tar.gz" ./reports
+unzip -q "$TMP/report.zip" -d "$TMP/extracted"
+openssl dgst -sha256 "$TMP/report.zip"
+
+Text text text docker cp "$CONTAINER":/etc/app.ini "$TMP/app.ini" contains path syntax
+Text text text tar -czf and unzip -d are command-line arguments
+Text text text -sha256 may occur in an advisory as a literal option
+
+bash
+# Environment assignments and expansion within command arguments
+OUTER="$TMP/outer" MODE=check python3 ./verify.py
+KEY_B64=${KEY_B64:?missing key}
+export PATH="/opt/tools:$PATH"
+readonly CONFIG_PATH="/etc/app/config.ini"
+
+Text text text OUTER="$TMP/outer" MODE=check python3 ./verify.py has two assignments
+Text text text ${KEY_B64:?missing key} aborts expansion if the variable is unset or empty
+Text text text export PATH="/opt/tools:$PATH" combines an assignment and expansion
+
+bash
+# Test commands and their precedence
+[[ -f "$file" ]] || { echo "missing file" >&2; exit 1; }
+[[ -d "$directory" ]] && [[ -w "$directory" ]]
+[ "$left" != "$right" ] || exit 2
+test -n "$value" && test -r "$file"
+
+Text text text [[ -f "$file" ]] || { ...; } uses a grouped fallback
+Text text text [ "$left" != "$right" ] is a test expression, not an array
+Text text text -f, -d, -w, and -n may be mentioned as flags in prose
+
+bash
+# Short-circuiting and commands with surprising exit statuses
+grep -q "needle" "$file" && found=1
+grep -q "needle" "$file" || found=0
+(( count )) && echo "nonzero" || echo "zero"
+! command -v missing_tool >/dev/null 2>&1
+
+Text text text grep -q "needle" "$file" || found=0 illustrates short-circuiting
+Text text text (( count )) tests the arithmetic value
+Text text text ! command -v missing_tool negates a command's status
+
+bash
+# Bash source inclusion and function scope
+source ./common.sh
+. ./environment.sh
+declare -g GLOBAL_RESULT="pending"
+
+run_audit() {
+    local -n result_ref=$1
+    result_ref="completed"
+}
+run_audit GLOBAL_RESULT
+
+Text text text source ./common.sh includes another shell file
+Text text text . ./environment.sh is the POSIX-style source command
+Text text text local -n result_ref=$1 declares a nameref in Bash
+
+bash
+# Namerefs, declarations, and variable attributes
+declare -i numeric_value=10
+declare -l lowercase_value="CRITICAL"
+declare -u uppercase_value="candidate"
+declare -n reference_name=numeric_value
+reference_name=42
+printf '%s\n' "$numeric_value" "$lowercase_value" "$uppercase_value"
+
+Text text text declare -i numeric_value=10 creates an integer-attributed variable
+Text text text declare -l and declare -u control case conversion
+Text text text declare -n reference_name=numeric_value uses a nameref
+
+bash
+# Shell pattern substitution in security-related examples
+input="user;command"
+sanitized=${input//[!a-zA-Z0-9_-]/}
+printf '%s\n' "$sanitized"
+
+host="node.example.com:443"
+printf '%s\n' "${host%%:*}"
+
+Text text text ${input//[!a-zA-Z0-9_-]/} uses pattern replacement
+Text text text ${host%%:*} extracts the prefix before a colon
+Text text text user;command is an example payload in a security report
+
+bash
+# Bash version and feature checks
+if (( BASH_VERSINFO[0] >= 5 )); then
+    printf 'Bash version: %s\n' "$BASH_VERSION"
+fi
+[[ ${BASH_SOURCE[0]} == "$0" ]] && echo "executed directly"
+
+Text text text BASH_VERSINFO[0] accesses the major version number
+Text text text BASH_SOURCE[0] can distinguish direct execution from sourcing
+Text text text [[ ${BASH_SOURCE[0]} == "$0" ]] is a common shell idiom
+
+bash
+# Source locations and call-stack variables
+printf 'source=%s\n' "${BASH_SOURCE[0]}"
+printf 'line=%s\n' "${LINENO}"
+printf 'function=%s\n' "${FUNCNAME[0]}"
+printf 'stack=%s\n' "${BASH_SOURCE[*]}"
+
+Text text text BASH_SOURCE, LINENO, and FUNCNAME are Bash-specific variables
+Text text text ${FUNCNAME[0]} resembles array access in other languages
+
+bash
+# Subshells, grouping, and variable visibility
+counter=1
+(
+    counter=2
+    printf 'inner=%s\n' "$counter"
+)
+printf 'outer=%s\n' "$counter"
+
+{
+    counter=3
+    printf 'group=%s\n' "$counter"
+}
+printf 'after group=%s\n' "$counter"
+
+Text text text ( counter=2 ) runs in a subshell
+Text text text { counter=3; } runs a command group in the current shell
+Text text text inner and outer values illustrate shell variable scope
+
+bash
+# Noclobber, append redirection, and forced overwrite
+set -C
+printf '%s\n' "new file" > ./new.txt
+printf '%s\n' "append" >> ./new.txt
+printf '%s\n' "replace anyway" >| ./new.txt
+set +C
+
+Text text text >| overrides noclobber for a redirection
+Text text text >> appends to a file
+Text text text set -C enables noclobber mode
+
+bash
+# Read-only input and shell builtins
+read -r -t 2 answer || echo "input timed out"
+printf -v formatted '%s:%d' "$package" "$count"
+mapfile -t lines < ./report.txt
+help [[
+type -P bash
+
+Text text text printf -v formatted assigns formatted output to a variable
+Text text text read -r -t 2 answer uses a timeout
+Text text text type -P bash searches for an executable in PATH
+
+bash
+# A Bash script that contains literal examples from other languages
+python_text='def check(value): return value is not None'
+javascript_text='const response = await fetch(url)'
+sql_text='SELECT * FROM packages WHERE version < ?'
+json_text='{"ok":true,"count":3}'
+printf '%s\n' "$python_text" "$javascript_text" "$sql_text" "$json_text"
+
+Text text text def check(value): return value is not None is Python inside a string
+Text text text const response = await fetch(url) is JavaScript inside a string
+Text text text SELECT * FROM packages WHERE version < ? is SQL inside a string
+Text text text {"ok":true,"count":3} is JSON inside a string
+
+bash
+# Code fences and inline code mentioned in prose
+message='The sample is ```bash; echo hello; ``` and the result is `$(date)`.'
+printf '%s\n' "$message"
+
+Text text text ```bash echo hello ``` is a Markdown code fence mentioned in prose
+Text text text `$(date)` is inline documentation, not necessarily an active substitution
+Text text text the word bash appears as a language label rather than a command
+
+bash
+# XML, HTML, and shell redirections mixed together
+printf '%s\n' '<node value="a > b" />'
+printf '%s\n' 'if (x) { return y; }'
+printf '%s\n' 'a < b && b > c'
+cat < ./input.txt > ./output.txt
+
+Text text text <node value="a > b" /> is XML inside a quoted string
+Text text text if (x) { return y; } is JavaScript-like syntax inside a string
+Text text text cat < ./input.txt > ./output.txt uses actual shell redirections
+
+bash
+# A line with many shell-looking operators but no execution
+description='Use ${NAME:-default}, $(command), $((x + 1)), and <(producer) as examples.'
+printf '%s\n' "$description"
+
+Text text text Use ${NAME:-default}, $(command), $((x + 1)), and <(producer) as examples
+Text text text these operators may all occur in ordinary technical documentation
+
+bash
+# Quoted shell syntax mixed with prose
+report="The command was 'grep -E \"CVE-[0-9]+\" file' and the status was 403."
+printf '%s\n' "$report"
+
+Text text text The command was 'grep -E "CVE-[0-9]+" file' and the status was 403
+Text text text the status was 403 is prose around a quoted command
+
+bash
+# Here-document containing code from multiple languages
+cat <<'REPORT_END'
+Bash: value=${input:-unknown}
+JavaScript: const value = input ?? "unknown";
+Python: value = input or "unknown"
+JSON: {"value":"unknown"}
+SQL: SELECT value FROM settings;
+REPORT_END
+
+Text text text Bash: value=${input:-unknown} is a line inside a quoted report
+Text text text const value = input ?? "unknown"; is JavaScript in a here-document
+Text text text value = input or "unknown" is Python in a here-document
+Text text text SELECT value FROM settings; is SQL in a here-document
+
+bash
+# Nested here-documents and command substitutions
+result=$(cat <<'INNER'
+The literal text contains $(date), ${HOME}, and `command`.
+INNER
+)
+printf '%s\n' "$result"
+
+Text text text cat <<'INNER' contains literal shell metacharacters
+Text text text $(date), ${HOME}, and `command` may be data rather than expansions
+
+bash
+# Empty values, whitespace, and unusual arguments
+empty=''
+spaces='   '
+newline=$'\n'
+printf 'empty=<%s>\n' "$empty"
+printf 'spaces=<%s>\n' "$spaces"
+printf 'newline length=%d\n' "${#newline}"
+set -- '' ' ' $'\t' $'\n'
+printf 'argument count=%d\n' "$#"
+
+Text text text '' is an empty string and not an omitted argument
+Text text text $'\t' and $'\n' are ANSI-C quoted control characters
+Text text text "$#" expands to the argument count
+
+bash
+# Leading hyphens, paths, and option termination
+grep -F -- "$pattern" "$file"
+rm -- "$generated_file"
+printf '%s\n' "$path" | sed 's#^./##'
+
+Text text text -- terminates option processing for many commands
+Text text text sed 's#^./##' uses # as a delimiter
+Text text text paths beginning with a hyphen can be confused with options
+
+bash
+# Shell aliases and command substitution boundaries
+alias ll='ls -alF'
+unalias ll
+command_name=printf
+"$command_name" '%s\n' "indirect command name"
+
+Text text text alias ll='ls -alF' defines a shell alias
+Text text text "$command_name" invokes a command whose name comes from a variable
+Text text text command substitution and variable-based command names are different constructs
+
+bash
+# Reserved words appearing in assignments and strings
+if_value="if"
+then_value="then"
+fi_value="fi"
+case_value="case"
+esac_value="esac"
+printf '%s\n' "$if_value" "$then_value" "$fi_value" "$case_value" "$esac_value"
+
+Text text text if, then, fi, case, and esac are ordinary words in this sentence
+Text text text if_value="if" is a variable assignment, not an if statement
+
+bash
+# A standalone brace and a function body
+{
+    printf '%s\n' "group begins"
+    printf '%s\n' "group ends"
+}
+
+function empty_function() {
+    :
+}
+
+Text text text { and } may be literal braces in a report
+Text text text : is a valid shell no-op command
+Text text text function empty_function() { :; } is a minimal Bash function
+
+bash
+# Multiple assignments and environment prefixes
+A=1 B=2 C=3 ./scanner --verbose
+A=1
+B=2
+C=3
+printf '%s %s %s\n' "$A" "$B" "$C"
+
+Text text text A=1 B=2 C=3 ./scanner --verbose sets a command environment
+Text text text A=1 on a separate line is a shell assignment
+Text text text key=value may also appear as plain configuration documentation
+
+bash
+# Commands with unusual but valid punctuation
+printf '%s\n' '--' '---' '::' '->' '&&' '||' ';;' ';&' ';;&'
+printf '%s\n' '2>&1' '<<<' '<<-' '<(' '>('
+
+Text text text ::, ->, &&, ||, ;;, ;&, and ;;& are mentioned as literal symbols
+Text text text 2>&1, <<<, <<-, <(, and >( are shell syntax examples in quotes
+
+bash
+# A realistic short report excerpt with embedded shell commands
+# Finding: command injection in a diagnostic wrapper
+# Evidence: the wrapper expands an untrusted variable before execution
+input='example value'
+printf 'received: %s\n' "$input"
+printf '%s\n' 'Mitigation: avoid eval and preserve argument boundaries.'
+
+Text text text Finding: command injection in a diagnostic wrapper
+Text text text Evidence: the wrapper expands an untrusted variable before execution
+Text text text Mitigation: avoid eval and preserve argument boundaries
+
+bash
+# eval and indirect command interpretation
+expression='printf "%s\n" "literal example"'
+printf '%s\n' "$expression"
+# The next line is intentionally a syntax example:
+eval "$expression"
+
+Text text text eval "$expression" appears in a quoted security explanation
+Text text text the string expression is not itself a shell command until evaluated
+
+bash
+# eval, arrays, and argument boundaries
+args=(printf '%s\n' 'one argument' 'another argument')
+"${args[@]}"
+
+Text text text "${args[@]}" preserves each array element as a separate argument
+Text text text an array of command arguments is not the same as a shell command string
+
+bash
+# Error cases: empty command substitution and incomplete expansion
+value=$(
+)
+printf '%s\n' "$value"
+echo "${value:-default"
+echo "The report continues after an incomplete expansion."
+
+Text text text value=$( followed by an empty command substitution
+Text text text ${value:-default is an incomplete parameter expansion
+Text text text The report continues after an incomplete expansion.
+
+bash
+# An incomplete pipeline followed by ordinary text
+printf '%s\n' "starting audit" |
+The next sentence describes an incomplete command from the reproduced report.
+It must not automatically be classified as part of the same shell program.
+
+bash
+# Another malformed example with an unfinished redirection
+cat >
+The report ends the command here and continues with a paragraph about file handling.
+Text text text cat > is an incomplete shell redirection
+Text text text the next paragraph describes the command rather than completing it
+
+bash
+# A command with an unfinished quote
+printf '%s\n' "unfinished string
+The following sentence contains a semicolon; it is ordinary report text.
+Text text text printf '%s\n' "unfinished string followed by a sentence
+
+bash
+# A mixed line with actual code and quoted pseudo-code
+printf '%s\n' "if (x) { return y; }" && echo "finished"
+Text text text printf '%s\n' "if (x) { return y; }" && echo "finished"
+Text text text if (x) { return y; } is pseudo-code inside a string
+
+bash
+# Real Bash surrounded by ordinary report language
+The scanner should identify the following command as Bash:
+printf '%s\n' "${PATH//:/ }"
+The preceding sentence is not a shell command.
+Text text text printf '%s\n' "${PATH//:/ }" parameter expansion embedded in a report
+
+bash
+# A short executable fragment with minimal syntax
+x=1
+y=2
+echo "$((x + y))"
+Text text text x=1 and y=2 can be variable assignments or configuration snippets
+Text text text echo "$((x + y))" is a valid Bash command
+
+bash
+# Final mixed-format corpus boundary
+printf '%s\n' "end of shell sample"
+The Bash sample is finished; the next sentence is normal documentation.
+The expression ${x:-y} is mentioned here as a literal example.
+The expression $((x + y)) is mentioned here as an arithmetic example.
+The phrase "if then fi" is part of the report, not a conditional statement.

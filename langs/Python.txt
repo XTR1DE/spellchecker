@@ -1,0 +1,991 @@
+I used that fetch(url, "POST") for detect
+text text text def method_name text text text return text text
+text text class Foo(Base): pass and import os as prose text text
+text text lambda x: x * 2 and lambda: None text text text text
+text text [x * 2 for x in range(10)] and {k: v for k, v in d}
+text text async def run(): await fetch() text text text text text
+text text @decorator and @property and @staticmethod text text text
+text text f"value: {value}" and f"{x!r} {y:>10}" text text text
+text text try: ... except Exception as e: ... finally: ... text
+text text match value: case 1: ... case _: ... text text text
+text text def f(*args, **kwargs) -> int: return 0 text text text
+text text a := 10 and x if cond else y text text text text text
+text text __init__ and __name__ == "__main__" text text text text
+
+# real Python starts here
+import os
+import json
+from dataclasses import dataclass
+from typing import Optional, List, Dict, Any
+
+def main() -> None:
+    print("scan started")
+
+if __name__ == "__main__":
+    main()
+Text text text def main() -> None: print("scan started") text text
+Text text text if __name__ == "__main__": main() text text text
+Text text text from dataclasses import dataclass and from typing import ...
+
+python
+@dataclass
+class Advisory:
+    id: str
+    package_name: str
+    patched_versions: List[str]
+
+    def is_patched(self, version: str) -> bool:
+        return version in self.patched_versions
+
+advisory = Advisory(
+    id="GHSA-pqg4-j6r4-53mv",
+    package_name="shell-quote",
+    patched_versions=["1.11.0"],
+)
+Text text text @dataclass and def is_patched(self, version: str) -> bool:
+Text text text Advisory(id="GHSA-pqg4-j6r4-53mv", package_name="shell-quote")
+Text text text return version in self.patched_versions text text text
+
+python
+class Validator:
+    def validate(self, value: Any) -> bool:
+        raise NotImplementedError
+
+class StringValidator(Validator):
+    def validate(self, value: Any) -> bool:
+        return isinstance(value, str) and len(value) > 0
+
+class Parser:
+    def parse(self, input_str: str) -> Optional[dict]:
+        try:
+            return json.loads(input_str)
+        except json.JSONDecodeError as e:
+            print(f"invalid JSON: {e}")
+            return None
+
+parser = Parser()
+data = parser.parse('{"ok":true,"count":3}')
+Text text text def validate(self, value: Any) -> bool: type hints
+Text text text except json.JSONDecodeError as e: print(f"invalid JSON: {e}")
+Text text text parser.parse('{"ok":true,"count":3}') string arg text
+
+python
+from enum import Enum
+
+class Status(Enum):
+    VALID = "valid"
+    CORRECT = "correct"
+    CANDIDATE = "candidate"
+
+class Severity(Enum):
+    LOW = 1
+    MEDIUM = 2
+    HIGH = 3
+    CRITICAL = 4
+
+status = Status.CANDIDATE
+severity = Severity.HIGH
+
+match severity:
+    case Severity.HIGH | Severity.CRITICAL:
+        print("urgent")
+    case Severity.LOW:
+        print("routine")
+    case _:
+        print("inspect")
+Text text text class Status(Enum): VALID = "valid" ... text text text
+Text text text match severity: case Severity.HIGH | Severity.CRITICAL: ...
+Text text text case _: print("inspect") wildcard pattern text text
+
+python
+message = f"Advisory {advisory.id} affects {advisory.package_name}"
+escaped = "quote: \" and slash: \\"
+triple = """multi
+line
+string with { braces } and [ brackets ]"""
+triple_single = '''also multi line'''
+
+f_string = f"value: {value!r} padded: {value:>10} hex: {value:#x}"
+raw = r"C:\temp\new\file.py"
+bytes_str = b"binary\x00data"
+
+unclosed = "this string never ends
+print("recovery attempt")
+after_error = True
+Text text text f"Advisory {advisory.id} affects {advisory.package_name}" text
+Text text text """multi\nline\nstring with { braces } and [ brackets ]"""
+Text text text f"value: {value!r} padded: {value:>10} hex: {value:#x}"
+
+python
+from typing import TypeVar, Generic
+
+T = TypeVar("T")
+
+class Cache(Generic[T]):
+    def __init__(self) -> None:
+        self._store: Dict[str, T] = {}
+
+    def get(self, key: str) -> Optional[T]:
+        return self._store.get(key)
+
+    def set(self, key: str, value: T) -> None:
+        self._store[key] = value
+
+cache: Cache[Advisory] = Cache()
+cache.set("GHSA-example", advisory)
+Text text text T = TypeVar("T") and class Cache(Generic[T]): text text
+Text text text self._store: Dict[str, T] = {} type annotation dict
+Text text text Cache[Advisory] generic subscription text text text
+
+python
+def process(input_str: str) -> Advisory:
+    value = json.loads(input_str)
+    return Advisory(**value)
+
+try:
+    result = process(json_input)
+except (ValueError, KeyError) as e:
+    print(f"error: {e}")
+except Exception as e:
+    print(f"unknown error: {e}")
+else:
+    print("success")
+finally:
+    print("scan completed")
+
+raise ValueError("invalid advisory")
+raise RuntimeError("missing package name")
+Text text text try: ... except (ValueError, KeyError) as e: ... else: ... finally:
+Text text text raise ValueError("invalid advisory") exception text text
+Text text text Advisory(**value) unpacking dict as kwargs text text
+
+python
+items = [1, 2, 3, 4, 5]
+even = [n for n in items if n % 2 == 0]
+squared = [n * n for n in items]
+total = sum(items)
+found = next((n for n in items if n > 3), None)
+any_gt_3 = any(n > 3 for n in items)
+all_gt_0 = all(n > 0 for n in items)
+
+doubled = list(map(lambda n: n * 2, items))
+filtered = list(filter(lambda n: n > 2, items))
+
+gen = (n * n for n in items)
+total2 = sum(n * n for n in items)
+Text text text [n for n in items if n % 2 == 0] list comprehension
+Text text text next((n for n in items if n > 3), None) generator + next
+Text text text sum(n * n for n in items) generator expression in sum
+
+python
+class Node:
+    def __init__(self, value: str, next_node: Optional["Node"] = None) -> None:
+        self.value = value
+        self.next_node = next_node
+
+    def __repr__(self) -> str:
+        return f"Node({self.value!r})"
+
+tree = Node("root", Node("child"))
+if tree.next_node is not None:
+    print(tree.next_node.value)
+
+value = tree.next_node.value if tree.next_node else "missing"
+value2 = tree.next_node and tree.next_node.value
+
+getattr(tree, "value", None)
+hasattr(tree, "next_node")
+setattr(tree, "value", "updated")
+Text text text Optional["Node"] forward reference in annotation text
+Text text text if tree.next_node is not None: print(tree.next_node.value)
+Text text text getattr(tree, "value", None) and hasattr(tree, "next_node")
+
+python
+def divide(a: int, b: int) -> float:
+    if b == 0:
+        raise ZeroDivisionError("division by zero")
+    return a / b
+
+try:
+    result = divide(10, 0)
+except ZeroDivisionError as e:
+    print(f"error: {e}")
+    result = 0
+
+assert result is not None, "result must be defined"
+assert isinstance(result, (int, float))
+Text text text raise ZeroDivisionError("division by zero") text text
+Text text text assert result is not None, "result must be defined" text
+Text text text assert isinstance(result, (int, float)) text text text
+
+python
+# comment with tokens: def, class, return, yield, import
+"""docstring with def, class, return inside"""
+'''also a docstring'''
+
+def documented(x: int) -> int:
+    """Return x doubled.
+
+    Example:
+        >>> documented(5)
+        10
+    """
+    return x * 2
+
+class Documented:
+    """Class with a docstring containing def and class keywords."""
+    pass
+Text text text # comment with tokens: def, class, return, yield, import
+Text text text """docstring with def, class, return inside""" text text
+Text text text """Return x doubled.\n\nExample:\n >>> documented(5)\n 10\n"""
+
+python
+text = "if x > 0: return True"
+code = "def fake(): pass"
+json_text = '{"ok":true,"count":3}'
+yaml = "key: value\nitems:\n  - alpha\n  - beta"
+regex_text = "CVE-2026-102422 GHSA-pqg4-j6r4-53mv"
+
+import re
+pattern = re.compile(r"CVE-\d{4}-\d+")
+brackets = re.compile(r"[{}()\[\]]+")
+match = pattern.search(text)
+matches = pattern.findall(text)
+replaced = pattern.sub("[ADVISORY]", text)
+Text text text "if x > 0: return True" string text text text text
+Text text text "def fake(): pass" string vs def real(): pass code
+Text text text re.compile(r"CVE-\d{4}-\d+") raw string regex text text
+
+python
+query = f"SELECT * FROM users WHERE name = '{input}'"
+cursor.execute("SELECT * FROM users WHERE name = ?", (input,))
+
+command = f"grep -F {input} file.txt"
+os.system(command)
+
+import subprocess
+subprocess.run(["grep", "-F", input, "file.txt"], check=True)
+subprocess.run(f"grep -F {input} file.txt", shell=True)
+Text text text f"SELECT * FROM users WHERE name = '{input}'" injection
+Text text text cursor.execute("... WHERE name = ?", (input,)) parameterized
+Text text text subprocess.run(["grep", "-F", input, "file.txt"], check=True)
+
+python
+from contextlib import contextmanager
+
+@contextmanager
+def open_file(path: str):
+    f = open(path, "r")
+    try:
+        yield f
+    finally:
+        f.close()
+
+with open("file.txt", "r") as f:
+    content = f.read()
+
+with open("out.txt", "w") as f:
+    f.write("done")
+Text text text @contextmanager and yield f in generator text text
+Text text text with open("file.txt", "r") as f: content = f.read()
+Text text text with open("out.txt", "w") as f: f.write("done")
+
+python
+class Person:
+    def __init__(self, name: str, age: int) -> None:
+        self._name = name
+        self._age = age
+
+    @property
+    def name(self) -> str:
+        return self._name
+
+    @name.setter
+    def name(self, value: str) -> None:
+        self._name = value
+
+    @staticmethod
+    def greet() -> str:
+        return "hello"
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "Person":
+        return cls(data["name"], data["age"])
+
+person = Person("Alex", 42)
+print(person.name)
+print(Person.greet())
+Text text text @property and @name.setter decorators text text text
+Text text text @staticmethod and @classmethod text text text text
+Text text text def from_dict(cls, data: dict) -> "Person": return cls(...)
+
+python
+def variadic(*args: int, **kwargs: str) -> int:
+    total = sum(args)
+    for key, value in kwargs.items():
+        print(f"{key}={value}")
+    return total
+
+variadic(1, 2, 3, mode="safe", debug="true")
+
+def defaults(a: int = 10, b: str = "test", *, c: bool = True) -> None:
+    print(a, b, c)
+
+defaults(1, "x", c=False)
+
+first, *rest = [1, 2, 3, 4]
+a, b, *middle, z = [1, 2, 3, 4, 5]
+Text text text def variadic(*args: int, **kwargs: str) -> int: text text
+Text text text def defaults(a: int = 10, b: str = "test", *, c: bool = True)
+Text text text first, *rest = [1, 2, 3, 4] and a, b, *middle, z = [...]
+
+python
+# comprehension with walrus
+data = [y for x in range(10) if (y := x * 2) > 5]
+
+# lambda with default
+f = lambda x, y=10: x + y
+
+# conditional expression
+result = "yes" if condition else "no"
+
+# chained comparison
+is_between = 0 < value < 100
+
+# unpacking in call
+args = [1, 2, 3]
+kwargs = {"mode": "safe"}
+result = variadic(*args, **kwargs)
+Text text text [y for x in range(10) if (y := x * 2) > 5] walrus text
+Text text text lambda x, y=10: x + y lambda with default text text
+Text text text 0 < value < 100 chained comparison text text text
+
+python
+class Dynamic:
+    def __init__(self) -> None:
+        self._data: Dict[str, Any] = {}
+
+    def __getattr__(self, name: str) -> Any:
+        return self._data.get(name)
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        if name.startswith("_"):
+            super().__setattr__(name, value)
+        else:
+            self._data[name] = value
+
+    def __call__(self, *args: Any) -> str:
+        return "called"
+
+d = Dynamic()
+d.status = "valid"
+print(d.status)
+print(d())
+Text text text def __getattr__(self, name: str) -> Any: dunder method
+Text text text def __setattr__(self, name: str, value: Any) -> None:
+Text text text def __call__(self, *args: Any) -> str: return "called"
+
+python
+text1 = "if x > 0: return True"
+text2 = "def fake(): pass"
+text3 = '{"ok":true,"count":3}'
+text4 = """
+def fake():
+    return "not real"
+"""
+
+fake_code = "def fake(): pass; class Fake: pass"
+def real_fn() -> str:
+    return "real"
+
+real_class_code = """
+def another_real():
+    return 42
+"""
+Text text text text4 = """\ndef fake():\n return "not real"\n""" text
+Text text text "def fake(): pass; class Fake: pass" string text text
+Text text text """\ndef another_real():\n return 42\n""" string text
+
+python
+# comment with tokens: def, class, return, yield, import, from, as
+# if, elif, else, for, while, try, except, finally, with, lambda
+"""docstring with more tokens: match, case, async, await"""
+'''another docstring with tokens'''
+
+print("real code")
+
+fake = "def, class, return, yield, import, from, as"
+def real(): return "real"
+Text text text # comment with tokens: def, class, return, yield, import, from, as
+Text text text """docstring with more tokens: match, case, async, await"""
+Text text text fake = "def, class, return, yield, import, from, as"
+
+python
+import asyncio
+
+async def fetch_data(url: str) -> str:
+    await asyncio.sleep(0.1)
+    return f"data from {url}"
+
+async def main_async() -> None:
+    result = await fetch_data("https://example.com")
+    print(result)
+
+asyncio.run(main_async())
+
+async def producer(queue: asyncio.Queue) -> None:
+    await queue.put("item")
+
+async def consumer(queue: asyncio.Queue) -> str:
+    return await queue.get()
+Text text text async def fetch_data(url: str) -> str: async def text
+Text text text await asyncio.sleep(0.1) and asyncio.run(main_async())
+Text text text async def producer(queue: asyncio.Queue) -> None: text
+
+python
+from collections import defaultdict, Counter, deque
+from itertools import chain, product, groupby
+
+dd = defaultdict(list)
+counter = Counter(["valid", "candidate", "valid"])
+dq = deque([1, 2, 3])
+chained = list(chain([1, 2], [3, 4]))
+products = list(product([1, 2], ["a", "b"]))
+
+grouped = {k: list(g) for k, g in groupby(sorted(items), key=len)}
+
+frozen = frozenset([1, 2, 3])
+named = {"key": "value"}
+Text text text from collections import defaultdict, Counter, deque
+Text text text Counter(["valid", "candidate", "valid"]) text text
+Text text text {k: list(g) for k, g in groupby(sorted(items), key=len)}
+
+python
+# tokens: def class return yield import from as if elif else
+# for while try except finally with lambda match case async await
+
+print("actual string")
+
+fake = "def class return yield import from as if elif else"
+def real(): return "real"
+Text text text # tokens: def class return yield import from as if elif else
+Text text text # for while try except finally with lambda match case async await
+Text text text fake = "def class return yield import from as if elif else"
+
+# Additional Python syntax: positional-only and keyword-only arguments
+def configure(host: str, port: int, /, timeout: float = 5.0, *, secure: bool = True) -> dict:
+    return {"host": host, "port": port, "timeout": timeout, "secure": secure}
+
+config = configure("localhost", 8080, secure=False)
+Text text text def configure(host: str, port: int, /, timeout: float = 5.0, *, secure: bool = True) -> dict:
+
+python
+# Structural pattern matching: mapping, sequence, class and guard patterns
+def classify(value: object) -> str:
+    match value:
+        case {"type": "vulnerability", "severity": level} if level in {"high", "critical"}:
+            return "urgent"
+        case [first, *rest]:
+            return f"sequence with {len(rest) + 1} items"
+        case int(number) if number > 0:
+            return "positive integer"
+        case None:
+            return "missing"
+        case _:
+            return "unknown"
+Text text text case {"type": "vulnerability", "severity": level} if level in {"high", "critical"}:
+Text text text case [first, *rest]: return f"sequence with {len(rest) + 1} items"
+
+python
+# TypedDict, Literal, Protocol and overloads
+from typing import Literal, Protocol, TypedDict, overload
+
+class AdvisoryPayload(TypedDict):
+    id: str
+    severity: Literal["low", "medium", "high", "critical"]
+
+class SupportsClose(Protocol):
+    def close(self) -> None: ...
+
+@overload
+def normalize(value: str) -> str: ...
+@overload
+def normalize(value: bytes) -> bytes: ...
+
+def normalize(value: str | bytes) -> str | bytes:
+    return value.strip()
+Text text text class AdvisoryPayload(TypedDict): id: str; severity: Literal["low", "medium", "high", "critical"]
+Text text text class SupportsClose(Protocol): def close(self) -> None: ...
+Text text text def normalize(value: str | bytes) -> str | bytes:
+
+python
+# Union types, type aliases and type narrowing
+type JSONValue = str | int | float | bool | None | list["JSONValue"] | dict[str, "JSONValue"]
+
+def parse_value(value: JSONValue) -> str:
+    if isinstance(value, str):
+        return value.strip()
+    if value is None:
+        return "missing"
+    return str(value)
+
+Result = tuple[bool, str | None]
+result: Result = (True, None)
+Text text text type JSONValue = str | int | float | bool | None type alias
+Text text text isinstance(value, str) type narrowing
+Text text text Result = tuple[bool, str | None] type alias text
+
+python
+# Generator function and yield from
+def read_lines(path: str):
+    with open(path, encoding="utf-8") as stream:
+        yield from stream
+
+def generate_ids(prefix: str, count: int):
+    for index in range(count):
+        yield f"{prefix}-{index:04d}"
+
+ids = list(generate_ids("GHSA", 3))
+Text text text yield from stream and yield f"{prefix}-{index:04d}"
+
+python
+# Async generators and async comprehensions
+async def read_events(source):
+    async for event in source:
+        yield event
+
+async def collect_events(source):
+    return [event async for event in read_events(source) if event is not None]
+
+async def build_index(records):
+    return {record.id: record for record in records}
+Text text text async for event in source: yield event
+Text text text [event async for event in read_events(source) if event is not None]
+
+python
+# Context managers and exception groups
+from contextlib import ExitStack
+
+with ExitStack() as stack:
+    first = stack.enter_context(open("a.txt", encoding="utf-8"))
+    second = stack.enter_context(open("b.txt", encoding="utf-8"))
+    print(first.read(), second.read())
+
+try:
+    raise ExceptionGroup("validation failures", [ValueError("bad id"), TypeError("bad version")])
+except* ValueError as exc:
+    print("invalid identifier", exc)
+except* TypeError as exc:
+    print("invalid version", exc)
+Text text text with ExitStack() as stack: context manager
+Text text text except* ValueError as exc: exception group handling
+Text text text raise ExceptionGroup("validation failures", [ValueError("bad id")])
+
+python
+# Decorators with parameters and function wrapping
+from functools import wraps
+
+def retry(attempts: int):
+    def decorate(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            for attempt in range(attempts):
+                try:
+                    return func(*args, **kwargs)
+                except TimeoutError:
+                    if attempt + 1 == attempts:
+                        raise
+        return wrapper
+    return decorate
+
+@retry(attempts=3)
+def fetch_record(record_id: str) -> dict:
+    return {"id": record_id}
+Text text text def retry(attempts: int): nested decorator factory
+Text text text @retry(attempts=3) and def fetch_record(record_id: str) -> dict:
+
+python
+# Class inheritance, abstract methods, slots and operator overloading
+from abc import ABC, abstractmethod
+
+class Token(ABC):
+    __slots__ = ("text",)
+
+    def __init__(self, text: str):
+        self.text = text
+
+    @abstractmethod
+    def classify(self) -> str:
+        ...
+
+class WordToken(Token):
+    def __repr__(self) -> str:
+        return f"WordToken({self.text!r})"
+
+    def __eq__(self, other: object) -> bool:
+        return isinstance(other, WordToken) and self.text == other.text
+Text text text class Token(ABC): __slots__ = ("text",)
+Text text text @abstractmethod def classify(self) -> str: ...
+Text text text def __eq__(self, other: object) -> bool:
+
+python
+# Destructuring, starred assignment and dictionary merging
+first, *middle, last = ["alpha", "beta", "gamma", "delta"]
+left = {"a": 1, "b": 2}
+right = {"b": 3, "c": 4}
+merged = {**left, **right}
+merged2 = left | right
+head, *tail = range(8)
+Text text text first, *middle, last = ["alpha", "beta", "gamma", "delta"]
+Text text text merged = {**left, **right} and merged2 = left | right
+
+python
+# Numeric literals, operators and slicing
+mask = 0b1010_0011
+limit = 0xFF_FF
+ratio = 1.25e-3
+reversed_items = items[::-1]
+every_other = items[::2]
+matrix_part = matrix[1:4, 2:5]
+is_valid = not (mask & 0x04) and limit >= 100
+Text text text mask = 0b1010_0011 and limit = 0xFF_FF
+Text text text reversed_items = items[::-1] and every_other = items[::2]
+Text text text matrix_part = matrix[1:4, 2:5] slice syntax text
+
+python
+# Assignment expressions in conditions and loops
+while (line := stream.readline()):
+    print(line.rstrip())
+
+if (match := pattern.search(message)) is not None:
+    print(match.group(0))
+
+if (count := len(items)) > 10:
+    print("large collection", count)
+Text text text while (line := stream.readline()): print(line.rstrip())
+Text text text if (match := pattern.search(message)) is not None:
+
+python
+# Imports, aliases, relative imports and dynamic loading
+from .classifier import Token as ClassifiedToken
+from ..lexical import check_words
+import importlib.util as import_util
+
+spec = import_util.spec_from_file_location("plugin", plugin_path)
+module = import_util.module_from_spec(spec)
+spec.loader.exec_module(module)
+Text text text from .classifier import Token as ClassifiedToken
+Text text text import importlib.util as import_util
+
+python
+# File system paths and pathlib operators
+from pathlib import Path
+
+root = Path(__file__).resolve().parent
+source = root / "data" / "advisories.json"
+if source.is_file():
+    payload = json.loads(source.read_text(encoding="utf-8"))
+    source.with_suffix(".bak").write_text("backup", encoding="utf-8")
+Text text text root = Path(__file__).resolve().parent
+Text text text source = root / "data" / "advisories.json"
+
+python
+# Regular expressions, named groups and lookarounds
+import re
+
+pattern = re.compile(r"(?P<prefix>CVE)-(?P<year>\d{4})-(?P<id>\d+)")
+match = pattern.fullmatch("CVE-2026-102422")
+if match:
+    year = int(match.group("year"))
+    identifier = match.groupdict()
+
+lookahead = re.compile(r"foo(?=bar)")
+lookbehind = re.compile(r"(?<=prefix_)name")
+Text text text r"(?P<prefix>CVE)-(?P<year>\d{4})-(?P<id>\d+)" regex string
+Text text text match.groupdict() and match.group("year")
+
+python
+# Dataclasses with frozen, slots and computed fields
+from dataclasses import dataclass, field
+
+@dataclass(frozen=True, slots=True)
+class Package:
+    name: str
+    versions: tuple[str, ...]
+    metadata: dict[str, str] = field(default_factory=dict)
+
+    @property
+    def latest(self) -> str | None:
+        return self.versions[-1] if self.versions else None
+
+package = Package("example", ("1.0", "1.1"))
+Text text text @dataclass(frozen=True, slots=True)
+Text text text metadata: dict[str, str] = field(default_factory=dict)
+
+python
+# Enum values, flags and bitwise operations
+from enum import IntEnum, IntFlag
+
+class ExitCode(IntEnum):
+    OK = 0
+    INVALID = 2
+    FAILED = 3
+
+class Permissions(IntFlag):
+    READ = 1
+    WRITE = 2
+    EXECUTE = 4
+
+permissions = Permissions.READ | Permissions.WRITE
+if permissions & Permissions.WRITE:
+    print("writable")
+Text text text class Permissions(IntFlag): READ = 1; WRITE = 2; EXECUTE = 4
+Text text text permissions = Permissions.READ | Permissions.WRITE
+
+python
+# Protocol and iterator implementation
+class TokenIterator:
+    def __init__(self, tokens: list[str]):
+        self._tokens = iter(tokens)
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        return next(self._tokens)
+
+for token in TokenIterator(["valid", "candidate"]):
+    print(token)
+Text text text def __iter__(self): return self
+Text text text def __next__(self): return next(self._tokens)
+
+python
+# Property-based-looking syntax that is ordinary Python
+values = {"status": "valid", "count": 3}
+status = values.get("status", "unknown")
+count = values.get("count", 0)
+result = status if count > 0 else "empty"
+Text text text values.get("status", "unknown") and values.get("count", 0)
+
+python
+# Embedded SQL, shell commands and JavaScript are strings, not Python code
+sql = """
+SELECT id, package_name
+FROM advisories
+WHERE severity = ?
+ORDER BY published_at DESC
+"""
+shell = r"grep -E 'CVE-[0-9]{4}-[0-9]+' ./data/*.txt"
+javascript = """
+async function fetchData(url) {
+    const response = await fetch(url);
+    return response.json();
+}
+"""
+Text text text sql = """ SELECT id, package_name FROM advisories WHERE severity = ? """
+Text text text shell = r"grep -E 'CVE-[0-9]{4}-[0-9]+' ./data/*.txt"
+Text text text javascript = """ async function fetchData(url) { const response = await fetch(url); } """
+
+python
+# JSON-like and YAML-like content inside strings
+json_blob = '{"status":"valid","items":[1,2,3],"nested":{"enabled":true}}'
+yaml_blob = """
+service:
+  name: classifier
+  ports:
+    - 8090
+    - 8091
+enabled: true
+"""
+toml_blob = """
+[server]
+host = "127.0.0.1"
+port = 8090
+"""
+Text text text '{"status":"valid","items":[1,2,3],"nested":{"enabled":true}}'
+Text text text yaml_blob = """ service: name: classifier ports: - 8090 """
+Text text text toml_blob = """ [server] host = "127.0.0.1" port = 8090 """
+
+python
+# Real code interleaved with prose-like strings and comments
+message = "The function def parse(value): is mentioned in the documentation."
+# This comment mentions class Foo, return, async def and await.
+def parse(value: str) -> dict:
+    """Parse input; examples may contain `if`, `for`, `while`, and `return`."""
+    return {"value": value, "ok": True}
+
+print(message)
+Text text text message = "The function def parse(value): is mentioned in the documentation."
+Text text text # This comment mentions class Foo, return, async def and await.
+Text text text def parse(value: str) -> dict: return {"value": value, "ok": True}
+
+python
+# Small fragments that may appear in ordinary prose
+status = "valid"
+candidate = "candidate"
+return_value = {"return": "is a dictionary key"}
+keyword_names = ["def", "class", "async", "await", "yield", "lambda"]
+literal = "if __name__ == '__main__': main()"
+Text text text status = "valid" and candidate = "candidate"
+Text text text return_value = {"return": "is a dictionary key"}
+Text text text literal = "if __name__ == '__main__': main()"
+
+python
+# Python 3.10+ union annotations and built-in generics
+def lookup(key: str, cache: dict[str, list[int]] | None = None) -> list[int]:
+    if cache is None:
+        return []
+    return cache.get(key, [])
+
+def identity[T](value: T) -> T:
+    return value
+Text text text def lookup(key: str, cache: dict[str, list[int]] | None = None) -> list[int]:
+Text text text def identity[T](value: T) -> T: return value
+
+python
+# New-style type parameter syntax (Python 3.12+)
+type Pair[T] = tuple[T, T]
+
+def first[T](pair: Pair[T]) -> T:
+    left, _ = pair
+    return left
+Text text text type Pair[T] = tuple[T, T]
+Text text text def first[T](pair: Pair[T]) -> T: return left
+
+python
+# Exception handling, chained exceptions and custom exception types
+class ParseError(ValueError):
+    def __init__(self, message: str, source: str | None = None):
+        super().__init__(message)
+        self.source = source
+
+try:
+    parse("")
+except ValueError as exc:
+    raise ParseError("failed to parse", source="input.txt") from exc
+Text text text class ParseError(ValueError): custom exception
+Text text text raise ParseError("failed to parse", source="input.txt") from exc
+
+python
+# Closures and nonlocal/global bindings
+counter = 0
+
+def make_counter():
+    count = 0
+
+    def increment():
+        nonlocal count
+        count += 1
+        return count
+
+    return increment
+
+next_count = make_counter()
+print(next_count(), next_count())
+Text text text nonlocal count and count += 1
+Text text text def make_counter(): nested def increment(): return count
+
+python
+# Match/case syntax mixed with prose fragments
+text = "match value: case 1: print('one')"
+example = "async def run(): await fetch()"
+def choose(value: int) -> str:
+    match value:
+        case 0:
+            return "zero"
+        case _:
+            return "other"
+Text text text text = "match value: case 1: print('one')"
+Text text text def choose(value: int) -> str: match value: case 0: return "zero"
+
+python
+# F-strings with conversions, nested format specs and debug syntax
+name = "classifier"
+elapsed = 12.34567
+print(f"{name=}")
+print(f"{name!s:>20}")
+print(f"{elapsed:.2f}")
+width = 8
+print(f"{42:0{width}d}")
+Text text text print(f"{name=}") and print(f"{elapsed:.2f}")
+Text text text print(f"{42:0{width}d}") nested format expression
+
+python
+# Bytes, bytearrays, encoding and hexadecimal escapes
+payload = b"\x48\x54\x54\x50"
+mutable = bytearray(payload)
+decoded = payload.decode("ascii")
+encoded = decoded.encode("utf-8")
+hex_value = bytes.fromhex("48656c6c6f")
+Text text text payload = b"\x48\x54\x54\x50"
+Text text text payload.decode("ascii") and decoded.encode("utf-8")
+
+python
+# Async context managers, locks and cancellation
+import asyncio
+
+async def guarded_update(lock: asyncio.Lock, state: dict) -> None:
+    async with lock:
+        state["updated"] = True
+
+async def worker(queue: asyncio.Queue) -> None:
+    while True:
+        item = await queue.get()
+        try:
+            await process_item(item)
+        finally:
+            queue.task_done()
+Text text text async with lock: state["updated"] = True
+Text text text item = await queue.get() and queue.task_done()
+
+python
+# Threading, multiprocessing and concurrent futures
+from concurrent.futures import ThreadPoolExecutor
+
+def check_one(word: str) -> bool:
+    return word.isalpha()
+
+with ThreadPoolExecutor(max_workers=4) as pool:
+    results = list(pool.map(check_one, ["hello", "world", "123"]))
+Text text text with ThreadPoolExecutor(max_workers=4) as pool:
+Text text text results = list(pool.map(check_one, ["hello", "world", "123"]))
+
+python
+# Pathological fragments and incomplete syntax for recovery tests
+def unfinished(value:
+    return value
+
+class MissingColon
+    pass
+
+if condition
+    print("broken indentation")
+
+lambda x, y:
+async def
+from os import
+Text text text def unfinished(value:
+Text text text class MissingColon and if condition
+Text text text lambda x, y: and async def
+
+python
+# Python syntax mixed with Rust and Go fragments
+def normalize(value: str) -> str:
+    return value.strip()
+
+let result = normalize("hello");
+fn main() { println!("hello"); }
+func main() { fmt.Println("hello") }
+Text text text def normalize(value: str) -> str: return value.strip()
+Text text text let result = normalize("hello"); and fn main() { println!("hello"); }
+
+python
+# Comments and docstrings with lots of code-like vocabulary
+# import os; from pathlib import Path; class Cache; def load; return None
+# async def fetch; await response.json; yield event; raise ValueError
+"""Example text: try, except, finally, with, match, case, lambda, nonlocal."""
+def actual_entrypoint() -> None:
+    print("started")
+Text text text # import os; from pathlib import Path; class Cache; def load; return None
+Text text text """Example text: try, except, finally, with, match, case, lambda, nonlocal."""
+Text text text def actual_entrypoint() -> None: print("started") 

@@ -1,0 +1,1731 @@
+I used that fetch(url, { method: "POST" }) for detect
+text text text type text text text interface text text text
+text text const x: string = "plain text, not TypeScript" text text
+text text function identity<T>(value: T): T { return value; } text
+text text interface User { id: string; } as ordinary prose text
+text text <Alert severity="HIGH" /> text text text text text
+text text `CVE-${number}-${number}` text text text text text
+text text value! as string and <string>input text text text
+text text if (x < y) console.log("this is text") text text text
+
+The advisory mentions class, interface, type, extends, implements, readonly and abstract.
+The word return appeared 42 times in the report, but not every occurrence belongs to code.
+The string "const value: string = 'candidate';" was copied from an issue comment.
+The expression a => a + 1 was described in prose without being executed.
+The report contains the characters =>, ::, ->, ??, ! and &.
+Someone wrote Record<string, unknown> in a paragraph about metadata.
+The phrase "type Status = 'valid' | 'candidate'" is an example, not a declaration.
+CVE-2026-102422 was reported in a package whose fixed version is 1.11.0.
+Braces { } brackets [ ] parentheses ( ) semicolons ; and angle brackets < >.
+text text text const result: Result<string> = { ok: true, data: "fixed" }; text text
+text text text readonly T[] and [T, ...T[]] text text text
+text text text `status: ${status}` inside a string text text text
+The example says if (x < y) { return true; } but this sentence is not a function.
+The parser should not classify every word called type, interface, class or return as code.
+
+
+// real TypeScript starts here
+fetch("https://example.com/api", { method: "POST" });
+
+const response: Response = await fetch(url);
+const packageName: string = "shell-quote";
+let version: string = "1.8.4";
+const fixedVersion: string = "1.11.0";
+
+if (version < fixedVersion) console.log("update required");
+Text text text if (version < fixedVersion) console.log("update required"); text text text
+Text text text const packageName: string = "shell-quote"; text text text
+
+ts
+type Severity = "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
+const severity: Severity = "HIGH";
+
+type Status = "valid" | "correct" | "candidate";
+const status: Status = "candidate";
+
+interface Advisory {
+  id: string;
+  packageName: string;
+  patchedVersions?: string[];
+}
+
+const advisory: Advisory = {
+  id: "GHSA-pqg4-j6r4-53mv",
+  packageName: "example-package"
+};
+
+const partial: Partial<Advisory> = { id: "CVE-2026-102422" };
+const complete: Required<Advisory> = {
+  id: "GHSA-example",
+  packageName: "shell-quote",
+  patchedVersions: ["1.11.0"]
+};
+Text text text type Severity = "LOW" | "MEDIUM" | "HIGH" | "CRITICAL"; text text
+Text text text interface Advisory { id: string; packageName: string; } text text
+Text text text Partial<Advisory> and Required<Advisory> are generic utilities text text
+
+ts
+const immutable = { version: "1.11.0", patched: true } as const;
+const mutable: { version: string; patched: boolean } = {
+  version: "1.8.4",
+  patched: false
+};
+
+type PackageInfo = {
+  name: string;
+  version: `${number}.${number}.${number}`;
+};
+
+const info: PackageInfo = { name: "parser", version: "1.2.3" };
+type CVE = `CVE-${number}-${number}`;
+type GHSA = `GHSA-${string}-${string}-${string}`;
+const cve: CVE = "CVE-2026-102422";
+const ghsa: GHSA = "GHSA-pqg4-j6r4-53mv";
+Text text text template literal types `${number}.${number}.${number}` text text
+Text text text as const makes literals readonly text text text
+Text text text CVE-${number}-${number} is a type, not a runtime string text text
+
+ts
+type Result<T> =
+  | { ok: true; data: T }
+  | { ok: false; error: string };
+
+const result: Result<string> = { ok: true, data: "fixed" };
+if (result.ok) console.log(result.data);
+
+function unwrap<T>(value: T | null): T {
+  if (value === null) throw new Error("empty");
+  return value;
+}
+
+function identity<T>(value: T): T {
+  return value;
+}
+
+const id = identity<string>("advisory");
+Text text text function identity<T>(value: T): T { return value; } text text text
+Text text text Result<T> = { ok: true; data: T } | { ok: false; error: string } text text
+
+ts
+type Predicate<T> = (value: T) => boolean;
+
+const isString: Predicate<unknown> = (value): value is string =>
+  typeof value === "string";
+
+function isDefined<T>(value: T | undefined): value is T {
+  return value !== undefined;
+}
+
+function assertString(value: unknown): asserts value is string {
+  if (typeof value !== "string") throw new TypeError("expected string");
+}
+
+function first<T>(items: readonly T[]): T | undefined {
+  return items[0];
+}
+Text text text (value): value is string => typeof value === "string" text text
+Text text text asserts value is string is an assertion signature text text
+Text text text readonly T[] text text text text text text text text text
+
+ts
+type Maybe<T> = T | null | undefined;
+const token: Maybe<string> = undefined;
+
+type NonEmptyArray<T> = [T, ...T[]];
+const names: NonEmptyArray<string> = ["alpha", "beta"];
+const emptyNames: NonEmptyArray<string> = [];
+
+type Pair<A, B> = readonly [A, B];
+const pair: Pair<string, number> = ["attempt", 3];
+Text text text [T, ...T[]] and readonly [A, B] are tuple types text text
+Text text text const emptyNames: NonEmptyArray<string> = []; is invalid text
+
+ts
+type ReadonlyAdvisory = Readonly<Advisory>;
+type AdvisoryKeys = keyof Advisory;
+type AdvisoryValues = Advisory[keyof Advisory];
+type OptionalFields = Partial<Pick<Advisory, "id" | "packageName">>;
+type WithoutId = Omit<Advisory, "id">;
+
+type StatusMap = Record<Status, boolean>;
+const statusMap: StatusMap = {
+  valid: true,
+  correct: true,
+  candidate: false
+};
+Text text text keyof Advisory and Advisory[keyof Advisory] text text text
+Text text text Record<Status, boolean> maps every status text text text
+Text text text Omit<Advisory, "id"> text text text
+
+ts
+type Nullable<T> = { [K in keyof T]: T[K] | null };
+
+type StringKeys<T> = {
+  [K in keyof T as T[K] extends string ? K : never]: T[K]
+};
+
+type AwaitedResult<T> = T extends Promise<infer U> ? U : T;
+type UnwrapArray<T> = T extends readonly (infer U)[] ? U : T;
+type ExcludeCandidate<T> = Exclude<T, "candidate">;
+type ValidStatus = Exclude<Status, "candidate">;
+type NonNullableStatus = NonNullable<Status | null>;
+Text text text [K in keyof T as T[K] extends string ? K : never] text text
+Text text text T extends Promise<infer U> ? U : T conditional type text text
+Text text text Exclude<T, "candidate"> and NonNullable<...> text text text
+
+ts
+type DeepPartial<T> = {
+  [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K]
+};
+
+type EventName = "created" | "updated" | "deleted";
+type EventHandler = `on${Capitalize<EventName>}`;
+type LowercaseStatus = Lowercase<Status>;
+type Message = `Package ${string} is ${Status}`;
+
+const message: Message = "Package parser is candidate";
+
+type Path = `/${string}/${string}`;
+const apiPath: Path = "/api/check";
+const badPath: Path = "api";
+Text text text `on${Capitalize<EventName>}` is a mapped template text
+Text text text type Path = `/${string}/${string}` text text text
+Text text text const badPath: Path = "api"; does not satisfy Path text
+
+ts
+enum Risk {
+  Low = 1,
+  Medium,
+  High
+}
+
+const risk: Risk = Risk.High;
+
+enum State {
+  Valid = "valid",
+  Correct = "correct",
+  Candidate = "candidate"
+}
+
+const state: State = State.Candidate;
+
+namespace Parser {
+  export function tokenize(text: string): string[] {
+    return text.split(/\s+/);
+  }
+}
+Text text text enum Risk { Low = 1, Medium, High } text text text
+Text text text State.Candidate is an enum member access text text text
+Text text text text.split(/\s+/) regex inside function text text text
+
+ts
+declare const process: {
+  env: Record<string, string | undefined>
+};
+
+declare function validate(input: unknown): input is string;
+
+declare module "*.json" {
+  const value: Record<string, unknown>;
+  export default value;
+}
+
+interface Validator<T> {
+  validate(value: unknown): value is T;
+}
+
+class StringValidator implements Validator<string> {
+  validate(value: unknown): value is string {
+    return typeof value === "string";
+  }
+}
+Text text text declare module "*.json" { ... } text text text
+Text text text validate(value: unknown): value is T text text text
+Text text text implements Validator<string> text text text
+
+ts
+class AdvisoryError extends Error {
+  constructor(public readonly advisoryId: string, message: string) {
+    super(message);
+    this.name = "AdvisoryError";
+  }
+}
+
+abstract class BaseParser {
+  abstract parse(input: string): unknown;
+}
+
+class JSONParser extends BaseParser {
+  parse(input: string): unknown {
+    return JSON.parse(input);
+  }
+}
+
+class Cache<T> {
+  private readonly store = new Map<string, T>();
+
+  get(key: string): T | undefined {
+    return this.store.get(key);
+  }
+
+  set(key: string, value: T): void {
+    this.store.set(key, value);
+  }
+}
+
+const cache = new Cache<Advisory>();
+Text text text constructor(public readonly advisoryId: string, message: string) text
+Text text text new Map<string, T>() and new Cache<Advisory>() text text text
+Text text text abstract class BaseParser { abstract parse(...): unknown; } text
+
+ts
+class Singleton {
+  private static instance: Singleton | undefined;
+
+  static getInstance(): Singleton {
+    return this.instance ??= new Singleton();
+  }
+}
+
+class Box<T> {
+  constructor(public value: T) {}
+}
+
+const box = new Box<string>("payload");
+
+interface Named { name: string; }
+interface Versioned { version: string; }
+type Package = Named & Versioned;
+
+const pkg: Package = { name: "parser", version: "1.11.0" };
+
+type StringOrNumber = string | number;
+type StringAndRecord = string & Record<string, unknown>;
+Text text text this.instance ??= new Singleton() text text text
+Text text text type Package = Named & Versioned intersection text text text
+Text text text type StringAndRecord = string & Record<string, unknown> text
+
+ts
+function display(value: string | number): string {
+  return typeof value === "number" ? value.toFixed(2) : value;
+}
+
+function exhaustive(value: never): never {
+  throw new Error(`Unexpected value: ${value}`);
+}
+
+switch (status) {
+  case "valid": break;
+  case "correct": break;
+  case "candidate": break;
+  default: exhaustive(status);
+}
+Text text text function exhaustive(value: never): never text text text
+Text text text switch (status) { case "valid": break; ... } text text text
+Text text text `Unexpected value: ${value}` template inside throw text
+
+ts
+type A = { type: "a"; value: string };
+type B = { type: "b"; value: number };
+type Union = A | B;
+
+function handle(input: Union): string {
+  if (input.type === "a") return input.value;
+  return input.value.toFixed();
+}
+
+const union: Union = { type: "b", value: 42 };
+
+type HandlerMap = {
+  [K in Union["type"]]: (value: Extract<Union, { type: K }>) => void
+};
+Text text text Extract<Union, { type: K }> in mapped type text text text
+Text text text input.type === "a" discriminated union narrowing text
+
+ts
+type Callback = (error: Error | null, result?: string) => void;
+const callback: Callback = (error, result) => {
+  if (error) throw error;
+  console.log(result ?? "empty");
+};
+
+type AsyncFn<T> = (input: string) => Promise<T>;
+const request: AsyncFn<Response> = input => fetch(input);
+
+type Config = {
+  endpoint: string;
+  timeout?: number;
+  retries: number;
+};
+
+const config: Config = {
+  endpoint: "https://example.com/api",
+  retries: 3
+};
+
+const invalidConfig: Config = { endpoint: "/api", retries: "three" };
+
+const partialConfig = {
+  endpoint: "/api",
+  retries: 3
+} satisfies Config;
+Text text text satisfies Config looks like code but is a TS 4.9 operator text
+Text text text const invalidConfig: Config = { retries: "three" }; text text
+Text text text AsyncFn<T> = (input: string) => Promise<T> text text text
+
+ts
+const role = "admin" as const;
+let role2: string = "admin";
+
+const user = { role: "admin", active: true } as const;
+type UserRole = typeof user.role;
+type ConfigType = typeof config;
+type Keys = keyof typeof user;
+
+const key: Keys = "role";
+const invalidKey: Keys = "permissions";
+Text text text as const and typeof user.role text text text
+Text text text keyof typeof user combines two operators text text text
+Text text text const invalidKey: Keys = "permissions"; text text text
+
+ts
+function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {
+  return obj[key];
+}
+
+const userRole = getProperty(user, "role");
+const badProperty = getProperty(user, "permissions");
+
+function merge<T extends object, U extends object>(a: T, b: U): T & U {
+  return { ...a, ...b };
+}
+
+const merged = merge({ id: 1 }, { name: "test" });
+
+type HasId = { id: number };
+function byId<T extends HasId>(item: T): number {
+  return item.id;
+}
+byId({ name: "missing" });
+Text text text K extends keyof T and T[K] text text text
+Text text text function byId<T extends HasId>(item: T): number text text
+Text text text byId({ name: "missing" }); missing required id text text
+
+ts
+interface Repository<T> {
+  find(id: string): Promise<T | undefined>;
+  save(value: T): Promise<void>;
+}
+
+const repository: Repository<Advisory> = {
+  async find(id) { return id ? advisory : undefined; },
+  async save(value) { console.log(value.id); }
+};
+
+type Route = {
+  method: "GET" | "POST" | "DELETE";
+  path: `/${string}`;
+};
+
+const route: Route = { method: "POST", path: "/api/check" };
+const invalidRoute: Route = { method: "PATCH", path: "api/check" };
+
+type HttpMethod = Route["method"];
+const method: HttpMethod = "POST";
+
+type ApiResponse<T> = {
+  status: number;
+  body: T;
+  headers: Record<string, string>;
+};
+
+const apiResponse: ApiResponse<{ ok: boolean }> = {
+  status: 200,
+  body: { ok: true },
+  headers: { "content-type": "application/json" }
+};
+Text text text Route["method"] indexed access type text text text
+Text text text Record<string, string> inside object type text text text
+Text text text { "content-type": "application/json" } text text text
+
+ts
+async function getAdvisory(id: string): Promise<ApiResponse<Advisory>> {
+  return { status: 200, body: advisory, headers: {} };
+}
+
+const response2 = await getAdvisory("GHSA-example");
+
+async function fetchText(url: string): Promise<string> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.text();
+}
+
+function parseJSON<T = unknown>(text: string): T {
+  return JSON.parse(text) as T;
+}
+
+const parsed = parseJSON<{ ok: boolean }>('{"ok":true}');
+const unsafe = parseJSON<Advisory>(userInput);
+Text text text Promise<ApiResponse<Advisory>> nested generics text text
+Text text text throw new Error(`HTTP ${response.status}`) text text
+Text text text parseJSON<{ ok: boolean }>('{"ok":true}') text text text
+
+ts
+function assertAdvisory(value: unknown): asserts value is Advisory {
+  if (
+    typeof value !== "object" ||
+    value === null ||
+    !("id" in value) ||
+    !("packageName" in value)
+  ) {
+    throw new Error("invalid advisory");
+  }
+}
+
+const maybeAdvisory: unknown = JSON.parse(input);
+assertAdvisory(maybeAdvisory);
+
+const unsafeCast = maybeAdvisory as Advisory;
+const doubleCast = input as unknown as Advisory;
+const nonNull: string = process.env.API_TOKEN!;
+const optionalValue: string | undefined = user?.profile?.name;
+const nullishValue = optionalValue ?? "anonymous";
+const assertion = input as string;
+const angleAssertion = <string>input;
+Text text text as Advisory, as unknown as Advisory, !, <string>input text
+Text text text asserts value is Advisory assertion signature text text
+Text text text user?.profile?.name optional chaining chain text text
+
+tsx
+const element = <div>candidate</div>;
+
+interface Window {
+  apiVersion?: string;
+}
+
+declare global {
+  interface Window {
+    scannerEnabled: boolean;
+  }
+}
+
+declare const scannerEnabled: boolean;
+const flag: boolean = scannerEnabled;
+Text text text <div>candidate</div> is JSX, not a generic type text text
+Text text text interface Window appears twice (declaration merging) text
+Text text text declare global { interface Window { ... } } text text text
+
+ts
+type Awaitable<T> = T | Promise<T>;
+type MaybePromise<T> = Promise<T> | T | null;
+
+async function resolveValue<T>(value: Awaitable<T>): Promise<T> {
+  return await value;
+}
+
+const awaited: Awaited<Promise<Promise<string>>> = "done";
+const promise: Promise<string> = Promise.resolve("done");
+Promise.resolve("done").then(value => console.log(value));
+Text text text Awaited<Promise<Promise<string>>> nested promises text
+Text text text Promise.resolve("done").then(value => console.log(value)) text
+Text text text async function resolveValue<T>(value: Awaitable<T>) text
+
+ts
+type ElementType<T> = T extends readonly (infer E)[] ? E : never;
+type ExampleElement = ElementType<readonly ["a", "b", "c"]>;
+
+const tuple = ["a", "b", "c"] as const;
+
+type TupleLength<T extends readonly unknown[]> = T["length"];
+type Three = TupleLength<[string, number, boolean]>;
+
+type Stringify<T> = { [K in keyof T]: string };
+type StringifiedAdvisory = Stringify<Advisory>;
+
+type PickByValue<T, V> = {
+  [K in keyof T as T[K] extends V ? K : never]: T[K]
+};
+
+type RequiredKeys<T> = {
+  [K in keyof T]-?: {} extends Pick<T, K> ? never : K
+}[keyof T];
+
+type OptionalKeys<T> = Exclude<keyof T, RequiredKeys<T>>;
+type IsNever<T> = [T] extends [never] ? true : false;
+type IsAny<T> = 0 extends (1 & T) ? true : false;
+Text text text T extends readonly (infer E)[] ? E : never infer text
+Text text text {} extends Pick<T, K> ? never : K conditional mapped text
+Text text text [T] extends [never] ? true : false non-distributive check
+
+ts
+type DeepReadonly<T> = {
+  readonly [K in keyof T]: T[K] extends object ? DeepReadonly<T[K]> : T[K]
+};
+
+type Mutable<T> = { -readonly [K in keyof T]: T[K] };
+type Create<T> = { -readonly [K in keyof T]?: T[K] };
+
+type StringArray = string[];
+const values: StringArray = ["one", "two", "three"];
+
+type Dictionary<T> = { [key: string]: T };
+const metadata: Dictionary<string> = { severity: "HIGH", state: "OPEN" };
+const dynamicMetadata: Record<string, unknown> = { arbitrary: true, count: 42 };
+
+type Index = number | string;
+const index: Index = "GHSA-example";
+
+type MaybeArray<T> = T | T[];
+const inputValues: MaybeArray<number> = [1, 2, 3];
+
+function asArray<T>(value: T | T[]): T[] {
+  return Array.isArray(value) ? value : [value];
+}
+Text text text -readonly [K in keyof T] removes readonly modifier text
+Text text text { [key: string]: T } index signature text text text
+Text text text function asArray<T>(value: T | T[]): T[] text text text
+
+ts
+type Overloaded = {
+  (value: string): string;
+  (value: number): number;
+};
+
+const overloaded: Overloaded = value => value;
+
+function format(value: number): string;
+function format(value: string): string;
+function format(value: string | number): string {
+  return String(value);
+}
+const formatted = format(404);
+
+function invalidOverload(value: string): number;
+function invalidOverload(value: number): string;
+function invalidOverload(value: string | number): boolean {
+  return Boolean(value);
+}
+Text text text type Overloaded = { (value: string): string; ... } callable text
+Text text text overload signatures before implementation text text text
+Text text text function invalidOverload(value: string): number; mismatch
+
+ts
+type Event = {
+  type: "created";
+  id: string;
+} | {
+  type: "deleted";
+  id: string;
+  reason?: string;
+};
+
+function handleEvent(event: Event): void {
+  if (event.type === "deleted") console.log(event.reason ?? "no reason");
+}
+
+const badEvent: Event = { type: "deleted", id: "x", reason: 42 };
+
+type User = { id: string; roles: string[] };
+type Admin = User & { permissions: string[]; admin: true };
+
+const admin: Admin = {
+  id: "u1",
+  roles: ["reader"],
+  permissions: ["write"],
+  admin: true
+};
+
+const adminUser: User = admin;
+const missingUser: User = { id: "u2", roles: "reader" };
+Text text text { type: "created"; id: string; } | { type: "deleted"; ... } text
+Text text text type Admin = User & { permissions: string[]; admin: true } text
+Text text text roles: "reader" should be roles: ["reader"] text text
+
+ts
+type SafeInput = string | number | boolean | null;
+const safeInput: SafeInput = false;
+const unsafeInput: SafeInput = {};
+
+type JSONPrimitive = string | number | boolean | null;
+type JSONValue = JSONPrimitive | JSONValue[] | { [key: string]: JSONValue };
+
+const jsonValue: JSONValue = {
+  enabled: true,
+  count: 3,
+  nested: ["alpha", null, { status: "valid" }]
+};
+
+type InvalidJSON = { callback: () => void };
+
+function validateJSON(value: JSONValue): boolean {
+  return value !== undefined;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+const record = isRecord({ name: "test" });
+const arrayRecord = isRecord([]);
+Text text text type JSONValue = JSONPrimitive | JSONValue[] | { ... } recursive
+Text text text { callback: () => void } is not JSON serializable text
+Text text text isRecord(value: unknown): value is Record<string, unknown>
+
+ts
+type DeepMerge<A, B> = A & B;
+
+const mergeResult: DeepMerge<{ a: string }, { b: number }> = {
+  a: "alpha",
+  b: 42
+};
+
+const fakeCode = "const result: Result<string> = { ok: true, data: 'fixed' };";
+const codeString = `interface User { id: string; }`;
+const ordinary = "type Status = valid or candidate";
+
+type StatusText = "valid" | "candidate";
+const statusText: StatusText = "valid";
+const statusText2: StatusText = "unknown";
+Text text text "const result: Result<string> = { ok: true, data: 'fixed' };" text
+Text text text `interface User { id: string; }` template literal text
+Text text text type StatusText = "valid" | "candidate"; real type text
+
+ts
+const command = "curl -X POST https://example.com/api";
+const shellLike = "VAR=value node script.js";
+const bashLike = `if [[ "$MODE" == "safe" ]]; then echo ok; fi`;
+const notBash = process.env.MODE === "safe" ? "ok" : "fail";
+
+const textWithTypes = "string | number | boolean";
+type TextUnion = string | number | boolean;
+
+const genericLooking = "Array<string>";
+const stringArray: Array<string> = ["alpha", "beta"];
+Text text text "string | number | boolean" union inside a string text
+Text text text type TextUnion = string | number | boolean; real union
+Text text text `if [[ "$MODE" == "safe" ]]; then echo ok; fi` bash text
+
+tsx
+const genericArrow = <T>(value: T): T => value;
+const jsxArrow = <T,>(value: T): T => value;
+const genericInTSX = <T,>(items: T[]) => items[0];
+
+const jsxElement = <section className="notice">Update required</section>;
+const component = <Alert severity="HIGH" />;
+const jsxText = "<Alert severity='HIGH' />";
+
+interface Props {
+  title: string;
+  enabled?: boolean;
+}
+
+function Alert({ title, enabled = true }: Props) {
+  return enabled ? <strong>{title}</strong> : null;
+}
+Text text text <T,>(value: T): T => value trailing comma disambiguates TSX
+Text text text <section className="notice">Update required</section> JSX
+Text text text "<Alert severity='HIGH' />" is a string, not JSX
+
+ts
+type ComponentProps = {
+  children?: React.ReactNode;
+  className?: string;
+};
+
+const props: ComponentProps = { children: "candidate" };
+
+type ElementProps<T> = T extends { props: infer P } ? P : never;
+type FunctionParams<T extends (...args: any[]) => any> = Parameters<T>;
+type Return<T extends (...args: any[]) => any> = ReturnType<T>;
+type AsyncReturn<T extends (...args: any[]) => Promise<any>> = Awaited<ReturnType<T>>;
+
+type Handler = (event: { type: string }) => void;
+type HandlerArgs = Parameters<Handler>;
+const args: HandlerArgs = [{ type: "created" }];
+const invalidArgs: HandlerArgs = ["created"];
+
+type Constructor<T> = new (...args: any[]) => T;
+function create<T>(Ctor: Constructor<T>): T {
+  return new Ctor();
+}
+Text text text T extends { props: infer P } ? P : never infer text
+Text text text new (...args: any[]) => T constructor type text text
+Text text text const invalidArgs: HandlerArgs = ["created"]; text text
+
+ts
+type Brand<T, Name extends string> = T & { readonly __brand: Name };
+type PackageId = Brand<string, "PackageId">;
+
+const packageId = "pkg-123" as PackageId;
+
+function loadPackage(id: PackageId): void {
+  console.log(id);
+}
+loadPackage(packageId);
+loadPackage("raw-string");
+Text text text Brand<string, "PackageId"> branded type text text text
+Text text text loadPackage("raw-string") missing brand text text text
+
+ts
+type StrictStatus = Status extends string ? true : false;
+type Distributed<T> = T extends unknown ? T[] : never;
+type DistributedExample = Distributed<string | number>;
+type NotDistributed<T> = [T] extends [unknown] ? T[] : never;
+type NotDistributedExample = NotDistributed<string | number>;
+
+function maybeReturn<T>(value: T): T | undefined {
+  return Math.random() > 0.5 ? value : undefined;
+}
+const possiblyMissing = maybeReturn("data");
+
+function requireValue<T>(value: T | undefined): T {
+  if (value === undefined) throw new Error("missing");
+  return value;
+}
+const requiredValue = requireValue(possiblyMissing);
+Text text text T extends unknown ? T[] : never distributes over unions
+Text text text [T] extends [unknown] ? T[] : never prevents distribution
+Text text text Math.random() > 0.5 ? value : undefined text text text
+
+ts
+let dynamic: any = "text";
+dynamic = 42;
+dynamic.callAnything();
+
+let unknownValue: unknown = "text";
+unknownValue = 42;
+// unknownValue.callAnything();
+
+const castUnknown = unknownValue as { callAnything(): void };
+castUnknown.callAnything();
+
+const anyValue: any = {};
+anyValue.deeply.nested.value();
+
+const neverValue: never = (() => {
+  throw new Error("unreachable");
+})();
+Text text text let dynamic: any = "text"; dynamic = 42; any escapes typing
+Text text text neverValue: never = (() => { throw new Error(...) })() never
+Text text text anyValue.deeply.nested.value(); any bypasses all checks
+
+ts
+type VoidFunction = () => void;
+const logMessage: VoidFunction = () => console.log("ok");
+
+type UndefinedFunction = () => undefined;
+const returnUndefined: UndefinedFunction = () => undefined;
+
+type AsyncVoid = () => Promise<void>;
+const flush: AsyncVoid = async () => {};
+const invalidVoid: AsyncVoid = () => "done";
+
+type MaybeStatus = Status | undefined;
+const maybeStatus: MaybeStatus = undefined;
+
+function statusOf(value: unknown): Status | undefined {
+  if (value === "valid" || value === "correct" || value === "candidate") {
+    return value;
+  }
+  return undefined;
+}
+
+const statusCheck = statusOf("candidate");
+const falseStatus = statusOf("invalid");
+Text text text (): void vs (): undefined vs (): Promise<void> text
+Text text text const invalidVoid: AsyncVoid = () => "done"; returns string
+Text text text value === "valid" || value === "correct" || value === "candidate"
+
+ts
+type ValidatorResult<T> =
+  | { success: true; value: T }
+  | { success: false; errors: string[] };
+
+const validation: ValidatorResult<Advisory> = {
+  success: false,
+  errors: ["missing package name"]
+};
+
+function processValidation(result: ValidatorResult<Advisory>): void {
+  if (result.success) console.log(result.value.id);
+  else console.log(result.errors.join(", "));
+}
+
+type ExactStatus = "valid" | "correct" | "candidate";
+type StatusLabels = { [K in ExactStatus]: `Status: ${K}` };
+
+const labels: StatusLabels = {
+  valid: "Status: valid",
+  correct: "Status: correct",
+  candidate: "Status: candidate"
+};
+
+type InvalidLabels = { [K in ExactStatus]: string };
+const invalidLabels: InvalidLabels = {
+  valid: "Status: valid",
+  correct: "Status: correct"
+};
+Text text text { success: true; value: T } | { success: false; errors: string[] }
+Text text text `Status: ${K}` template type inside mapped type text
+Text text text invalidLabels missing candidate key text text text
+
+ts
+type WithTimestamp<T> = T & { timestamp: number };
+const stamped: WithTimestamp<Advisory> = {
+  ...advisory,
+  timestamp: 1791676800
+};
+const missingTimestamp: WithTimestamp<Advisory> = advisory;
+
+type PartialTimestamp<T> = T & { timestamp?: number };
+const maybeStamped: PartialTimestamp<Advisory> = advisory;
+
+type RecursiveObject = { [key: string]: string | RecursiveObject };
+const tree: RecursiveObject = {
+  package: {
+    name: "parser",
+    metadata: { status: "valid" }
+  }
+};
+const invalidTree: RecursiveObject = { retries: 3 };
+
+type RecursiveArray = string | RecursiveArray[];
+const nestedArray: RecursiveArray = ["one", ["two", ["three"]]];
+const invalidRecursive: RecursiveArray = { value: "x" };
+Text text text type RecursiveObject = { [key: string]: string | RecursiveObject } text
+Text text text type RecursiveArray = string | RecursiveArray[] text text text
+
+ts
+type EventPayload<T extends string> = {
+  [K in T as `on${Capitalize<K>}`]: { type: K; timestamp: number }
+};
+
+type LifecycleEvents = EventPayload<"created" | "updated">;
+
+const lifecycle: LifecycleEvents = {
+  onCreated: { type: "created", timestamp: 1791676800 },
+  onUpdated: { type: "updated", timestamp: 1791676801 }
+};
+
+const invalidLifecycle: LifecycleEvents = {
+  onCreated: { type: "updated", timestamp: 1791676800 },
+  onUpdated: { type: "updated", timestamp: 1791676801 }
+};
+Text text text [K in T as `on${Capitalize<K>}`] text
+Text text text onCreated contains a mismatched type in invalidLifecycle text
+
+ts
+const source = "type Severity = 'LOW' | 'HIGH';";
+const sourceCode = `type Severity = "LOW" | "HIGH";`;
+
+type Severity2 = "LOW" | "HIGH";
+const severity2: Severity2 = "LOW";
+
+const shellText = "VAR=value node script.js";
+const nestedCode = `const shell = "echo ${value}";`;
+const literalCode = String.raw`C:\temp\new\file.ts`;
+const multilineString = "This contains braces { and } and brackets [ ]";
+
+const actualObject = { open: "{", close: "}", bracket: "[ ]" };
+Text text text "type Severity = 'LOW' | 'HIGH';" is string data text
+Text text text type Severity2 = "LOW" | "HIGH"; is an actual type declaration
+Text text text String.raw`C:\temp\new\file.ts` text
+
+ts
+const fakeInterface = "interface Advisory { id: string; }";
+const fakeType = "type Status = valid | candidate";
+const fakeFunction = "function test<T>(x: T): T { return x; }";
+const fakeComment = "/* interface User { id: string; } */";
+const fakeLineComment = "// const fake: number = 42;";
+
+interface RealAdvisory {
+  id: string;
+  packageName: string;
+}
+type RealStatus = "valid" | "candidate";
+
+function test<T>(x: T): T {
+  return x;
+}
+Text text text interface inside a string should not create a declaration text
+Text text text function test<T>(x: T): T { return x; } exists in real code text
+
+ts
+const regex = /CVE-\d{4}-\d+/gi;
+const division = total / count;
+const nestedRegex = /[{}()[\]]+/g;
+const regexLike = "const x = /[{}()[\\]]+/g;";
+
+const multiline = `first line
+second line
+third line`;
+
+const unfinished = `first ${value + 2
+Text text text regex literal /CVE-\d{4}-\d+/gi text
+Text text text total / count is division, not a regex text
+Text text text unfinished template interpolation and template delimiter text
+
+ts
+const json = '{"ok":true,"count":3}';
+const jsonLike = { ok: true, count: 3 };
+const parsedJSON: unknown = JSON.parse(json);
+
+const invalidJSON = JSON.parse('{"ok": true,}');
+const configText = '{"compilerOptions":{"strict":true,"target":"ES2022"}}';
+
+const regexText = "CVE-2026-102422 GHSA-pqg4-j6r4-53mv";
+const advisoryUrl = "https://github.com/advisories/GHSA-pqg4-j6r4-53mv";
+Text text text '{"ok":true,"count":3}' is JSON text inside a string text
+Text text text JSON.parse('{"ok": true,}') parses invalid standard JSON text
+
+ts
+import type { Advisory } from "./types";
+export type { Status, Severity } from "./types";
+
+import { readFile } from "node:fs/promises";
+import config from "./config.json";
+
+export { readFile };
+export default config;
+Text text text import type { Advisory } from "./types"; type-only import text
+Text text text export type { Status, Severity } from "./types"; type-only export text
+
+ts
+/// <reference types="node" />
+/// <reference path="./global.d.ts" />
+
+declare global {
+  interface Window {
+    scannerEnabled: boolean;
+  }
+}
+
+export {};
+Text text text /// <reference types="node" /> is a triple-slash directive text
+Text text text declare global augments global types text text text
+
+ts
+interface User {
+  id: string;
+}
+interface User {
+  name?: string;
+}
+const mergedUser: User = { id: "u1", name: "Alex" };
+Text text text interface User appears twice because declaration merging is allowed text
+
+ts
+declare namespace LegacyAPI {
+  function check(value: string): boolean;
+  const version: string;
+}
+
+declare const legacyAPI: typeof LegacyAPI;
+const ok = legacyAPI.check("candidate");
+Text text text declare namespace LegacyAPI only describes an API text text
+Text text text typeof LegacyAPI obtains the namespace type text text
+
+ts
+type UniqueToken = unique symbol;
+const TOKEN: UniqueToken = Symbol("TOKEN");
+const ordinarySymbol: symbol = Symbol("TOKEN");
+
+const symbolKey = {
+  [TOKEN]: "secret"
+};
+Text text text unique symbol is a TypeScript-only type text
+Text text text [TOKEN]: "secret" is a computed property name text
+
+ts
+function defineConfig<const T extends Record<string, unknown>>(config: T): T {
+  return config;
+}
+
+const exactConfig = defineConfig({
+  mode: "safe",
+  retries: 3
+});
+Text text text const T extends Record<string, unknown> uses a const type parameter text
+
+ts
+type PredicateResult<T> = T extends string ? "text" : "other";
+type DistributedResult = PredicateResult<string | number>;
+type WrappedResult<T> = [T] extends [string] ? "text" : "other";
+type NonDistributedResult = WrappedResult<string | number>;
+Text text text conditional types distribute differently over unions text text
+
+ts
+type TupleHead<T extends readonly unknown[]> =
+  T extends readonly [infer Head, ...unknown[]] ? Head : never;
+
+type Head = TupleHead<readonly ["valid", "candidate"]>;
+type EmptyHead = TupleHead<readonly []>;
+
+type StringKeys<T> = {
+  [K in keyof T as T[K] extends string ? K : never]: T[K]
+};
+Text text text infer Head inside a conditional tuple type text
+Text text text keyof T as T[K] extends string ? K : never text
+
+ts
+type Query = {
+  [key: `on${string}`]: (value: unknown) => void;
+};
+
+const handlers: Query = {
+  onCreated: value => console.log(value),
+  onDeleted: value => console.log(value)
+};
+
+const invalidHandlers: Query = {
+  created: value => console.log(value)
+};
+Text text text [key: `on${string}`] is a template pattern index signature text
+
+tsx
+const genericComponent = <T,>(props: { value: T }) => <div>{props.value}</div>;
+
+const validJSX = <div className="notice">Update required</div>;
+const customJSX = <Alert severity="HIGH" />;
+const fragment = <>first <strong>second</strong></>;
+
+const quotedJSX = "<div className='notice'>Update required</div>";
+const angleText = "<T>(value: T) => value";
+Text text text <T,>(props: { value: T }) => ... generic arrow in TSX text
+Text text text <>first <strong>second</strong></> JSX fragment text
+Text text text "<div className='notice'>Update required</div>" string data text
+
+tsx
+interface Props {
+  title: string;
+  enabled?: boolean;
+}
+
+function Alert({ title, enabled = true }: Props) {
+  return enabled ? <strong>{title}</strong> : null;
+}
+
+const element = <Alert title="Parser" enabled={false} />;
+const invalidElement = <Alert title={42} enabled="yes" />;
+Text text text function Alert({ title, enabled = true }: Props) text
+Text text text <Alert title={42} enabled="yes" /> props violate Props text
+
+ts
+const angleAssertion = <string>input;
+const assertion = input as string;
+const nonNull = input!;
+const optional = user?.profile?.name;
+const fallback = optional ?? "anonymous";
+
+const assertionText = "input as string";
+const nonNullText = "input!";
+const optionalText = "user?.profile?.name ?? 'anonymous'";
+Text text text <string>input is a type assertion in .ts but ambiguous in .tsx text
+Text text text the string "input!" does not contain a non-null assertion expression text
+
+ts
+const object = {
+  get status() { return "valid"; },
+  set status(value: string) { console.log(value); }
+};
+
+const methodName = "status";
+const dynamic = object[methodName];
+Text text text get status and set status define accessor methods text text
+
+ts
+class PrivateFields {
+  #secret = "private";
+  private value: string = "internal";
+
+  getSecret(): string {
+    return this.#secret;
+  }
+}
+
+const privateFields = new PrivateFields();
+privateFields.getSecret();
+// privateFields.#secret;
+// privateFields.value;
+Text text text #secret is a JavaScript private field text
+Text text text private value is a TypeScript access modifier text text
+
+ts
+class Repository<T> {
+  private readonly store = new Map<string, T>();
+
+  get(key: string): T | undefined {
+    return this.store.get(key);
+  }
+
+  set(key: string, value: T): void {
+    this.store.set(key, value);
+  }
+}
+
+class AdvisoryRepository extends Repository<Advisory> {}
+const repo = new AdvisoryRepository();
+Text text text class AdvisoryRepository extends Repository<Advisory> text
+
+ts
+function overload(value: string): string;
+function overload(value: number): number;
+function overload(value: string | number): string | number {
+  return typeof value === "string" ? value : value;
+}
+
+const over1 = overload("candidate");
+const over2 = overload(42);
+Text text text two overload signatures followed by one implementation text
+
+ts
+type Constructor<T> = new (...args: unknown[]) => T;
+
+function create<T>(Ctor: Constructor<T>): T {
+  return new Ctor();
+}
+
+class Example {
+  constructor(public readonly id: string) {}
+}
+
+const example = create(Example);
+Text text text new (...args: unknown[]) => T is a constructor signature text
+
+ts
+type ClassType<T> = abstract new (...args: any[]) => T;
+
+abstract class Base {
+  abstract parse(input: string): unknown;
+}
+
+class Concrete extends Base {
+  parse(input: string): unknown {
+    return JSON.parse(input);
+  }
+}
+
+const instance: Base = new Concrete();
+Text text text abstract new (...args: any[]) => T abstract constructor type text
+
+ts
+type ObjectKeys<T> = T extends object ? keyof T : never;
+type KeysOfAdvisory = ObjectKeys<Advisory>;
+
+type FunctionKeys<T> = {
+  [K in keyof T]: T[K] extends (...args: any[]) => any ? K : never
+}[keyof T];
+
+type Shape = {
+  id: string;
+  run(): void;
+  enabled: boolean;
+};
+type Methods = FunctionKeys<Shape>;
+Text text text conditional mapped type followed by indexed access text
+
+ts
+type Brand<T, Name extends string> = T & { readonly __brand: Name };
+
+type PackageId = Brand<string, "PackageId">;
+type UserId = Brand<string, "UserId">;
+
+const packageId = "pkg-123" as PackageId;
+const userId = "user-123" as UserId;
+
+function loadPackage(id: PackageId): void {
+  console.log(id);
+}
+
+loadPackage(packageId);
+loadPackage(userId);
+Text text text Brand<string, "PackageId"> and Brand<string, "UserId"> text
+
+ts
+type ConfigValue = string | number | boolean | null;
+type ConfigRecord = Record<string, ConfigValue>;
+
+const settings: ConfigRecord = {
+  mode: "safe",
+  retries: 3,
+  logging: true,
+  fallback: null
+};
+
+const invalidSettings: ConfigRecord = {
+  callback: () => console.log("x")
+};
+Text text text Record<string, ConfigValue> index signature text
+
+ts
+type RecursiveJSON = string | number | boolean | null | RecursiveJSON[] | {
+  [key: string]: RecursiveJSON
+};
+
+const jsonValue: RecursiveJSON = {
+  status: "valid",
+  nested: [1, null, { enabled: true }]
+};
+
+const invalidJSONValue: RecursiveJSON = {
+  callback: () => "not JSON"
+};
+Text text text RecursiveJSON refers to itself in a type alias text
+
+ts
+const sourceText = "const value: Result<string> = { ok: true, data: 'fixed' };";
+const templateText = `interface User { id: string; }`;
+const rawText = String.raw`C:\temp\new\file.ts`;
+const markupText = "<Alert severity='HIGH' />";
+const commentText = "// const fake: number = 42;";
+const regexText = "/CVE-\\d{4}-\\d+/i";
+const JSONText = '{"ok":true,"count":3}';
+const shellText = "VAR=value node script.js";
+const typeText = "Record<string, unknown>";
+const assertionText = "input as string";
+Text text text all these strings contain syntax-like fragments but are data text
+
+ts
+const command = "curl -X POST https://example.com/api";
+const gitCommand = "git status --short";
+const shellAssignment = "VAR=value node script.js";
+const bashSyntax = `if [[ "$MODE" == "safe" ]]; then echo ok; fi`;
+
+curl -X POST https://example.com/api
+git status --short
+VAR=value node script.js
+./exploit.sh
+Text text text real shell command lines mixed into a TypeScript file text
+
+ts
+const stringWithKeywords = "interface type class enum extends implements readonly";
+const expressionWithOperators = "=> :: -> ?? ?: ... < > & |";
+const delimiterString = "{ } [ ] ( ) ; ,";
+const genericPhrase = "Promise<Result<Advisory>>";
+const conditionalPhrase = "T extends Promise<infer U> ? U : never";
+const declarationPhrase = "declare module '*.json'";
+
+console.log(stringWithKeywords, expressionWithOperators);
+console.log(delimiterString, genericPhrase, conditionalPhrase, declarationPhrase);
+Text text text type keywords and conditional-looking phrases inside strings text
+
+ts
+// The following declarations are only examples in a comment.
+// interface Fake { id: string }
+// type FakeStatus = "valid" | "candidate"
+// function fake<T>(value: T): T { return value }
+// class FakeParser implements Validator<string> {}
+const realValue: number = 42;
+
+/*
+The report says:
+function check(value: unknown): value is string { return true; }
+interface Advisory { id: string; }
+*/
+const afterComment = "the parser should continue normally";
+Text text text comment contents may contain entire valid-looking declarations text
+
+ts
+const code = "function fake<T>(value: T): T { return value; }";
+const code2 = 'interface User { id: string; }';
+const code3 = `type Status = "valid" | "candidate";`;
+const code4 = "if (x < y) { return true; }";
+const code5 = "const result = value as string";
+const code6 = "const component = <Alert severity='HIGH' />";
+const code7 = "const generic = Promise<Result<Advisory>>";
+Text text text strings that resemble complete functions classes types and JSX text
+
+ts
+function real<T>(value: T): T {
+  return value;
+}
+
+interface RealUser {
+  id: string;
+}
+
+type RealStatus = "valid" | "candidate";
+
+const realResult: Result<string> = { ok: true, data: "fixed" };
+Text text text real declarations follow several code-like strings text
+
+ts
+const incompleteTemplate = `status: ${value + 1`;
+const incompleteObject = { id: "GHSA-example", severity: "HIGH";
+const incompleteArray = ["valid", "candidate";
+const incompleteType = type Missing = string | number;
+const incompleteArrow = (value: string) => ;
+const incompleteFunction = function check(value: string { return value; };
+const incompleteGeneric = function identity<T(value: T): T { return value; };
+
+const recoveryValue: string = "still here";
+Text text text broken syntax should not cause later lines to be swallowed forever text
+
+tsx
+const genericWithoutComma = <T>(value: T) => value;
+const genericWithComma = <T,>(value: T) => value;
+const jsxTag = <T>value</T>;
+const asserted = <string>input;
+const genericObject = make<Result<Advisory>>();
+Text text text the parser must distinguish generic-looking angle brackets from JSX text
+
+ts
+const regex = /[{}()[\]]+/g;
+const division = (total / count) + offset;
+const lessThan = version < fixedVersion;
+const greaterThan = count > 0;
+const typeRelation = value satisfies Config;
+const typeAssertion = value as Config;
+const assertionText = "value satisfies Config and value as Config";
+Text text text slash may begin a regex literal or mean division text
+
+ts
+const source = `
+type Status = "valid" | "candidate";
+function check(value: Status): boolean {
+  return value === "valid";
+}
+`;
+
+const actualStatus: Status = "valid";
+Text text text code-looking text in a template literal is still string content text
+
+ts
+const strangeString = "unmatched braces { [ ( and quotation \"";
+const quotedString = 'it can\'t parse this as a closed quote';
+const escapedTemplate = `value: \${status}`;
+const nestedTemplate = `outer ${`inner ${value}`}`;
+const pathText = String.raw`C:\temp\new\file.ts`;
+
+const afterStrings: boolean = true;
+Text text text nested interpolation and escaped delimiters text
+
+ts
+const malformedString = "unclosed string;
+const afterString = "this may be consumed by the previous malformed string";
+
+const malformedFunction = (value: string => value;
+const afterFunction: string = "recovery";
+
+const malformedType = type Broken = string | number &;
+const afterType: number = 42;
+Text text text malformed quotes and unmatched delimiters followed by valid code text
+
+ts
+type StatusKey = keyof typeof State;
+type StateValue = (typeof State)[keyof typeof State];
+type StatusLabel<T extends string> = `status:${T}`;
+
+const stateLabel: StatusLabel<"valid"> = "status:valid";
+const invalidStateLabel: StatusLabel<"valid"> = "valid";
+Text text text keyof typeof State and (typeof State)[keyof typeof State] text
+
+ts
+const stateMap = new Map<string, Status>();
+stateMap.set("one", "valid");
+stateMap.set("two", "candidate");
+
+const entries = [...stateMap.entries()];
+const record = Object.fromEntries(entries);
+Text text text Map<string, Status> and Object.fromEntries text text
+
+ts
+const numbers = [1, 2, 3];
+const doubled = numbers.map((n): number => n * 2);
+const filtered = doubled.filter((n): n is number => n > 2);
+const total = doubled.reduce((sum, n) => sum + n, 0);
+
+const callback = "numbers.map((n): number => n * 2)";
+Text text text TypeScript type annotations inside callbacks text
+
+ts
+const source = "const x: number = 1;";
+const value = JSON.parse(source) as unknown;
+const isNumber = (input: unknown): input is number => typeof input === "number";
+
+if (isNumber(value)) {
+  console.log(value.toFixed(2));
+}
+Text text text parsed source is string data while isNumber is real code text
+
+ts
+const p = Promise.resolve({ status: "valid" as Status });
+const q = p.then(({ status }) => status);
+const r = Promise.all([p, q]);
+
+async function run(): Promise<void> {
+  const result = await r;
+  console.log(result);
+}
+Text text text Promise.all nested result types and destructured callback parameters text
+
+ts
+const result = condition
+  ? { ok: true as const, value: 42 }
+  : { ok: false as const, error: "failed" };
+
+if (result.ok) {
+  console.log(result.value);
+} else {
+  console.log(result.error);
+}
+Text text text as const discriminated union inference text
+
+ts
+type Keys<T> = keyof T;
+type Values<T> = T[keyof T];
+type NonFunctionKeys<T> = {
+  [K in keyof T]: T[K] extends Function ? never : K
+}[keyof T];
+
+type Example = { id: string; run(): void; retries: number };
+type ExampleKeys = Keys<Example>;
+type ExampleValues = Values<Example>;
+type DataKeys = NonFunctionKeys<Example>;
+Text text text mapped type filtered by a conditional and indexed at the end text
+
+ts
+type MutuallyExclusive<A, B> =
+  | (A & { [K in Exclude<keyof B, keyof A>]?: never })
+  | (B & { [K in Exclude<keyof A, keyof B>]?: never });
+
+type ById = { id: string };
+type ByName = { name: string };
+type Lookup = MutuallyExclusive<ById, ByName>;
+
+const lookupById: Lookup = { id: "x" };
+const lookupByBoth: Lookup = { id: "x", name: "parser" };
+Text text text conditional mapped type with optional never properties text
+
+ts
+type ErrorCode = 400 | 401 | 403 | 404 | 500;
+const errorCode: ErrorCode = 403;
+const invalidErrorCode: ErrorCode = 200;
+
+type StatusForCode<T extends number> =
+  T extends 200 ? "valid" :
+  T extends 400 | 401 | 403 ? "candidate" :
+  "unknown";
+
+type ForbiddenStatus = StatusForCode<403>;
+Text text text chained conditional types across multiple lines text
+
+ts
+const validator = {
+  isString(value: unknown): value is string {
+    return typeof value === "string";
+  },
+  isStatus(value: unknown): value is Status {
+    return value === "valid" || value === "correct" || value === "candidate";
+  }
+};
+
+const valid = validator.isStatus("candidate");
+Text text text object methods with type predicate return types text
+
+ts
+const array = [1, "two", true] as const;
+type Item = (typeof array)[number];
+
+const values: readonly Item[] = [1, "two", true];
+const invalidValues: readonly Item[] = [1, "unknown"];
+Text text text (typeof array)[number] creates a union of tuple members text
+
+ts
+type FunctionType = (input: string, ...extra: number[]) => boolean;
+type ConstructorType = new (input: string) => Error;
+type AbstractConstructor<T> = abstract new (...args: any[]) => T;
+
+const check: FunctionType = (input, ...extra) => input.length > extra.length;
+Text text text function type and constructor type use different arrow syntax text
+
+ts
+type StringIndex = { [key: string]: string };
+type NumberIndex = { [index: number]: string };
+type MixedIndex = { [key: string]: string | number };
+
+const dictionary: StringIndex = { status: "valid", name: "parser" };
+const invalidDictionary: StringIndex = { count: 3 };
+Text text text string index signature and number index signature text
+
+ts
+interface Callable {
+  (input: string): boolean;
+  description: string;
+}
+
+const callable = ((input: string) => input.length > 0) as Callable;
+callable.description = "checks for non-empty text";
+Text text text interface includes both a call signature and a property text
+
+ts
+type Constructor = {
+  new (name: string): { name: string };
+};
+
+class NamedObject {
+  constructor(public name: string) {}
+}
+const created = new NamedObject("parser");
+Text text text new signature in a type literal text
+
+ts
+const statusText = "valid";
+const statusLiteral = statusText as const;
+let statusVariable = "valid";
+const narrowed = statusVariable satisfies string;
+Text text text const assertion and satisfies operator compared with inferred string types text
+
+ts
+using resource = openResource();
+await using asyncResource = openAsyncResource();
+
+function usingExample(): void {
+  using local = acquire();
+  console.log(local);
+}
+Text text text using declarations and await using require modern TypeScript syntax text
+
+ts
+@sealed
+class Decorated {
+  @logged
+  method(): void {
+    console.log("run");
+  }
+}
+Text text text decorators can appear before classes and methods text
+
+ts
+import type { Config } from "./config.js";
+import { parse } from "./parser.js";
+
+export type Parsed<T> = {
+  value: T;
+  valid: boolean;
+};
+
+export { parse };
+Text text text import type and export type should not be treated like ordinary runtime expressions text
+
+ts
+import data from "./advisory.json" with { type: "json" };
+const id = data.id;
+Text text text import attributes with type json text
+
+ts
+/// <reference types="node" />
+/// <reference path="./shared.d.ts" />
+
+declare module "legacy-parser" {
+  export function parse(text: string): unknown;
+}
+Text text text triple slash directives and ambient module declarations text
+
+ts
+const value = 1;
+export {};
+declare global {
+  interface String {
+    toSafeLabel(): string;
+  }
+}
+Text text text global augmentation nested within a module text
+
+ts
+class InvalidOverride {
+  override toString(): string {
+    return "value";
+  }
+}
+Text text text override modifier checks for an overridden member text
+
+ts
+const a = 1 satisfies number;
+const b = 1 as number;
+const c = <number>1;
+const d = 1!;
+const e = (1 as unknown) as number;
+Text text text satisfies does not perform a runtime cast text
+
+ts
+type KeysOf<T> = keyof T;
+type ValueOf<T> = T[keyof T];
+type AwaitedValue<T> = T extends PromiseLike<infer U> ? AwaitedValue<U> : T;
+type ReturnValue<T> = T extends (...args: any[]) => infer R ? R : never;
+
+type ExamplePromise = AwaitedValue<Promise<Promise<string>>>;
+type ExampleReturn = ReturnValue<() => number>;
+Text text text PromiseLike infer R recursive conditional text
+
+ts
+const codeText = "if (x) { return value; }";
+const genericText = "Array<Promise<Result<string>>>";
+const propertyText = "obj?.field ?? fallback";
+const typeText = "keyof typeof State";
+const predicateText = "value is string";
+const assertionText = "asserts value is string";
+const jsxText = "<Button disabled={true} />";
+const templateText = "`GHSA-${id}`";
+Text text text several different TypeScript constructs stored only as strings text
+
+ts
+function malformed<T(value: T): T {
+  return value;
+}
+
+type Broken = string | number &;
+
+const missingArrow = (value: string) => ;
+const missingBrace = { id: "x", value: 42;
+const missingArray = ["a", "b", "c";
+const missingClose = call(value, other;
+
+const recovered: string = "after malformed snippets";
+Text text text malformed generic declaration missing brace missing array text
+
+ts
+const source = '<?php echo "this is PHP"; ?>';
+const phpLooking = "$status === 'valid' ? 'yes' : 'no'";
+const javascriptLooking = "const x = await fetch(url)";
+const bashLooking = "if [[ $x ]]; then echo ok; fi";
+const shellCommand = "git status --short";
+Text text text other-language snippets inside strings should not become TypeScript statements text
+
+ts
+const source1 = 'interface Fake { id: string; }';
+const source2 = "function fake<T>(value: T): T { return value; }";
+const source3 = `enum Fake { A = "a", B = "b" }`;
+const source4 = "const element = <Alert severity='HIGH' />";
+const source5 = "const path: `/${string}/${string}` = '/api/check'";
+
+console.log(source1, source2, source3, source4, source5);
+Text text text code-shaped contents remain string literals text
+
+ts
+const ordinaryText = "The package was fixed in version 1.11.0.";
+const keywordText = "interface class type implements return extends";
+const operatorText = "=> ?? ?. ! as satisfies keyof typeof";
+const bracketText = "{ [ ( ] ) }";
+const versionText = ">= 1.8.4 and < 1.11.0";
+const idText = "CVE-2026-102422 GHSA-pqg4-j6r4-53mv";
+
+console.log(ordinaryText, keywordText, operatorText, bracketText, versionText, idText);
+Text text text ordinary security advisory text can contain many TypeScript-looking words text
+
+ts
+const unfinished = `value: ${value + 1`;
+const unfinishedObject = { id: "GHSA-example", severity: "HIGH";
+const unfinishedArray = ["valid", "candidate";
+const unfinishedCall = validate(value, other;
+const unfinishedType = type Broken = string | number &;
+
+const afterErrors: string = "the parser should recover here";
+Text text text malformed input may contain recognizable fragments without valid syntax text
+
+The previous line contains type Broken = string | number & but that declaration is only a sentence fragment.
+The phrase "interface User { id: string; }" is part of the report.
+The string "const result: Result<string> = { ok: true, data: 'fixed' };" is not a live declaration.
+The detector must distinguish real TypeScript from prose, strings, comments, JSX, and malformed snippets.
+The final sentence mentions keyof typeof State and Promise<Result<Advisory>> without declaring either type.

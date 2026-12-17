@@ -1,0 +1,1072 @@
+I used that fetch(url, "POST") for detect
+text text text template <typename T> class Foo {}; text text text
+text text #include <iostream> and #define MAX 10 as prose text
+text text std::vector<int> v; and std::map<std::string,int> text
+text text auto f = [](int x) { return x * 2; }; text text text
+text text if (x < y) std::cout << "this is text" << std::endl; text
+text text R"(C:\path\file.cpp)" and "quote: \" slash: \\" text text
+text text namespace foo::bar { class X {}; } text text text text text
+text text #if 0 ... #endif and #pragma once text text text text text
+text text ptr->method() and obj.field as ordinary prose text text
+
+// real C++ starts here
+#include <iostream>
+#include <vector>
+#include <string>
+#include <map>
+#include <memory>
+#include <stdexcept>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    cout << "scan started" << endl;
+    return 0;
+}
+
+Text text text #include <iostream> and using namespace std; text
+Text text text int main() { cout << "scan started" << endl; return 0; }
+Text text text std::vector<int> and std::map<std::string, int> text
+
+cpp
+class Advisory {
+public:
+    std::string id;
+    std::string packageName;
+    std::vector<std::string> patchedVersions;
+
+    Advisory(std::string id, std::string pkg, std::vector<std::string> patched)
+        : id(std::move(id)), packageName(std::move(pkg)), patchedVersions(std::move(patched)) {}
+};
+
+auto advisory = Advisory("GHSA-pqg4-j6r4-53mv", "shell-quote", {"1.11.0"});
+Text text text Advisory(std::string id, ...) : id(std::move(id)), ... text
+Text text text auto advisory = Advisory("GHSA-pqg4-j6r4-53mv", ...) text
+Text text text std::vector<std::string> patchedVersions; nested generics
+
+cpp
+template <typename T>
+class Validator {
+public:
+    virtual bool validate(const T& value) const = 0;
+    virtual ~Validator() = default;
+};
+
+class StringValidator : public Validator<std::string> {
+public:
+    bool validate(const std::string& value) const override {
+        return !value.empty();
+    }
+};
+
+template <typename T, typename U>
+auto add(T a, U b) -> decltype(a + b) {
+    return a + b;
+}
+Text text text template <typename T> class Validator { ... } text text
+Text text text bool validate(const std::string& value) const override text
+Text text text auto add(T a, U b) -> decltype(a + b) trailing return
+
+cpp
+enum class Severity { Low = 1, Medium = 2, High = 3, Critical = 4 };
+enum class Status { Valid, Correct, Candidate };
+
+auto status = Status::Candidate;
+auto severity = Severity::High;
+
+if (version < fixedVersion) {
+    std::cout << "update required" << std::endl;
+}
+
+switch (severity) {
+    case Severity::High:
+        std::cout << "urgent" << std::endl;
+        break;
+    default:
+        std::cout << "inspect" << std::endl;
+        break;
+}
+Text text text enum class Severity { Low = 1, Medium = 2, ... } text text
+Text text text switch (severity) { case Severity::High: ... } text text
+Text text text auto status = Status::Candidate; enum class access text
+
+cpp
+const char* message = "Advisory affects this package";
+std::string escaped = "quote: \" and slash: \\";
+const char* verbatim = R"(C:\temp\new\file.cpp)";
+const char* raw = R"delim(
+    affected package: shell-quote
+    patched version: 1.11.0
+    braces { and brackets [ ]
+)delim";
+
+const char* unclosed = "this string never ends;
+std::cout << "recovery attempt" << std::endl;
+bool afterError = true;
+Text text text R"(C:\temp\new\file.cpp)" raw string literal text text
+Text text text R"delim( ... )delim" raw string with custom delimiter
+Text text text const char* unclosed = "this string never ends; unclosed
+
+cpp
+template <typename K, typename V>
+class Cache {
+    std::map<K, V> store;
+public:
+    V* get(const K& key) {
+        auto it = store.find(key);
+        return it != store.end() ? &it->second : nullptr;
+    }
+    void set(const K& key, const V& value) { store[key] = value; }
+};
+
+Cache<std::string, Advisory> cache;
+cache.set("GHSA-example", advisory);
+
+auto square = [](int x) { return x * x; };
+auto capture = [&cache](const std::string& k) { return cache.get(k); };
+auto mutableLambda = [count = 0]() mutable { return ++count; };
+Text text text auto it = store.find(key); return it != store.end() ? ...
+Text text text auto capture = [&cache](const std::string& k) { ... } lambda
+Text text text [count = 0]() mutable { return ++count; } init capture
+
+cpp
+try {
+    auto data = parseJson(input);
+} catch (const std::exception& e) {
+    std::cerr << "error: " << e.what() << std::endl;
+} catch (...) {
+    std::cerr << "unknown error" << std::endl;
+}
+
+throw std::runtime_error("invalid advisory");
+throw std::invalid_argument("missing package name");
+Text text text catch (const std::exception& e) { std::cerr << e.what(); }
+Text text text throw std::runtime_error("invalid advisory"); text text
+Text text text catch (...) { std::cerr << "unknown error"; } catch-all
+
+cpp
+std::vector<int> items = {1, 2, 3, 4, 5};
+std::vector<int> even;
+std::copy_if(items.begin(), items.end(), std::back_inserter(even),
+             [](int n) { return n % 2 == 0; });
+
+std::vector<int> squared(items.size());
+std::transform(items.begin(), items.end(), squared.begin(),
+               [](int n) { return n * n; });
+
+int total = std::accumulate(items.begin(), items.end(), 0);
+auto found = std::find_if(items.begin(), items.end(), [](int n) { return n > 3; });
+Text text text std::copy_if(items.begin(), items.end(), std::back_inserter(even),
+Text text text std::transform(items.begin(), items.end(), squared.begin(), text
+Text text text std::accumulate(items.begin(), items.end(), 0) STL algorithm
+
+cpp
+struct Person {
+    std::string name;
+    int age;
+};
+
+auto person = Person{"Alex", 42};
+auto [name, age] = person;
+
+auto tuple = std::make_tuple("GHSA-example", "HIGH", 3);
+auto [id, sev, count] = tuple;
+
+if (auto* p = std::get_if<Person>(&variant)) {
+    std::cout << p->name << std::endl;
+}
+
+std::variant<int, std::string> v = "text";
+std::visit([](auto&& arg) { std::cout << arg << std::endl; }, v);
+Text text text auto [name, age] = person; structured bindings text
+Text text text std::get_if<Person>(&variant) variant access text text
+Text text text std::visit([](auto&& arg) { std::cout << arg; }, v) visit
+
+cpp
+[[nodiscard]] bool isValid(const std::string& value);
+[[deprecated("use parseJson instead")]] void oldParse(const std::string& input);
+
+class [[nodiscard]] Result {
+    bool ok_;
+public:
+    explicit Result(bool ok) : ok_(ok) {}
+    [[nodiscard]] bool ok() const { return ok_; }
+};
+
+[[maybe_unused]] static int unused = 42;
+Text text text [[nodiscard]], [[deprecated]], [[maybe_unused]] attributes
+Text text text class [[nodiscard]] Result { ... } class attribute text
+Text text text explicit Result(bool ok) : ok_(ok) {} explicit constructor
+
+cpp
+#pragma once
+#define MAX_RETRIES 3
+#define SQUARE(x) ((x) * (x))
+
+#ifdef DEBUG
+    std::cout << "debug mode" << std::endl;
+#else
+    std::cout << "release mode" << std::endl;
+#endif
+
+#if defined(_WIN32)
+    #include <windows.h>
+#elif defined(__linux__)
+    #include <unistd.h>
+#endif
+
+#undef MAX_RETRIES
+Text text text #pragma once, #define MAX_RETRIES 3 preprocessor
+Text text text #define SQUARE(x) ((x) * (x)) macro with args text text
+Text text text #ifdef DEBUG ... #else ... #endif conditional compile
+
+cpp
+const char* code = "class Fake { public: void run() {} };";
+const char* json = "{\"ok\":true,\"count\":3}";
+const char* yaml = "key: value\nitems:\n  - alpha\n  - beta";
+const char* sql = "SELECT * FROM users WHERE name = '";
+const char* command = "curl -X POST https://example.com/api";
+
+std::regex cve(R"(CVE-\d{4}-\d+)");
+std::regex brackets(R"([{}()\[\]]+)");
+bool match = std::regex_match(text, cve);
+Text text text "class Fake { public: void run() {} };" string text text
+Text text text R"(CVE-\d{4}-\d+)" raw string regex vs "CVE-..." text
+Text text text std::regex_match(text, cve) real regex usage text text
+
+cpp
+std::string query = "SELECT * FROM users WHERE name = '" + input + "'";
+
+sqlite3_stmt* stmt;
+sqlite3_prepare_v2(db, "SELECT * FROM users WHERE name = ?", -1, &stmt, nullptr);
+sqlite3_bind_text(stmt, 1, input.c_str(), -1, SQLITE_TRANSIENT);
+
+std::string cmd = "grep -F " + input + " file.txt";
+system(cmd.c_str());
+
+std::string safeCmd = "grep -F ";
+safeCmd += shellEscape(input);
+Text text text "SELECT * FROM users WHERE name = '" + input + "'" text
+Text text text sqlite3_bind_text(stmt, 1, input.c_str(), ...) bind text
+Text text text system(cmd.c_str()) vs shellEscape(input) text text
+
+cpp
+struct Node {
+    std::string value;
+    std::unique_ptr<Node> next;
+};
+
+auto root = std::make_unique<Node>();
+root->value = "root";
+root->next = std::make_unique<Node>();
+root->next->value = "child";
+
+std::cout << root->next->value << std::endl;
+
+auto ptr = std::shared_ptr<int>(new int(42));
+auto weak = std::weak_ptr<int>(ptr);
+Text text text std::unique_ptr<Node> next; smart pointer text text
+Text text text root->next->value chained arrow operator text text
+Text text text std::make_unique<Node>() vs new int(42) text text
+
+cpp
+std::vector<std::string> list = {"alpha", "beta", "gamma"};
+list.push_back("delta");
+list.erase(std::remove(list.begin(), list.end(), "beta"), list.end());
+
+for (const auto& item : list) {
+    std::cout << item << std::endl;
+}
+
+auto it = std::find(list.begin(), list.end(), "gamma");
+if (it != list.end()) {
+    std::cout << *it << std::endl;
+}
+
+std::sort(list.begin(), list.end(), [](const auto& a, const auto& b) {
+    return a < b;
+});
+Text text text list.erase(std::remove(list.begin(), list.end(), "beta"), ...)
+Text text text for (const auto& item : list) range-based for text text
+Text text text std::sort(list.begin(), list.end(), [](const auto& a, ...) text
+
+cpp
+class Disposable {
+public:
+    Disposable() { std::cout << "acquired" << std::endl; }
+    ~Disposable() { std::cout << "released" << std::endl; }
+};
+
+{
+    Disposable d;
+    std::cout << "inside scope" << std::endl;
+}
+
+auto deleter = [](int* p) { delete p; };
+std::unique_ptr<int, decltype(deleter)> ptr2(new int(42), deleter);
+Text text text Disposable() { ... } ~Disposable() { ... } ctor/dtor text
+Text text text auto deleter = [](int* p) { delete p; }; custom deleter
+Text text text std::unique_ptr<int, decltype(deleter)> ptr2(...) text text
+
+cpp
+// const char* fake = "this is only a comment";
+/* class Fake { public: void run() {} }; */
+std::cout << "real code" << std::endl;
+
+const char* fakeCode = "class Fake { public: void run() {} };";
+class Real { public: void run() {} };
+Text text text // const char* fake = "this is only a comment"; comment
+Text text text /* class Fake { public: void run() {} }; */ block comment
+Text text text const char* fakeCode = "class Fake { ... };" string text
+
+cpp
+constexpr int MAX = 100;
+constexpr auto square(int x) { return x * x; }
+consteval int cube(int x) { return x * x * x; }
+constinit int global = 42;
+
+static_assert(sizeof(int) == 4, "int must be 4 bytes");
+
+template <typename T>
+concept Numeric = std::is_arithmetic_v<T>;
+
+template <Numeric T>
+T add(T a, T b) { return a + b; }
+Text text text constexpr auto square(int x) { return x * x; } text text
+Text text text template <typename T> concept Numeric = std::is_arithmetic_v<T>;
+Text text text template <Numeric T> T add(T a, T b) { return a + b; } text
+
+cpp
+auto lambda1 = []() { return 42; };
+auto lambda2 = [x](int y) { return x + y; };
+auto lambda3 = [&x]() { return x; };
+auto lambda4 = [=]() { return x; };
+auto lambda5 = [this]() { return field; };
+auto lambda6 = [x = 10]() { return x; };
+auto lambda7 = []() constexpr { return 42; };
+Text text text [x](int y) { return x + y; } capture by value text text
+Text text text [&x]() { return x; } capture by reference text text
+Text text text [this]() { return field; } capture this text text text
+
+cpp
+std::string version = "1.8.4";
+std::string fixedVersion = "1.11.0";
+
+if (version < fixedVersion) {
+    std::cout << "update required" << std::endl;
+}
+
+int cmp = version.compare(fixedVersion);
+if (cmp < 0) {
+    std::cout << "older" << std::endl;
+}
+
+std::istringstream ss(version);
+int major, minor, patch;
+char dot;
+ss >> major >> dot >> minor >> dot >> patch;
+Text text text if (version < fixedVersion) string comparison text text
+Text text text version.compare(fixedVersion) method comparison text
+Text text text ss >> major >> dot >> minor >> dot >> patch; stream extract
+
+cpp
+std::map<std::string, int> dict = {{"a", 1}, {"b", 2}};
+for (const auto& [key, value] : dict) {
+    std::cout << key << "=" << value << std::endl;
+}
+
+std::set<std::string> set = {"admin", "reader"};
+std::unordered_map<std::string, std::string> hash = {{"status", "valid"}};
+
+auto found2 = dict.find("a");
+if (found2 != dict.end()) {
+    std::cout << found2->second << std::endl;
+}
+Text text text for (const auto& [key, value] : dict) structured binding
+Text text text std::map<std::string, int> dict = {{"a", 1}, {"b", 2}};
+Text text text found2->second iterator arrow + member access text text
+
+cpp
+std::string text2 = "if (x > 0) { return true; }";
+const char* text3 = R"(public class Fake { };)";
+const char* verbatim2 = R"(C:\temp\new\file.cpp)";
+const char* raw2 = R"(
+    public class Fake { public void run() {} };
+)";
+
+std::string interpolated = "Value: " + std::to_string(value);
+std::ostringstream oss;
+oss << "Value: " << value << ", Status: " << status;
+std::string formatted = oss.str();
+Text text text std::string text2 = "if (x > 0) { return true; }"; string
+Text text text R"(public class Fake { };) raw string text text text
+Text text text oss << "Value: " << value << ", Status: " << status; stream
+
+cpp
+std::function<int(int)> f = [](int x) { return x * 2; };
+std::function<void()> g = []() { std::cout << "hello" << std::endl; };
+
+auto bindExample = std::bind(add<int>, 1, std::placeholders::_1);
+auto memFn = std::mem_fn(&Person::name);
+
+template <typename F>
+auto apply(F f, int x) -> decltype(f(x)) {
+    return f(x);
+}
+
+auto result = apply([](int x) { return x + 1; }, 41);
+Text text text std::function<int(int)> f = [](int x) { return x * 2; };
+Text text text std::bind(add<int>, 1, std::placeholders::_1) text text
+Text text text auto apply(F f, int x) -> decltype(f(x)) trailing return
+
+cpp
+// comment with tokens: if, else, for, while, return, class
+/* block comment with { braces } and [ brackets ] */
+std::cout << "actual string" << std::endl;
+
+#if 0
+class Fake { public: void run() {} };
+#endif
+
+const char* fakeCode2 = "class Fake { public: void run() {} };";
+class Real2 { public: void run() {} };
+Text text text // comment with tokens: if, else, for, while, ... text
+Text text text /* block comment with { braces } and [ brackets ] */ text
+Text text text #if 0 ... #endif disabled block text text text text
+
+cpp
+namespace outer::inner::deep {
+    class Nested {
+    public:
+        void method() {}
+    };
+}
+
+using Alias = outer::inner::deep::Nested;
+Alias a;
+a.method();
+
+namespace {
+    int internal = 42;
+}
+
+inline namespace v1 {
+    int versioned = 1;
+}
+Text text text namespace outer::inner::deep { ... } nested namespace
+Text text text using Alias = outer::inner::deep::Nested; alias text
+Text text text namespace { int internal = 42; } anonymous namespace
+
+cpp
+class Base {
+public:
+    virtual void run() = 0;
+    virtual ~Base() = default;
+};
+
+class Derived final : public Base {
+public:
+    void run() override { std::cout << "running" << std::endl; }
+};
+
+class NonCopyable {
+public:
+    NonCopyable() = default;
+    NonCopyable(const NonCopyable&) = delete;
+    NonCopyable& operator=(const NonCopyable&) = delete;
+};
+
+class Movable {
+public:
+    Movable(Movable&&) noexcept = default;
+    Movable& operator=(Movable&&) noexcept = default;
+};
+Text text text virtual void run() = 0; pure virtual text text text
+Text text text NonCopyable(const NonCopyable&) = delete; deleted copy
+Text text text Movable(Movable&&) noexcept = default; move ctor default
+
+cpp
+int x = 1;
+int y = 2;
+int z = x < y ? 10 : 20;
+int* p = nullptr;
+int& r = x;
+const int& cr = x;
+
+int arr[5] = {1, 2, 3, 4, 5};
+int* p2 = arr;
+int val = *(p2 + 2);
+int val2 = p2[2];
+
+auto lambda8 = [](auto... args) { return (args + ...); };
+auto sum = lambda8(1, 2, 3, 4);
+Text text text int z = x < y ? 10 : 20; ternary text text text text
+Text text text int* p = nullptr; int& r = x; pointer/reference text
+Text text text [](auto... args) { return (args + ...); } fold expression
+
+cpp
+std::atomic<int> attempts{0};
+std::mutex lock;
+std::condition_variable ready;
+std::thread worker([&]() {
+    std::lock_guard<std::mutex> guard(lock);
+    ++attempts;
+    ready.notify_one();
+});
+worker.join();
+Text text text std::atomic<int> attempts{0}; concurrency primitive text
+Text text text std::lock_guard<std::mutex> guard(lock); RAII lock text
+Text text text std::thread worker([&]() { ++attempts; }); lambda thread text
+
+cpp
+std::optional<std::string> getVersion(bool found) {
+    if (!found) return std::nullopt;
+    return "1.2.3";
+}
+auto versionResult = getVersion(true).value_or("unknown");
+Text text text std::optional<std::string> getVersion(bool found) text
+Text text text return std::nullopt; return "1.2.3"; alternative result text
+
+cpp
+auto value = std::make_shared<std::vector<int>>(std::initializer_list<int>{1, 2, 3});
+auto count = value->size();
+if (count != 0) {
+    value->at(0) = 9;
+}
+Text text text value->size() and value->at(0) ordinary member access text
+
+cpp
+std::string_view header = "Content-Type: application/json";
+auto pos = header.find("application");
+bool present = pos != std::string_view::npos;
+Text text text std::string_view header = "Content-Type: application/json"; text
+Text text text header.find("application") and std::string_view::npos text
+
+cpp
+auto bytes = std::array<unsigned char, 4>{0x7f, 0x45, 0x4c, 0x46};
+for (auto byte : bytes) {
+    std::printf("%02x ", byte);
+}
+Text text text 0x7f, 0x45, 0x4c, 0x46 and %02x format text
+
+cpp
+using Callback = void(*)(int, const char*);
+Callback onEvent = nullptr;
+void registerCallback(Callback cb) {
+    onEvent = cb;
+}
+Text text text using Callback = void(*)(int, const char*); function pointer text
+
+cpp
+auto compare = [](const auto& left, const auto& right) {
+    return left.first < right.first;
+};
+std::sort(entries.begin(), entries.end(), compare);
+Text text text left.first < right.first and return left.first; comparator text
+
+cpp
+std::string_view line = "severity=HIGH; package=demo";
+auto separator = line.find(';');
+auto field = line.substr(0, separator);
+Text text text severity=HIGH; package=demo; line.find(';') text
+
+cpp
+auto result2 = condition ? std::optional<int>{42} : std::nullopt;
+if (result2.has_value()) {
+    std::cout << *result2 << std::endl;
+}
+Text text text condition ? std::optional<int>{42} : std::nullopt ternary text
+
+cpp
+static_assert(std::is_same_v<int, decltype(1)>);
+static_assert(std::is_integral_v<unsigned long>);
+Text text text std::is_same_v<int, decltype(1)> and is_integral_v text
+
+cpp
+auto init = [] {
+    static int counter = 0;
+    return ++counter;
+};
+Text text text static int counter = 0; return ++counter; local static text
+
+cpp
+std::vector<std::string> records;
+records.emplace_back("CVE-2026-12345");
+records.emplace_back("GHSA-example");
+records.reserve(100);
+records.shrink_to_fit();
+Text text text records.emplace_back("CVE-2026-12345"); container call text
+
+cpp
+int flags = 0b1010'0011;
+unsigned long long mask = 0xFF00FF00ULL;
+auto shifted = mask >> 8;
+Text text text 0b1010'0011 and 0xFF00FF00ULL bitmask text
+
+cpp
+auto escaped = R"tag(json: {"status":"valid","items":[1,2]})tag";
+auto yaml = R"tag(name: sample
+enabled: true
+items:
+  - first
+  - second)tag";
+auto shell = R"tag(curl -X POST https://example.com/api)tag";
+Text text text R"tag(json: {"status":"valid","items":[1,2]})tag" text
+Text text text name: sample enabled: true items: - first YAML text
+Text text text curl -X POST https://example.com/api command text
+
+cpp
+std::string_view message = "The parser returned {status: valid} after line 42.";
+auto open = message.find('{');
+auto close = message.find('}');
+Text text text The parser returned {status: valid} after line 42. text
+Text text text message.find('{') and message.find('}') ordinary prose text
+
+cpp
+// Intentionally incomplete snippets for parser recovery:
+template <
+class Broken {
+void unfinished(
+auto lambda = [](int value) {
+std::cout << value;
+#if DEBUG
+Text text text template < and void unfinished( are intentionally incomplete text
+
+cpp
+std::string message = "The operator < is mentioned in the report.";
+std::string expression = "left && right || fallback";
+std::string arrow = "request -> response";
+std::string braces = "{not code} [not code] (not code)";
+Text text text left && right || fallback in an ordinary sentence text
+Text text text request -> response is a prose separator text
+Text text text {not code} [not code] (not code) ordinary language text
+
+cpp
+int main(int argc, char** argv) {
+    if (argc < 2) {
+        std::cerr << "missing argument\n";
+        return 2;
+    }
+    for (int i = 1; i < argc; ++i) {
+        std::cout << argv[i] << '\n';
+    }
+    return 0;
+}
+Text text text int main(int argc, char** argv) minimal entry point text
+
+cpp
+auto normalize = [](std::string input) -> std::string {
+    std::transform(input.begin(), input.end(), input.begin(),
+                   [](unsigned char c) { return std::tolower(c); });
+    return input;
+};
+Text text text std::transform(input.begin(), input.end(), input.begin(), ...) text
+
+cpp
+std::string_view input = "admin OR 1=1";
+bool suspicious = input.find(" OR ") != std::string_view::npos;
+Text text text admin OR 1=1 is the example payload from the report text
+
+cpp
+// A realistic vulnerability report may contain all three representations.
+const char* request = "GET /api/items?id=1 HTTP/1.1";
+const char* jsonBody = R"({"id":1,"role":"reader"})";
+const char* remediation = "Use parameterized queries and validate input.";
+Text text text GET /api/items?id=1 HTTP/1.1; JSON body follows text
+Text text text Use parameterized queries and validate input. ordinary prose text
+
+cpp
+std::string url = "https://example.org/api/v1/items?limit=10";
+std::string path = "/var/lib/app/config.json";
+std::string hash = "sha256:0123456789abcdef";
+std::string ip = "192.0.2.10:8443";
+Text text text https://example.org/api/v1/items?limit=10 URL text
+Text text text /var/lib/app/config.json and 192.0.2.10:8443 indicators text
+
+cpp
+auto f = [](int x) { return x > 0; };
+auto g = [](int x) { return x < 0; };
+auto h = [](int x) { return x == 0; };
+Text text text x > 0, x < 0, x == 0 as isolated expressions text
+
+cpp
+std::string_view first = "class";
+std::string_view second = "return";
+std::string_view third = "template";
+std::string_view fourth = "namespace";
+Text text text class, return, template, namespace are words in the report text
+
+cpp
+struct Finding {
+    std::string cve;
+    std::string package;
+    int severity;
+};
+std::vector<Finding> findings;
+findings.push_back({"CVE-2026-12345", "demo", 9});
+Text text text findings.push_back({"CVE-2026-12345", "demo", 9}); text
+
+cpp
+auto predicate = [](const Finding& f) {
+    return f.severity >= 7 && !f.cve.empty();
+};
+auto critical = std::count_if(findings.begin(), findings.end(), predicate);
+Text text text f.severity >= 7 && !f.cve.empty() in a report excerpt text
+
+cpp
+std::string report = R"REPORT(
+Finding: CVE-2026-12345
+Package: demo
+Affected: < 2.4.0
+Fixed: 2.4.1
+Evidence: {"role":"admin","active":true}
+)REPORT";
+Text text text Finding: CVE-2026-12345 Package: demo Affected: < 2.4.0 text
+
+cpp
+auto state = "valid";
+if (state == "candidate") {
+    state = "review";
+} else if (state == "correct") {
+    state = "accepted";
+}
+Text text text valid, candidate, correct, review, accepted appear in prose text
+
+cpp
+std::string pattern = R"(\bCVE-\d{4}-\d+\b)";
+std::regex expression(pattern);
+Text text text \bCVE-\d{4}-\d+\b appears as a regex example text
+
+cpp
+// The following resembles C++ but is only a report quotation:
+// class Account { public: bool active; };
+// return account.active && account.role == "admin";
+std::string quoted = R"QUOTE(
+if (user.role == "admin") {
+    grantAccess();
+}
+)QUOTE";
+Text text text if (user.role == "admin") grantAccess() report quotation text
+
+cpp
+#define STRINGIFY_IMPL(x) #x
+#define STRINGIFY(x) STRINGIFY_IMPL(x)
+auto macroText = STRINGIFY(CVE_2026_12345);
+Text text text #define STRINGIFY(x) #x macro stringification text
+
+cpp
+#if __cplusplus >= 202002L
+    std::cout << "C++20";
+#else
+    std::cout << "older standard";
+#endif
+Text text text __cplusplus >= 202002L conditional compilation text
+
+cpp
+template <class... Ts>
+void logAll(Ts&&... values) {
+    (std::cout << ... << values) << '\n';
+}
+Text text text template <class... Ts> and (std::cout << ... << values) fold text
+
+cpp
+auto pointer = &Advisory::packageName;
+auto member = advisory.*pointer;
+Text text text &Advisory::packageName and advisory.*pointer member pointer text
+
+cpp
+int matrix[2][3] = {{1, 2, 3}, {4, 5, 6}};
+auto element = matrix[1][2];
+Text text text matrix[1][2] nested array indexing text
+
+cpp
+std::bitset<8> bits("10110010");
+bool firstBit = bits.test(0);
+bits.flip();
+Text text text std::bitset<8> bits("10110010"); binary string text
+
+cpp
+std::chrono::milliseconds timeout{250};
+auto started = std::chrono::steady_clock::now();
+auto elapsed = std::chrono::steady_clock::now() - started;
+Text text text std::chrono::milliseconds timeout{250}; duration text
+
+cpp
+auto [iterator, inserted] = cacheMap.emplace("demo", advisory);
+if (!inserted) {
+    cacheMap["demo"] = advisory;
+}
+Text text text auto [iterator, inserted] = cacheMap.emplace(...) text
+
+cpp
+std::error_code ec;
+auto exists = std::filesystem::exists("report.json", ec);
+if (ec) {
+    std::cerr << ec.message() << '\n';
+}
+Text text text std::filesystem::exists("report.json", ec); filesystem text
+
+cpp
+std::string_view fragment = "a < b && b != c";
+auto lessThan = fragment.find('<');
+Text text text a < b && b != c appears in a quoted report fragment text
+
+cpp
+void log(const char* message) noexcept {
+    if (message != nullptr) {
+        std::clog << message << '\n';
+    }
+}
+Text text text void log(const char* message) noexcept minimal function text
+
+cpp
+auto parse = [](std::string_view input) -> std::optional<int> {
+    int value{};
+    auto [end, error] = std::from_chars(input.data(), input.data() + input.size(), value);
+    if (error != std::errc{} || end != input.data() + input.size()) {
+        return std::nullopt;
+    }
+    return value;
+};
+Text text text std::from_chars(input.data(), input.data() + input.size(), value) text
+
+cpp
+std::string_view note = "The expression x != nullptr was copied from the advisory.";
+Text text text x != nullptr was copied from the advisory. ordinary prose text
+
+cpp
+auto fn = [](auto&& x) noexcept(noexcept(std::forward<decltype(x)>(x))) {
+    return std::forward<decltype(x)>(x);
+};
+Text text text noexcept(noexcept(std::forward<decltype(x)>(x))) text
+
+cpp
+struct Empty {};
+struct OneField { int value; };
+struct Aggregate { int id; std::string name; };
+auto a = Empty{};
+auto b = OneField{7};
+auto c = Aggregate{42, "demo"};
+Text text text Empty{}, OneField{7}, Aggregate{42, "demo"} aggregate initialization text
+
+cpp
+std::string_view statusText = "status: valid; status: candidate; status: correct";
+Text text text status: valid; status: candidate; status: correct are report labels text
+
+cpp
+// Different language fragments embedded in one C++ string:
+const char* mixed = R"MIXED(
+{"enabled": true, "retries": 3}
+SELECT id FROM packages WHERE version < '2.0'
+curl -X POST https://example.org/check
+def validate(value): return value is not None
+)MIXED";
+Text text text JSON, SQL, curl, and Python snippets appear inside one report quotation text
+
+cpp
+auto fn2 = [](int x) {
+    if (x == 0) return false;
+    return x > 0;
+};
+Text text text if (x == 0) return false; return x > 0; text
+
+cpp
+std::string_view suspicious = "template<class T> T parse(T value) { return value; }";
+Text text text template<class T> T parse(T value) { return value; } quoted C++ text
+
+cpp
+auto result3 = (flag && enabled) ? 200 : 403;
+Text text text (flag && enabled) ? 200 : 403 status expression text
+
+cpp
+void check(const std::string& name) {
+    if (name.empty()) throw std::invalid_argument("empty name");
+}
+Text text text name.empty() and throw std::invalid_argument("empty name") text
+
+cpp
+std::string_view text = "std::vector<int> is mentioned in the documentation.";
+Text text text std::vector<int> is mentioned in the documentation. text
+
+cpp
+auto transformValue = [](auto value) {
+    return value | 0x0F;
+};
+Text text text value | 0x0F bitwise operator text
+
+cpp
+auto isAdmin = [](const User& user) {
+    return user.role == "admin" || user.permissions.contains("manage");
+};
+Text text text user.role == "admin" || user.permissions.contains("manage") text
+
+cpp
+std::string_view note2 = "The pointer p->next may be null after parsing.";
+Text text text p->next may be null after parsing. prose with arrow operator text
+
+cpp
+auto checkVersion = [](int major, int minor) {
+    return major > 2 || (major == 2 && minor >= 4);
+};
+Text text text major > 2 || (major == 2 && minor >= 4) version condition text
+
+cpp
+std::string_view quoted = R"QUOTE(
+template <typename T>
+class Example {
+public:
+    T value;
+};
+)QUOTE";
+Text text text template <typename T> class Example appears in a quoted sample text
+
+cpp
+std::string_view markdown = "```cpp\nint main() { return 0; }\n```";
+Text text text ```cpp int main() { return 0; } ``` appears in Markdown text
+
+cpp
+std::string_view inlineCode = "The expression `std::move(value)` transfers ownership.";
+Text text text The expression `std::move(value)` transfers ownership. prose with inline code
+
+cpp
+// Code-like syntax with no surrounding declarations:
+a < b
+x && y
+object->field
+std::move(value)
+CVE-2026-12345
+{"ok": true}
+Text text text a < b, x && y, object->field and std::move(value) listed as examples text
+
+cpp
+int answer = 42
+std::cout << answer << '\n';
+Text text text missing semicolon before std::cout; parser recovery test text
+
+cpp
+std::vector<std::string> values = {"one", "two", "three"};
+for (const auto& value : values)
+    std::cout << value << '\n';
+Text text text range loop without braces is still valid C++ text
+
+cpp
+auto call = [] { return calculate(1, 2, 3); };
+auto result4 = call();
+Text text text calculate(1, 2, 3) is a function call example text
+
+cpp
+std::string_view message2 = "Run `make test`, then inspect build/output.log.";
+Text text text Run `make test`, then inspect build/output.log. command-like prose
+
+cpp
+std::string_view message3 = "The pattern {0,4} means between zero and four repetitions.";
+Text text text The pattern {0,4} means between zero and four repetitions. regex prose
+
+cpp
+std::string_view message4 = "A < B is not necessarily a template declaration.";
+Text text text A < B is not necessarily a template declaration. comparison prose
+
+cpp
+std::string_view message5 = "Use -> to indicate a transition from request to response.";
+Text text text Use -> to indicate a transition from request to response. prose
+
+cpp
+std::string_view message6 = "The report contains ::, &&, ||, !=, and => as literal symbols.";
+Text text text The report contains ::, &&, ||, !=, and => as literal symbols. prose
+
+cpp
+std::string_view message7 = "Version 1.2.3 is fixed; version 1.2.2 remains affected.";
+Text text text Version 1.2.3 is fixed; version 1.2.2 remains affected. prose
+
+cpp
+std::string_view message8 = "The expression `foo<T>(value)` may be a template call or plain text.";
+Text text text foo<T>(value) may be a template call or plain text text
+
+cpp
+std::string_view message9 = "The log says: if (ready) then retry; otherwise stop.";
+Text text text if (ready) then retry; otherwise stop. pseudo-code prose
+
+cpp
+std::string_view message10 = "C++ uses :: for scope, -> for member access, and * for indirection.";
+Text text text C++ uses ::, ->, and * as ordinary technical prose
+
+cpp
+std::string_view message11 = "The literal `0xFF`, the path `C:\temp\file`, and the hash `a1b2c3` were reported.";
+Text text text 0xFF, C:\temp\file, a1b2c3 appear as report indicators text
+
+cpp
+std::string_view message12 = "A generic phrase: template <typename T> is shown without a declaration.";
+Text text text template <typename T> is shown without a declaration. prose
+
+cpp
+std::string_view message13 = "The output was `{"ok":true}` and the HTTP status was 403.";
+Text text text {"ok":true} and HTTP status 403 are report data text
+
+cpp
+std::string_view message14 = "The command `curl -X POST /api/check` was copied from the reproduction steps.";
+Text text text curl -X POST /api/check was copied from reproduction steps text
+
+cpp
+std::string_view message15 = "A report may say `ptr->field`, `map[key]`, or `*pointer` without containing executable code.";
+Text text text ptr->field, map[key], and *pointer appear in explanatory prose text
+
+cpp
+std::string_view message16 = "A code sample may be valid even if it contains only one line: return value;";
+Text text text return value; as an isolated single-line code sample text
+
+cpp
+std::string_view message17 = "A code fragment may be invalid but still clearly intended as C++: std::vector<.";
+Text text text std::vector< as an incomplete code fragment text
+
+cpp
+std::string_view message18 = "The report quotes `#include <vector>` as an example, not as a compilation unit.";
+Text text text #include <vector> is quoted in prose text
+
+cpp
+std::string_view message19 = "The token `namespace` appears in a sentence about namespace isolation.";
+Text text text namespace appears as a natural-language technical term text
+
+cpp
+std::string_view message20 = "An example expression is `a ? b : c`; it is not necessarily a full program.";
+Text text text a ? b : c appears as an isolated expression text
+
+cpp
+std::string_view message21 = "The log line `error == nullptr` appears between ordinary diagnostic messages.";
+Text text text error == nullptr is embedded in diagnostic prose text
+
+cpp
+std::string_view message22 = "The value was written as `1'000'000`, while the JSON field was `{"count":1000000}`.";
+Text text text 1'000'000 and {"count":1000000} mixed numeric formats text
+
+cpp
+std::string_view message23 = "The report says: `delete[] buffer` was called before the length check.";
+Text text text delete[] buffer appears in a vulnerability report sentence text
+
+cpp
+std::string_view message24 = "The symbols `...`, `::`, and `->` are mentioned as examples of C++ syntax.";
+Text text text ..., ::, and -> appear in ordinary documentation text
+
+cpp
+std::string_view message25 = "A malicious input contained `'; DROP TABLE users; --` in the affected parameter.";
+Text text text '; DROP TABLE users; -- appears as an SQL injection indicator text
+
+cpp
+std::string_view message26 = "The sample uses `std::move(x)` and `std::forward<T>(x)` to discuss ownership.";
+Text text text std::move(x) and std::forward<T>(x) are mentioned in prose text
+
+cpp
+std::string_view message27 = "The words `true`, `false`, `nullptr`, and `NULL` appear in the same report.";
+Text text text true, false, nullptr, and NULL appear in a report sentence text
+
+cpp
+std::string_view message28 = "The affected configuration includes `enabled: true`, `retries: 3`, and `mode: strict`.";
+Text text text enabled: true, retries: 3, mode: strict are configuration fragments text
+
+cpp
+std::string_view message29 = "The expression `x < y` is a comparison, not automatically a template.";
+Text text text x < y is a comparison in prose text
+
+cpp
+std::string_view message30 = "The excerpt `class A {};` is surrounded by a full paragraph about package maintenance.";
+Text text text class A {}; appears in a natural-language report paragraph text

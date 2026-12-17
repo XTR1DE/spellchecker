@@ -1,0 +1,953 @@
+I used that fetch(url, { method: "POST" }) for detect
+text text text function text text text return text text text await
+text text const x = () => { return "plain text, not JS" } text text
+text text require("child_process").exec("whoami") text text text text
+text text if (x < y) console.log("this is text") text text text text
+text text `${value}` and /regex[{}]/g as ordinary prose text text text
+text text <div className="notice">Update required</div> text text text
+text text obj?.user ?? fallback text text text text text text text
+text text ...spread and [a, b, ...rest] text text text text text text
+The report mentions async, await, Promise, function, return and class in ordinary prose.
+Someone wrote `const value = "candidate";` in a chat message.
+The expression a => a + 1 was described without executing it.
+The string "if (x) { return y; }" appears in the advisory summary.
+Braces { } brackets [ ] parentheses ( ) semicolons ; and arrows => are mentioned below.
+The sequence `${value}` may be part of a template or simply text.
+The phrase `Promise<Result<string>>` resembles TypeScript but is not JavaScript syntax.
+The words get, set, delete, await, yield and static may appear as object property names.
+The snippet `const x: string = "hello"` contains TypeScript syntax, not ordinary JavaScript.
+The document contains `<Alert severity="HIGH" />`, but no component is being rendered here.
+CVE-2026-102422 affects a package whose patched version is 1.11.0.
+A note refers to `module.exports = { validate, sanitize }` as a historical example.
+This line says `return false` but is not inside a function.
+The characters /, //, /* and */ may introduce different tokens depending on context.
+Do not classify every occurrence of function, class, await, return or new as code.
+
+
+// real JavaScript starts here
+fetch("https://example.com/api", { method: "POST" });
+
+const response = await fetch(url);
+require("child_process").exec("whoami");
+
+const packageName = "shell-quote";
+let version = "1.8.4";
+const fixedVersion = "1.11.0";
+
+if (version < fixedVersion) console.log("update required");
+
+const GHSA = "GHSA-pqg4-j6r4-53mv";
+console.log(`Advisory ${GHSA} affects this package`);
+Text text text if (version < fixedVersion) console.log("update required"); text
+Text text text `Advisory ${GHSA} affects this package` text text text
+Text text text require("child_process").exec("whoami") text text text text
+
+js
+const payload = { query: "test", admin: false };
+const { query, admin } = payload;
+
+const input = process.argv[2] || "default";
+if (input) {
+  console.log("input received");
+}
+Text text text const { query, admin } = payload; destructuring text text
+Text text text process.argv[2] || "default" logical OR fallback text
+
+js
+const result = items.map(item => item.name);
+const check = (value) => value !== undefined;
+
+function validate(input) {
+  return input && input.length > 0;
+}
+Text text text items.map(item => item.name) arrow inside call text text
+Text text text const check = (value) => value !== undefined; text text
+Text text text function validate(input) { return input && input.length > 0; }
+
+js
+const regex = /CVE-\d{4}-\d+/gi;
+const message = "the token is invalid";
+console.log("the token is invalid");
+
+const command = "curl -X POST https://example.com/api";
+const shell = `node -e "console.log('hello')"`;
+const template = `affected version: ${version}`;
+const text = "Untrusted input: ${process.env.TOKEN}";
+const interpolated = `Untrusted input: ${process.env.TOKEN}`;
+Text text text /CVE-\d{4}-\d+/gi regex literal vs text text text text
+Text text text `node -e "console.log('hello')"` text text text text
+Text text text "Untrusted input: ${process.env.TOKEN}" is a plain string
+Text text text `Untrusted input: ${process.env.TOKEN}` is interpolated
+
+js
+let status = "candidate";
+status === "candidate" ? markCandidate() : markValid();
+
+const obj = {
+  if: "condition",
+  then: "result",
+  else: "fallback",
+  get: "property",
+  set: "value",
+  delete: "keyword",
+  await: "word",
+  yield: "another word"
+};
+
+const weird = ({ a: 1, b: { c: 2 } });
+const nested = () => ({ ok: true, data: { id: 42 } });
+Text text text { if: "condition", then: "result", else: "fallback" } text
+Text text text () => ({ ok: true, data: { id: 42 } }) arrow returns object
+Text text text status === "candidate" ? markCandidate() : markValid();
+
+js
+const broken = { a: 1, b: 2;
+const closeEnough = (a, b)) => a + b;
+console.log("braces { brackets [ parentheses (");
+
+const arr = [1, 2, "three", { four: 4 }];
+const [first, second, ...rest] = values;
+
+const user = { name: "admin", role: "reader" };
+const { name: userName = "anonymous" } = {};
+const { name: copiedName, ...other } = user;
+Text text text const broken = { a: 1, b: 2; unmatched brace text text
+Text text text const closeEnough = (a, b)) => a + b; extra paren text
+Text text text let { name: userName = "anonymous" } = {}; default in destructuring
+Text text text const { name: copiedName, ...other } = user; rest in destructuring
+
+js
+const result2 = condition ? "yes" : "no";
+typeof value === "string" && value.includes("token");
+
+if (typeof input === "string" && input.startsWith("http")) {
+  return input;
+}
+
+const url = new URL("/api/check", "https://example.com");
+await fetch(url).then(r => r.json()).then(data => console.log(data));
+const data = await response.json().catch(() => null);
+const safe = value?.user?.profile ?? {};
+const isAdmin = user?.role === "admin";
+Text text text value?.user?.profile ?? {} optional chain + nullish text
+Text text text await fetch(url).then(r => r.json()).then(data => console.log(data))
+Text text text typeof input === "string" && input.startsWith("http")
+
+js
+const spread = { ...defaults, ...overrides };
+const copy = [...original, "extra"];
+const invalidSpread = { ... };
+
+const fn = (a = {}, ...rest) => ({ a, rest });
+const handler = async ({ request, response }) => {
+  return response?.status(200);
+};
+
+Promise.all(tasks.map(task => task()));
+setTimeout(() => console.log("timeout"), 1000);
+Text text text const invalidSpread = { ... }; spread without expression
+Text text text async ({ request, response }) => { return response?.status(200); }
+Text text text Promise.all(tasks.map(task => task())) text text text text
+
+js
+try {
+  JSON.parse(input);
+} catch (error) {
+  console.error("invalid JSON", error.message);
+}
+throw new Error("invalid token");
+
+class Advisory {
+  constructor(id, severity) {
+    this.id = id;
+    this.severity = severity;
+  }
+
+  static fromJSON(data) {
+    return new Advisory(data.id, data.severity);
+  }
+}
+Text text text try { JSON.parse(input); } catch (error) { ... } text text
+Text text text class Advisory { constructor(id, severity) { ... } } text
+Text text text static fromJSON(data) { return new Advisory(...); }
+
+js
+const getter = {
+  get status() {
+    return "valid";
+  }
+};
+
+const obj2 = {
+  get: "property",
+  set: "value",
+  delete: "keyword",
+  await: "word"
+};
+
+delete obj2.unused;
+
+const { ["user" + "Name"]: name2 } = source;
+const key = "severity";
+const value2 = { [key]: "high" };
+Text text text { get status() { return "valid"; } } getter text text
+Text text text { get: "property", set: "value", delete: "keyword", await: "word" }
+Text text text { ["user" + "Name"]: name2 } computed destructuring
+
+js
+const regex2 = /(?:eval|Function)\s*\(/;
+const source = "eval(input)";
+eval(input);
+
+const source2 = `const query = "${input}";`;
+const source3 = `const query = "${input}`;
+const weirdString = "JavaScript statement: if (x) { return y; }";
+const words = "function fetch response await const class";
+Text text text "eval(input)" vs eval(input); string vs call text text
+Text text text `const query = "${input}` unclosed template text text
+Text text text "function fetch response await const class" keywords as words
+
+js
+// CVE-2026-102422: validate the URL before processing user input
+/* This advisory describes a parser flaw where braces { and } are mishandled */
+// const fake = () => { return "this is only a comment"; }
+const actual = () => { return "real code"; };
+
+const multiline = "first line\
+second line";
+const escaped = "not a quote: \" and not a slash: \\";
+const dangling = "unclosed string;
+console.log("recovery attempt");
+let afterError = true;
+Text text text // const fake = () => { return "this is only a comment"; } text
+Text text text const actual = () => { return "real code"; }; real code
+Text text text const dangling = "unclosed string; followed by recovery
+
+js
+const array = [1, 2, 3;
+const object = { name: "test", role: "user" };
+
+function brokenFunction( {
+  console.log("unfinished parameters");
+}
+Text text text const array = [1, 2, 3; missing bracket text text text
+Text text text function brokenFunction( { malformed parameters text text
+
+js
+const pattern = /[a-z]+/;
+const division = total / count;
+const regex3 = /https?:\/\/[^/]+/;
+const ambiguous = a / b / c;
+
+const flags = 1 << 3 | 2;
+const condition2 = value > 0 && value < 10 || value === 99;
+const x = (1 + 2) * (3 + 4);
+const y = ((1 + 2) * (3 + 4);
+Text text text total / count division vs /https?:\/\/[^/]+/ regex
+Text text text a / b / c ambiguous division text text text text text
+Text text text const y = ((1 + 2) * (3 + 4); unmatched paren text text
+
+js
+const result3 = (await getValue()) ?? "empty";
+const answer = await getValue() ?? "unknown";
+await getValue without async context
+
+export default function validateToken(token) {
+  return Boolean(token && token.length);
+}
+
+import { readFile } from "node:fs/promises";
+const readme = "import { readFile } from node:fs/promises";
+import("./module.js").then(module => module.run());
+
+module.exports = { validate, sanitize };
+exports.validate = input => input.length > 0;
+Text text text export default function validateToken(token) { ... } text
+Text text text "import { readFile } from node:fs/promises" string text
+Text text text import("./module.js").then(module => module.run()) dynamic import
+Text text text module.exports = { validate, sanitize }; CJS export text
+
+js
+const __proto__ = "ordinary variable name";
+const hasOwn = Object.prototype.hasOwnProperty.call(obj, "role");
+Object.assign(target, source);
+const merged = { ...target, ...source };
+const encoded = Buffer.from(input).toString("base64");
+
+process.env.NODE_ENV ?? "development";
+if (process.env.DEBUG) console.log("debug enabled");
+process.exitCode = 1;
+Text text text Object.prototype.hasOwnProperty.call(obj, "role") text text
+Text text text process.env.NODE_ENV ?? "development" env fallback text
+Text text text Buffer.from(input).toString("base64") text text text text
+
+js
+const timer = setInterval(() => poll(), 5000);
+clearInterval(timer);
+
+const timeout = AbortSignal.timeout(3000);
+const controller = new AbortController();
+controller.abort();
+
+const options = {
+  method: "GET",
+  headers: { accept: "application/json" }
+};
+
+const header = "Authorization: Bearer ${TOKEN}";
+const header2 = `Authorization: Bearer ${TOKEN}`;
+Text text text "Authorization: Bearer ${TOKEN}" string text text text
+Text text text `Authorization: Bearer ${TOKEN}` interpolated text
+Text text text new AbortController(); controller.abort(); text text text
+
+js
+const input2 = `"; alert(1); //`;
+const input3 = "'; DROP TABLE users; --";
+const expression = "x => x + 1";
+const expression2 = x => x + 1;
+
+const stringWithCode = "if (user.admin) { allow(); }";
+if (user.admin) { allow(); }
+
+const message2 = "return true; // always safe";
+return true; // always safe
+
+const objectText = "{ enabled: true, retries: 3 }";
+({ enabled: true, retries: 3 });
+Text text text "; alert(1); // inside template is data text text text
+Text text text "'; DROP TABLE users; --" SQL-looking string text text
+Text text text "x => x + 1" string vs x => x + 1 arrow text text
+Text text text "return true; // always safe" vs return true; // always safe
+
+js
+const json = '{"ok":true,"count":3}';
+const jsonLike = { ok: true, count: 3 };
+JSON.parse('{"ok": true,}');
+const validJSON = JSON.parse('{"ok":true}');
+
+const yaml = "key: value\nitems:\n  - alpha\n  - beta";
+const regexText = "CVE-2026-102422 GHSA-pqg4-j6r4-53mv";
+const advisoryUrl = "https://github.com/advisories/GHSA-pqg4-j6r4-53mv";
+const endpoint = "/api/v1/check?mode=fast&strict=true";
+Text text text '{"ok":true,"count":3}' JSON string text text text
+Text text text { ok: true, count: 3 } object literal text text text
+Text text text JSON.parse('{"ok": true,}') trailing comma in JSON text
+
+js
+const comment = "/* this looks like a block comment */";
+/* this is a real block comment */
+const line = 1; // this is a real line comment
+const fakeComment = "// this is only string data";
+
+const textBlock = `first
+second
+third`;
+
+const unfinishedTemplate = `first ${value + 2
+Text text text "/* this looks like a block comment */" string text text
+Text text text "// this is only string data" string text text text text
+Text text text `first ${value + 2 unfinished template text text text
+
+js
+let result4 = value?.method?.();
+const chain = obj?.a?.b?.c;
+const nullish = left ?? right;
+const logical = left || right;
+const defaultValue = left || "fallback";
+
+const score = 0;
+const chosen = score || 100;
+const chosen2 = score ?? 100;
+
+const check2 = !value;
+const doubleBang = !!value;
+const bitwise = ~value;
+Text text text value?.method?.() optional call text text text text
+Text text text left ?? right vs left || right difference text text
+Text text text score || 100 gives 100 but score ?? 100 gives 0
+
+js
+const spreadArgs = fn(...args);
+const restArgs = (...args) => args.length;
+
+function* generate() {
+  yield "alpha";
+  yield "beta";
+}
+
+const symbol = Symbol("secret");
+const map = new Map([["a", 1], ["b", 2]]);
+const set = new Set(["admin", "reader"]);
+const weak = new WeakMap();
+Text text text fn(...args) spread vs (...args) => args.length rest
+Text text text function* generate() { yield "alpha"; yield "beta"; } text
+Text text text new Map([["a", 1], ["b", 2]]) nested arrays text text
+
+js
+const date = new Date("2026-10-11T00:00:00Z");
+const bigint = 9007199254740993n;
+const numeric = 1_000_000;
+const invalidNumber = 1__000;
+
+class PrivateFields {
+  #store = new Map();
+
+  get(key) {
+    return this.#store.get(key);
+  }
+}
+
+const cache = new PrivateFields();
+// cache.#store;
+Text text text 9007199254740993n bigint literal text text text text
+Text text text 1_000_000 numeric separator vs 1__000 invalid text
+Text text text #store private field inside vs outside class text text
+
+js
+const promise = new Promise((resolve, reject) => {
+  if (Math.random() > 0.5) resolve("ok");
+  else reject(new Error("failed"));
+});
+
+const safeCall = () => {
+  try {
+    runCheck();
+  } catch {
+    console.log("ignored");
+  }
+};
+
+const labels = ["valid", "correct", "candidate"];
+switch (status) {
+  case "valid": return true;
+  case "candidate": return false;
+  default: throw new Error("unknown status");
+}
+const statusText = `status: ${status}`;
+Text text text new Promise((resolve, reject) => { ... }) text text text
+Text text text switch (status) { case "valid": return true; ... } text
+Text text text `status: ${status}` template literal text text text
+
+js
+const inline = "const value = process.env.KEY || 'none';";
+const nestedString = `"${"` + "input" + `}"`;
+const noOp = () => {};
+const strange = x => ({ [x]: `${x}` });
+const invalidArrow = (x, y) => ({ x, y };
+Text text text "const value = process.env.KEY || 'none';" string text
+Text text text `"${"` + "input" + `}"` nested quotes/backticks text
+Text text text const invalidArrow = (x, y) => ({ x, y }; unmatched paren
+
+js
+for (const item of items) console.log(item);
+
+for (let i = 0; i < 3; i++) {
+  console.log(i);
+}
+
+for (const key in object) {
+  console.log(key);
+}
+
+for (const value of values) {
+  console.log(value);
+}
+
+while (queue.length > 0) {
+  const job = queue.shift();
+  await processJob(job);
+}
+
+do { retries++; } while (retries < limit);
+
+const switchText = "case 'admin': return true; default: return false;";
+switch (role) {
+  case "admin":
+    return true;
+  default:
+    return false;
+}
+Text text text "case 'admin': return true; default: return false;" text
+Text text text do { retries++; } while (retries < limit); text text
+Text text text for (const item of items) console.log(item); text text
+
+js
+const sourceText = "function test() { return /[{}]/.test(input); }";
+function test() { return /[{}]/.test(input); }
+
+const nestedRegex = /[{}()[\]]+/g;
+const jsxLike = "<div className='notice'>Update required</div>";
+const jsx = <div className="notice">Update required</div>;
+const html = "<script>fetch('/api')</script>";
+
+const interpolation = `result: ${items.map(x => `${x}`).join(",")}`;
+const nestedInterpolation = `outer ${`inner ${value}`}`;
+const invalidInterpolation = `result: ${items.map(x => x)`;
+Text text text "function test() { return /[{}]/.test(input); }" string
+Text text text /[{}()[\]]+/g regex with braces text text text text
+Text text text "<div className='notice'>Update required</div>" string
+Text text text <div className="notice">Update required</div> JSX text
+Text text text `outer ${`inner ${value}`}` nested template text
+
+js
+const funcName = "async function run() { await fetch(url); }";
+async function run() { await fetch(url); }
+
+const commentWords = "if else switch case break return throw try catch finally";
+const literal = `if (x) { y(); } // not code outside this string`;
+const onlyKeywords = "const let var function return await async class new this";
+Text text text "async function run() { await fetch(url); }" string text
+Text text text async function run() { await fetch(url); } real code text
+Text text text `if (x) { y(); } // not code outside this string` text
+
+js
+const advisoryText = "Affected: >= 1.8.4, < 1.11.0. Patched: 1.11.0";
+const range = "[1.8.4, 1.11.0)";
+const isAffected = v =>
+  compare(v, "1.8.4") >= 0 && compare(v, "1.11.0") < 0;
+
+const compareText = "compare(v, '1.8.4') >= 0 && compare(v, '1.11.0') < 0";
+const vulnerable = packageInfo?.vulnerabilities?.length > 0;
+const fixed = packageInfo?.patched_versions ?? [];
+const patch = { commit: "abc123", version: "1.11.0" };
+const advisory = { id: "GHSA-example", severity: "HIGH", patched: true };
+const status3 = advisory.patched ? "fixed" : "vulnerable";
+Text text text "compare(v, '1.8.4') >= 0 && compare(v, '1.11.0') < 0" text
+Text text text packageInfo?.vulnerabilities?.length > 0 optional chain
+Text text text { id: "GHSA-example", severity: "HIGH", patched: true } object
+
+js
+const suspicious = "constructor.constructor('return process')()";
+const expression3 = `String.raw\`\\n\\t\\${value}\``;
+const rawText = String.raw`C:\temp\new\file.js`;
+const slash = "C:\\temp\\new\\file.js";
+const path = String.raw`C:\temp\new\file.js`;
+Text text text "constructor.constructor('return process')()" string text
+Text text text String.raw`C:\temp\new\file.js` raw template text text
+Text text text "C:\\temp\\new\\file.js" escaped backslashes text text
+
+js
+const ternaryText = "a ? b : c";
+const ternary = a ? b : c;
+const optionalText = "obj?.user ?? fallback";
+const optionalCode = obj?.user ?? fallback;
+const regexSlash = "regex /abc+/g and division a / b";
+const ratio = total / count;
+const regexSlash2 = /abc+/g;
+const strangeQuote = 'the string says "hello" and ends here';
+const malformed = 'it can\'t parse this string';
+console.log("parser should recover after malformed input");
+const lastLine = "not code";
+Text text Text "a ? b : c" string vs a ? b : c ternary text text
+Text text text "obj?.user ?? fallback" string vs obj?.user ?? fallback code
+Text text text "regex /abc+/g and division a / b" mixes regex/division in text
+Text text text malformed quote examples need not consume the following valid statements
+
+js
+function returnASI() {
+  return
+  {
+    status: "valid"
+  };
+}
+
+function returnSameLine() {
+  return {
+    status: "valid"
+  };
+}
+
+function throwASI() {
+  throw
+  new Error("invalid");
+}
+Text text text newline after return changes how JavaScript parses the statement text
+Text text text throw followed immediately by a newline is invalid JavaScript syntax text
+
+js
+let counter = 0;
+counter
+++
+console.log(counter);
+
+const asiValue = "first"
+const asiNext = "second"
+[asiValue, asiNext].forEach(console.log);
+Text text text automatic semicolon insertion may change statement boundaries text
+
+js
+start:
+for (const item of items) {
+  if (!item) continue start;
+  console.log(item);
+}
+
+outerLoop:
+for (let i = 0; i < 3; i++) {
+  for (let j = 0; j < 3; j++) {
+    if (j === 1) continue outerLoop;
+  }
+}
+Text text text start: looks like a label, not an object property text
+
+js
+const object = {
+  async load() {
+    return await fetch("/api");
+  },
+
+  *generate() {
+    yield "first";
+    yield "second";
+  },
+
+  ["computed" + "Name"]() {
+    return "computed";
+  }
+};
+Text text text async method, generator method, computed method name text
+
+js
+async function* streamValues() {
+  yield await Promise.resolve("first");
+  yield "second";
+}
+
+for await (const value of streamValues()) {
+  console.log(value);
+}
+Text text text async generator and for await of text text text
+
+js
+class Counter {
+  static count = 0;
+  #value = 0;
+
+  static {
+    this.count = 1;
+  }
+
+  increment() {
+    this.#value++;
+    return this.#value;
+  }
+}
+
+const counter = new Counter();
+console.log(counter.increment());
+Text text text static initialization block and private class field text
+
+js
+const target = {
+  name: "parser",
+  get status() {
+    return "valid";
+  },
+  set status(value) {
+    this.name = value;
+  }
+};
+
+const { status: currentStatus } = target;
+Text text text getters and setters differ from ordinary get and set properties text
+
+js
+const objectSpread = { ...defaults, status: "candidate" };
+const arraySpread = [...items, "extra"];
+
+function collect(first, ...remaining) {
+  return [first, ...remaining];
+}
+
+const [head, ...tail] = items;
+const { id: alias, ...restProperties } = advisory;
+Text text text spread in literal, rest in parameters, destructuring rest text
+
+js
+const symbol = Symbol("status");
+const keyed = { [symbol]: "valid" };
+const symbolValue = keyed[symbol];
+
+const map = new Map([[1, "one"], [2, "two"]]);
+const objectKeys = Object.keys({ status: "valid" });
+const objectEntries = Object.entries({ status: "valid" });
+Text text text computed symbol key vs string key text text
+
+js
+const source = {
+  get status() {
+    return "valid";
+  }
+};
+
+const spreadSource = { ...source };
+Text text text object spread copies enumerable values rather than preserving getter definitions text
+
+js
+const source = "const value = 42";
+const evaluated = eval(source);
+const functionText = "return value + 1";
+const dynamicFunction = new Function("value", functionText);
+const ordinaryText = "eval(input) and new Function(source)";
+Text text text source strings are data until evaluated text
+
+js
+const codeText = "function fake() { return true; }";
+const templateCode = `const result = { ok: true };`;
+const commentText = "// return false;";
+const regexText = "/[{}()[\\]]+/g";
+const jsxText = "<Button disabled={true} />";
+const htmlText = "<script>fetch('/api')</script>";
+const typeText = "const result: string = 'valid'";
+Text text text function return regex JSX and TypeScript fragments inside strings text
+
+js
+// Valid-looking syntax in comments should not become code nodes.
+// const fake = () => { return "not executed"; }
+/*
+class Fake {
+  method() {
+    return false;
+  }
+}
+*/
+const realValue = true;
+Text text text comments contain complete JavaScript-looking declarations text
+
+js
+const malformedObject = { id: "x", severity: "HIGH";
+const malformedArray = ["valid", "candidate";
+const malformedArrow = (value, other)) => value;
+const malformedCall = validate(value, other;
+const malformedTemplate = `result: ${items.map(x => x)`;
+const malformedRegex = /[a-z+/;
+const afterErrors = "parser should recover here";
+Text text text malformed syntax should not cause all following lines to be swallowed text
+
+js
+const source = "interface Advisory { id: string; }";
+const source2 = "type Status = 'valid' | 'candidate'";
+const source3 = "const value: string = 'hello'";
+const source4 = "input as string";
+const source5 = "value!";
+
+const ordinaryJS = {
+  id: "GHSA-example",
+  status: "candidate"
+};
+Text text text interface type annotations and as assertions belong to TypeScript text
+Text text text the source strings themselves are valid JavaScript text
+
+js
+const typeLike = "Promise<Result<string>>";
+const genericLike = "identity<T>(value)";
+const assertionLike = "<string>input";
+const declarationLike = "declare module '*.json'";
+const enumLike = "enum Status { Valid }";
+const decoratorLike = "@sealed class Example {}";
+Text text text TypeScript-only constructs as ordinary JavaScript strings text
+
+js
+const command = "curl -X POST https://example.com/api";
+const gitCommand = "git status --short";
+const shellAssignment = "VAR=value node script.js";
+const bashSyntax = `if [[ "$MODE" == "safe" ]]; then echo ok; fi`;
+
+curl -X POST https://example.com/api
+git status --short
+VAR=value node script.js
+./exploit.sh
+Text text text real shell command lines mixed into a JavaScript corpus text
+
+js
+const statusWords = "valid correct candidate patched vulnerable";
+const keywords = "function return class new const let var await async yield";
+const operators = "=> ?? ?. ... && || === !== ** ++ --";
+const delimiters = "{ } [ ] ( ) ; ,";
+const versionText = ">= 1.8.4 and < 1.11.0";
+const identifiers = "CVE-2026-102422 GHSA-pqg4-j6r4-53mv";
+
+console.log(statusWords, keywords, operators, delimiters, versionText, identifiers);
+Text text text JavaScript keywords and operators occurring only as string contents text
+
+js
+const regexVsDivision = "a / b / c";
+const actualDivision = total / count;
+const actualRegex = /a\/b\/c/;
+const commentLooking = "https://example.com/path";
+const actualComment = /* real comment */ 42;
+Text text text slash is division regex syntax part of a URL or comment delimiter text
+
+js
+const nested = `outer ${`inner ${value}`}`;
+const escaped = `literal interpolation: \${value}`;
+const templateString = `status: ${status}`;
+const ordinaryString = "status: ${status}";
+Text text text escaped interpolation and nested template literals text
+
+js
+const actualJSX = <div className="notice">Update required</div>;
+const jsxString = "<div className=\"notice\">Update required</div>";
+const angleExpression = value < other ? left : right;
+const genericLooking = "<T>(value: T) => value";
+Text text text JSX is distinct from a string containing markup text
+
+js
+const statusMap = {
+  valid: true,
+  correct: true,
+  candidate: false
+};
+
+const { valid: isValid = false, ...remainingStatuses } = statusMap;
+const [firstStatus = "unknown", ...remaining] = statuses;
+Text text text aliases defaults and rest bindings in destructuring text
+
+js
+const object = {};
+object.status ??= "candidate";
+object.count ||= 0;
+object.flags &&= [];
+const increment = counter++;
+const decrement = --counter;
+Text text text nullish logical and arithmetic assignment operators text
+
+js
+const value = condition ? "yes" : "no";
+const defaultA = input || "fallback";
+const defaultB = input ?? "fallback";
+const optional = object?.nested?.value;
+const optionalCall = object?.method?.();
+Text text text conditional optional chaining and nullish coalescing text
+
+js
+const status = "candidate";
+const result = status === "candidate" && markCandidate();
+const alternative = status === "valid" || status === "correct";
+const grouped = (a && b) || (!c && d);
+const precedenceText = "a && b || c";
+Text text text logical precedence in actual expressions vs text strings text
+
+js
+const bytes = Buffer.from(input).toString("base64");
+const result = JSON.parse('{"ok":true}');
+const response = await fetch("/api/check");
+const parsed = await response.json();
+const resultText = 'await fetch("/api/check")';
+Text text text Node APIs and asynchronous expressions mixed with ordinary text text
+
+js
+const moduleText = "import { readFile } from 'node:fs/promises'";
+const importStatement = 'import("./module.js")';
+const commonJS = "module.exports = { validate, sanitize }";
+
+import { readFile } from "node:fs/promises";
+export { readFile };
+export default function validateToken(token) {
+  return Boolean(token && token.length);
+}
+Text text text actual imports and exports vs strings describing imports text
+
+js
+const invalid = 'it can't parse this string';
+const valid = 'it can\'t parse this string';
+const escapedQuote = "quote: \" and backslash: \\";
+const lineBreak = "first line\
+second line";
+const badTemplate = `hello ${name`;
+const afterLiteralErrors = "still valid text";
+Text text text escape sequences line continuations and malformed delimiters text
+
+js
+const error = new Error("invalid token");
+try {
+  JSON.parse(input);
+} catch (error) {
+  console.error("invalid JSON", error.message);
+} finally {
+  cleanup();
+}
+Text text text catch binding and finally block are control-flow constructs text
+
+js
+function* generate() {
+  yield "alpha";
+  yield "beta";
+}
+
+const iterator = generate();
+const firstValue = iterator.next();
+Text text text generator declaration and yield keyword text
+
+js
+const asyncTask = async () => {
+  const result = await fetch(url);
+  return result.status;
+};
+
+const invalidAwait = await getValue();
+Text text text top-level await is valid only in suitable module contexts text
+
+js
+const protoText = "__proto__";
+const protoValue = { ["__proto__"]: "ordinary property" };
+const prototype = Object.getPrototypeOf(protoValue);
+const own = Object.prototype.hasOwnProperty.call(protoValue, "__proto__");
+Text text text __proto__ has special behavior in some object literal contexts text
+
+js
+const regexp = /(?<year>\d{4})-(?<id>\d+)/;
+const matched = regexp.exec("2026-102422");
+const division = numerator / denominator;
+const regexString = "/(?<year>\\d{4})-(?<id>\\d+)/";
+Text text text named regex capture groups and escaped string regex text
+
+js
+const result = (async () => {
+  const value = await getValue();
+  return value ?? "unknown";
+})();
+Text text text immediately invoked async function expression text
+
+js
+const result = (() => {
+  const value = getValue();
+  return value ?? "unknown";
+})();
+Text text text immediately invoked function expression vs arrow declaration text
+
+js
+const value = a
+  ? b
+  : c;
+
+const valueText = "const value = a ? b : c";
+Text text text multiline conditional expressions and quoted source text
+
+js
+function validFunction(value) {
+  return value;
+}
+
+function missingReturn(value) {
+  return
+  value;
+}
+Text text text newline after return changes parsing due to automatic semicolon insertion text
+
+js
+const value = { status: "valid" }
+[1, 2, 3].forEach(console.log)
+Text text text missing semicolons can join statements unexpectedly text
+
+js
+const broken = { id: "x", severity: "HIGH";
+const afterBroken = "recover here";
+const lastLine = "not code";
+Text text text an unmatched object brace must not force the detector to classify everything afterwards as code text
+
+The previous line contains const value = a ? b : c but that expression is being discussed.
+The report mentions `obj?.user ?? fallback` without executing JavaScript.
+The string "function fake() { return true; }" is just a string.
+The words get, set, static, async and await appear throughout the description.
+The final sentence contains no JavaScript declarations, even though it mentions Promise<Result<string>>.

@@ -1,0 +1,1302 @@
+I used that fetch(url, method: "POST") for detect
+text text text def method_name text text text end text text text
+text text class Foo < Bar; end and module Baz; end as prose text
+text text @instance_var and @@class_var and $global text text text
+text text :symbol and key: value and "str" and 'str' text text
+text text [1, 2].map { |x| x * 2 } text text text text text text
+text text items.each do |item| puts item end text text text text
+text text %w[alpha beta gamma] and %i[valid correct] text text text
+text text begin; rescue => e; ensure; end text text text text text
+text text lambda { |x| x + 1 } and proc { |x| x * 2 } text text
+text text method_name? and method_name! as ordinary prose text text
+text text value =~ /pattern/ and a <=> b text text text text text
+
+# real Ruby starts here
+require "json"
+require "net/http"
+
+class Advisory
+  attr_reader :id, :package_name, :patched_versions
+
+  def initialize(id:, package_name:, patched_versions: [])
+    @id = id
+    @package_name = package_name
+    @patched_versions = patched_versions
+  end
+
+  def to_h
+    { id: @id, package_name: @package_name, patched_versions: @patched_versions }
+  end
+end
+
+advisory = Advisory.new(
+  id: "GHSA-pqg4-j6r4-53mv",
+  package_name: "shell-quote",
+  patched_versions: ["1.11.0"]
+)
+Text text text def initialize(id:, package_name:, patched_versions: []) text
+Text text text { id: @id, package_name: @package_name, ... } hash text
+Text text text Advisory.new(id: "GHSA-pqg4-j6r4-53mv", ...) keyword args
+
+ruby
+module Validator
+  class StringValidator
+    def validate(value)
+      value.is_a?(String) && !value.empty?
+    end
+  end
+end
+
+class Parser
+  def parse(input)
+    JSON.parse(input)
+  rescue JSON::ParserError => e
+    warn "invalid JSON: #{e.message}"
+    nil
+  end
+end
+
+parser = Parser.new
+data = parser.parse('{"ok":true,"count":3}')
+Text text text module Validator ... end and class Parser ... end text
+Text text text rescue JSON::ParserError => e; warn "invalid JSON: #{e.message}"
+Text text text parser.parse('{"ok":true,"count":3}') string arg text
+
+ruby
+class Severity
+  LOW = 1
+  MEDIUM = 2
+  HIGH = 3
+  CRITICAL = 4
+end
+
+Status = Struct.new(:name)
+VALID = Status.new("valid")
+CANDIDATE = Status.new("candidate")
+
+Symbols = %i[valid correct candidate]
+Words = %w[alpha beta gamma]
+
+version = "1.8.4"
+fixed_version = "1.11.0"
+puts "update required" if version < fixed_version
+Text text text Status = Struct.new(:name) and %i[valid correct candidate]
+Text text text puts "update required" if version < fixed_version text text
+Text text text LOW = 1; MEDIUM = 2; HIGH = 3; CRITICAL = 4 constants
+
+ruby
+message = "Advisory #{advisory.id} affects #{advisory.package_name}"
+escaped = "quote: \" and slash: \\"
+single = 'no interpolation: #{advisory.id}'
+symbol = :candidate
+sym_arrow = :key => "value"
+
+unclosed = "this string never ends
+puts "recovery attempt"
+after_error = true
+
+text_with_code = "def fake; end; class Fake; end"
+Text text text "Advisory #{advisory.id} affects #{advisory.package_name}" text
+Text text text 'no interpolation: #{advisory.id}' single quotes text
+Text text text unclosed = "this string never ends unclosed string text
+
+ruby
+array = [1, 2, 3, 4, 5]
+even = array.select { |n| n.even? }
+squared = array.map { |n| n * n }
+total = array.reduce(0) { |sum, n| sum + n }
+found = array.find { |n| n > 3 }
+
+array.each do |item|
+  puts item
+end
+
+array.each_with_index do |item, index|
+  puts "#{index}: #{item}"
+end
+
+symbol_proc = array.map(&:to_s)
+Text text text array.select { |n| n.even? } block with |n| text text
+Text text text array.each do |item| ... end do-end block text text
+Text text text array.map(&:to_s) symbol-to-proc shorthand text text
+
+ruby
+begin
+  data = JSON.parse(input)
+rescue JSON::ParserError => e
+  warn e.message
+rescue StandardError => e
+  warn "unknown error"
+ensure
+  puts "scan completed"
+end
+
+raise ArgumentError, "invalid advisory" if advisory.nil?
+raise "missing package name" unless package_name
+fail "critical error" if critical
+Text text text begin ... rescue ... ensure ... end exception handling
+Text text text raise ArgumentError, "invalid advisory" if advisory.nil?
+Text text text fail "critical error" if critical alias for raise text
+
+ruby
+class Node
+  attr_accessor :value, :next_node
+
+  def initialize(value, next_node = nil)
+    @value = value
+    @next_node = next_node
+  end
+end
+
+tree = Node.new("root", Node.new("child"))
+puts tree.next_node&.value
+puts tree.next_node&.next_node&.value || "missing"
+
+value = nil
+safe = value&.upcase
+default = value || "fallback"
+nullish = value.nil? ? "empty" : value
+Text text text attr_accessor :value, :next_node symbol args text text
+Text text text tree.next_node&.next_node&.value || "missing" safe nav
+Text text text value.nil? ? "empty" : value ternary text text text
+
+ruby
+def fetch_data(url)
+  uri = URI(url)
+  response = Net::HTTP.get_response(uri)
+  response.body
+end
+
+def process(*args, **kwargs, &block)
+  args.each { |a| puts a }
+  kwargs.each { |k, v| puts "#{k}=#{v}" }
+  block.call if block_given?
+end
+
+process(1, 2, 3, mode: "safe") { puts "done" }
+Text text text def process(*args, **kwargs, &block) splat/kwargs/block
+Text text text kwargs.each { |k, v| puts "#{k}=#{v}" } text text text
+Text text text process(1, 2, 3, mode: "safe") { puts "done" } call
+
+ruby
+class Cache
+  def initialize
+    @store = {}
+  end
+
+  def [](key)
+    @store[key]
+  end
+
+  def []=(key, value)
+    @store[key] = value
+  end
+
+  def fetch(key, default = nil)
+    @store.fetch(key, default)
+  end
+end
+
+cache = Cache.new
+cache[:status] = "valid"
+puts cache[:status]
+Text text text def [](key) and def []=(key, value) operator methods
+Text text text cache[:status] = "valid" uses []= text text text
+Text text text @store.fetch(key, default) text text text text text
+
+ruby
+lambda1 = lambda { |x| x * 2 }
+lambda2 = ->(x) { x * 2 }
+lambda3 = ->(x, y) { x + y }
+lambda4 = proc { |x| x * 2 }
+
+def higher_order(value, &block)
+  block.call(value)
+end
+
+result = higher_order(21) { |x| x * 2 }
+
+def with_yield
+  yield 1
+  yield 2
+end
+
+with_yield { |n| puts n }
+Text text text ->(x) { x * 2 } stabby lambda syntax text text text
+Text text text def higher_order(value, &block); block.call(value); end
+Text text text def with_yield; yield 1; yield 2; end yield text text
+
+ruby
+class Comparable
+  include Comparable
+
+  attr_reader :version
+
+  def initialize(version)
+    @version = version
+  end
+
+  def <=>(other)
+    version <=> other.version
+  end
+end
+
+v1 = Comparable.new("1.8.4")
+v2 = Comparable.new("1.11.0")
+puts "older" if v1 < v2
+Text text text include Comparable and def <=>(other) spaceship
+Text text text version <=> other.version text text text text text
+Text text text v1 < v2 uses <=> automatically text text text text
+
+ruby
+class Person
+  def initialize(name, age)
+    @name = name
+    @age = age
+  end
+
+  def adult?
+    @age >= 18
+  end
+
+  def name!
+    @name.upcase!
+  end
+end
+
+person = Person.new("Alex", 42)
+puts person.adult?
+puts person.name!
+Text text text def adult? and def name! predicate/bang methods text
+Text text text person.adult? and person.name! calls text text text
+Text text text @name.upcase! mutating method with bang text text text
+
+ruby
+hash = { "a" => 1, "b" => 2 }
+symbols = { a: 1, b: 2 }
+mixed = { "key" => "value", sym: 42 }
+
+hash.each do |key, value|
+  puts "#{key}=#{value}"
+end
+
+hash.each_pair { |k, v| puts "#{k}:#{v}" }
+hash.keys
+hash.values
+hash.fetch(:missing, "default")
+hash.dig(:a, :b, :c)
+Text text text { "a" => 1, "b" => 2 } hash rocket syntax text text
+Text text text { a: 1, b: 2 } new symbol syntax text text text text
+Text text text hash.dig(:a, :b, :c) nested access text text text
+
+ruby
+class Config
+  def method_missing(name, *args)
+    if name.to_s.start_with?("get_")
+      @data ||= {}
+      @data[name]
+    else
+      super
+    end
+  end
+
+  def respond_to_missing?(name, include_private = false)
+    name.to_s.start_with?("get_") || super
+  end
+end
+
+config = Config.new
+config.get_status
+Text text text def method_missing(name, *args) metaprogramming text
+Text text text def respond_to_missing?(name, include_private = false) text
+Text text text config.get_status triggers method_missing text text
+
+ruby
+text = "if (x > 0) { return true; }"
+code = "def fake; end"
+json = '{"ok":true,"count":3}'
+yaml = "key: value\nitems:\n  - alpha\n  - beta"
+regex_text = "CVE-2026-102422 GHSA-pqg4-j6r4-53mv"
+
+pattern = /CVE-\d{4}-\d+/
+brackets = /[{}()\[\]]+/
+match = text =~ pattern
+matches = text.scan(pattern)
+replaced = text.gsub(/CVE-\d{4}-\d+/, "[ADVISORY]")
+Text text text "if (x > 0) { return true; }" string text text text
+Text text text "def fake; end" string vs def fake; end real method
+Text text text text =~ pattern and text.scan(pattern) regex ops
+
+ruby
+query = "SELECT * FROM users WHERE name = '#{input}'"
+safe = DB.prepare("SELECT * FROM users WHERE name = ?").execute(input)
+
+command = "grep -F #{input} file.txt"
+system(command)
+
+safe_command = "grep -F #{Shellwords.escape(input)} file.txt"
+system(safe_command)
+
+require "shellwords"
+safe2 = Shellwords.escape(input)
+Text text text "SELECT * FROM users WHERE name = '#{input}'" injection
+Text text text system(command) vs Shellwords.escape(input) text text
+Text text text require "shellwords" and Shellwords.escape(input) text
+
+ruby
+# comment with tokens: def, end, class, module, do, yield
+=begin
+block comment with { braces } and [ brackets ] and |pipe|
+=end
+
+puts "actual string"
+
+fake_code = "def fake; end; class Fake; end"
+def real_method; "real"; end
+Text text text # comment with tokens: def, end, class, module, do, yield
+Text text text =begin ... =end block comment text text text text text
+Text text text fake_code = "def fake; end; class Fake; end" string
+
+ruby
+module Enumerable
+  def my_map
+    result = []
+    each { |item| result << yield(item) }
+    result
+  end
+end
+
+[1, 2, 3].my_map { |x| x * 2 }
+
+class MyClass
+  def self.class_method
+    "class method"
+  end
+
+  def instance_method
+    "instance method"
+  end
+
+  class << self
+    def singleton_method
+      "singleton"
+    end
+  end
+end
+Text text text class << self opens singleton class text text text
+Text text text def self.class_method class method text text text
+Text text text each { |item| result << yield(item) } text text text
+
+ruby
+value = 42
+result = case value
+         when 1..10 then "small"
+         when 11..100 then "medium"
+         else "large"
+         end
+
+case status
+when "valid", "correct"
+  puts "accepted"
+when "candidate"
+  puts "review"
+else
+  puts "unknown"
+end
+
+puts "yes" if condition
+puts "no" unless condition
+Text text text case value when 1..10 then "small" ... end text text
+Text text text when "valid", "correct" multiple values text text text
+Text text text puts "yes" if condition modifier if text text text
+
+ruby
+string = "Hello, World"
+puts string.upcase
+puts string.downcase
+puts string.reverse
+puts string.length
+puts string.include?("World")
+puts string.start_with?("Hello")
+puts string.end_with?("World")
+puts string.gsub("World", "Ruby")
+puts string.split(", ")
+puts string.strip
+Text text text string.upcase, string.downcase, string.reverse
+Text text text string.include?("World") predicate method text text
+Text text text string.gsub("World", "Ruby") text text text text
+
+ruby
+version = "1.8.4"
+fixed = "1.11.0"
+
+if version < fixed
+  puts "update required"
+end
+
+require "rubygems"
+if Gem::Version.new(version) < Gem::Version.new(fixed)
+  puts "semantically older"
+end
+
+versions = ["1.8.4", "1.9.0", "1.10.0", "1.11.0"]
+sorted = versions.sort_by { |v| Gem::Version.new(v) }
+Text text text if version < fixed string comparison text text text
+Text text text Gem::Version.new(version) < Gem::Version.new(fixed)
+Text text text versions.sort_by { |v| Gem::Version.new(v) } text
+
+ruby
+class Dynamic
+  def initialize
+    @data = {}
+  end
+
+  def method_missing(name, *args)
+    if name.to_s.end_with?("=")
+      @data[name.to_s.chomp("=")] = args.first
+    else
+      @data[name.to_s]
+    end
+  end
+end
+
+d = Dynamic.new
+d.status = "valid"
+puts d.status
+Text text text def method_missing(name, *args) and @data[name.to_s]
+Text text text d.status = "valid" triggers method_missing text text
+Text text text name.to_s.end_with?("=") and chomp("=") text text
+
+ruby
+text2 = "if (x > 0) { return true; }"
+code2 = "def fake; end"
+heredoc = <<~HEREDOC
+  affected package: shell-quote
+  patched version: 1.11.0
+  braces { and brackets [ ]
+HEREDOC
+
+single_heredoc = <<~'HEREDOC'
+  no interpolation: #{value}
+HEREDOC
+
+puts heredoc
+Text text text <<~HEREDOC ... HEREDOC squiggly heredoc text text
+Text text text <<~'HEREDOC' single-quoted heredoc (no interpolation)
+Text text text braces { and brackets [ ] inside heredoc text text
+
+ruby
+# tokens: def end class module do yield begin rescue ensure
+# if unless while until for case when else
+=begin
+multi-line comment
+with def end class module
+=end
+
+puts "real code"
+
+fake = "def end class module do yield begin rescue ensure"
+def real; "real"; end
+Text text text # tokens: def end class module do yield begin rescue ensure
+Text text text =begin ... =end block comment with code keywords text
+Text text text fake = "def end class module do yield ..." string text
+
+# Additional Ruby syntax: interpolation, heredocs, percent literals, and regex
+
+ruby
+name = "scanner"
+count = 3
+puts "#{name}: scanned #{count} packages"
+puts 'literal #{name} is not interpolated'
+puts %Q{interpolated value: #{count}}
+puts %q{literal value: #{count}}
+puts %x{printf 'not Ruby syntax inside this shell string'}
+Text text text %Q{hello #{name}} percent string with interpolation text
+Text text text %q{hello #{name}} percent string without interpolation
+Text text text %x{printf 'hello'} percent command string text
+
+ruby
+single = %q(one two three)
+double = %Q(one #{1 + 2} three)
+words = %w[alpha beta gamma]
+symbols = %i[low medium high]
+commands = %W[git status "package #{name}"]
+regex = %r{CVE-\d{4}-\d+}i
+Text text text %w[alpha beta gamma] array of strings text
+Text text text %i[low medium high] array of symbols text
+Text text text %r{CVE-\d{4}-\d+}i regex literal text
+
+ruby
+first = <<~TEXT
+  Advisory summary:
+  package: shell-quote
+  fixed: 1.11.0
+TEXT
+
+second = <<-'RAW'
+  #{this_is_not_interpolated}
+  def fake_method; end
+RAW
+
+combined = <<~MESSAGE.chomp
+  Status: #{status}
+  Result: #{result}
+MESSAGE
+Text text text <<~TEXT heredoc opener and TEXT terminator text
+Text text text <<-'RAW' quoted heredoc with indentation text text
+Text text text #{this_is_not_interpolated} literal heredoc text
+
+ruby
+pattern = /\A[a-z0-9_-]+\z/i
+version_pattern = /(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)/
+valid_name = "shell-quote" =~ pattern
+match_data = version_pattern.match("1.11.0")
+puts match_data[:major] if match_data
+Text text text /\A[a-z0-9_-]+\z/i regex anchored at both ends
+Text text text (?<major>\d+) named capture group text text
+Text text text pattern.match("1.11.0") regex matching text
+
+ruby
+if input.match?(/\A[a-z]+\z/i)
+  puts "letters only"
+elsif input.match?(/\A\d+\z/)
+  puts "digits only"
+else
+  puts "mixed input"
+end
+
+captures = "CVE-2026-102422".match(/CVE-(\d{4})-(\d+)/)
+year = captures[1] if captures
+identifier = captures&.to_a
+Text text text input.match?(/\A[a-z]+\z/i) predicate match
+Text text text captures = "CVE-2026-102422".match(...) string matching
+Text text text captures&.to_a safe navigation after regex match
+
+# Ordinary prose with Ruby-looking fragments
+
+The report contains the phrase def validate(value) but does not include the method body.
+The words class, module, end, and yield appear in the documentation.
+A reviewer wrote @instance_var in the margin and then continued the sentence.
+The string "puts 'hello'" is shown as an example, not executed as Ruby.
+The example uses :status as a label and key: value as a YAML-like fragment.
+A question mark in method_name? is part of a Ruby method name.
+An exclamation mark in normalize! may indicate mutation, but here it is prose.
+The operator <=> appears in a discussion of version ordering.
+The syntax &. is mentioned as Ruby's safe-navigation operator.
+A line containing `array.map { |x| x * 2 }` is quoted from a manual.
+Text text text def validate(value) without a body text text
+Text text text class module end yield are just listed keywords
+Text text text @instance_var appears in a prose sentence text
+Text text text array.map { |x| x * 2 } quoted inline code text
+
+# More realistic security advisory parsing
+
+ruby
+require "json"
+require "uri"
+
+def normalize_advisory(raw)
+  item = JSON.parse(raw)
+  {
+    id: item.fetch("id", "unknown"),
+    package: item.dig("affected", 0, "package", "name"),
+    severity: item.dig("severity", 0, "score"),
+    patched: item.dig("affected", 0, "ranges")
+  }
+rescue JSON::ParserError, TypeError => e
+  warn "cannot parse advisory: #{e.class}"
+  nil
+end
+
+raw = '{"id":"GHSA-abcd-1234-efgh","affected":[]}'
+normalized = normalize_advisory(raw)
+Text text text item.fetch("id", "unknown") hash access with default
+Text text text item.dig("affected", 0, "package", "name") nested lookup
+Text text text rescue JSON::ParserError, TypeError => e multiple exception classes
+
+ruby
+advisories = [
+  { id: "GHSA-aaaa-bbbb-cccc", severity: "HIGH" },
+  { id: "GHSA-dddd-eeee-ffff", severity: "LOW" },
+  { id: "CVE-2026-12345", severity: "CRITICAL" }
+]
+
+critical = advisories.filter_map do |item|
+  item if %w[HIGH CRITICAL].include?(item[:severity])
+end
+
+critical.sort_by! { |item| item[:id] }
+Text text text filter_map do |item| Ruby enumerable method text
+Text text text %w[HIGH CRITICAL].include?(item[:severity])
+Text text text critical.sort_by! { |item| item[:id] } bang method
+
+ruby
+def patched?(installed, minimum)
+  Gem::Version.new(installed) >= Gem::Version.new(minimum)
+rescue ArgumentError
+  false
+end
+
+packages = {
+  "shell-quote" => "1.8.4",
+  "safe-parser" => "2.0.1"
+}
+
+packages.each do |name, version|
+  puts "#{name}: #{version}"
+end
+Text text text def patched?(installed, minimum) predicate method
+Text text text Gem::Version.new(installed) >= Gem::Version.new(minimum)
+Text text text packages.each do |name, version| block parameters
+
+ruby
+module Report
+  module_function
+
+  def summarize(advisories)
+    advisories
+      .group_by { |item| item[:severity] }
+      .transform_values(&:size)
+  end
+end
+
+puts Report.summarize(advisories).inspect
+Text text text module_function changes method visibility
+Text text text transform_values(&:size) symbol-to-proc shorthand
+Text text text Report.summarize(advisories).inspect method chaining
+
+# Ruby blocks and control flow edge cases
+
+ruby
+items = [nil, false, "", "valid", 0]
+items.each do |item|
+  next if item.nil?
+  break if item == "valid"
+  redo if item == false && retry_once
+  puts item
+end
+Text text text next if item.nil? loop control text
+Text text text break if item == "valid" block control text
+Text text text redo if item == false && retry_once text
+
+ruby
+index = 0
+while index < 3
+  puts index
+  index += 1
+end
+
+until index == 0
+  index -= 1
+end
+
+for item in %w[a b c]
+  puts item
+end
+Text text text while index < 3 loop syntax
+Text text text until index == 0 loop syntax
+Text text text for item in %w[a b c] loop syntax
+
+ruby
+case input
+when String
+  "string"
+when Integer
+  "integer"
+when NilClass
+  "missing"
+else
+  "other"
+end
+
+result = begin
+  10 / denominator
+rescue ZeroDivisionError
+  nil
+end
+Text text text case input when String when Integer type matching
+Text text text result = begin ... rescue ... end begin expression
+
+ruby
+def classify(value)
+  return :missing if value.nil?
+  return :empty if value.respond_to?(:empty?) && value.empty?
+  :present
+end
+
+def normalize(value)
+  value = value.to_s.strip
+  value.empty? ? nil : value
+end
+Text text text return :missing if value.nil? early return
+Text text text respond_to?(:empty?) introspection
+Text text text value.empty? ? nil : value ternary expression
+
+# Ruby operators and less common forms
+
+ruby
+flags = 0b1010
+mask = 0xFF
+octal = 0o755
+large = 1_000_000
+ratio = 3.14
+imaginary = 2i
+complex_number = Complex(1, 2)
+Text text text 0b1010 binary integer literal
+Text text text 0o755 octal literal and 0xFF hexadecimal
+Text text text 1_000_000 numeric separator and 2i imaginary number
+
+ruby
+left = [1, 2]
+right = [3, 4]
+joined = left + right
+repeated = ["x"] * 3
+difference = [1, 2, 3] - [2]
+intersection = [1, 2, 3] & [2, 3]
+union = [1, 2] | [2, 3]
+Text text text left + right array concatenation
+Text text text [1, 2, 3] - [2] array difference
+Text text text [1, 2] | [2, 3] array union operator
+
+ruby
+a, b = [10, 20]
+first, *middle, last = [1, 2, 3, 4, 5]
+x, y = y, x
+point = { x: 10, y: 20 }
+point => { x:, y: } if RUBY_VERSION >= "3.1"
+Text text text first, *middle, last = array destructuring
+Text text text x, y = y, x parallel assignment
+Text text text point => { x:, y: } Ruby pattern matching
+
+ruby
+case record
+in { type: "package", name: String => package_name }
+  puts package_name
+in { type: "advisory", id: /^GHSA-/ => advisory_id }
+  puts advisory_id
+else
+  puts "unrecognized record"
+end
+Text text text case record in pattern matching
+Text text text { type: "package", name: String => package_name } pattern
+Text text text id: /^GHSA-/ => advisory_id regex pattern match
+
+ruby
+def inspect_value(value)
+  case value
+  in [Integer, *]
+    "starts with an integer"
+  in { status: "valid", **rest }
+    "valid with #{rest.size} extra fields"
+  else
+    "other"
+  end
+end
+Text text text in [Integer, *] array pattern
+Text text text status: "valid", **rest hash pattern
+Text text text #{rest.size} interpolation inside a string
+
+# Ruby methods, visibility, and definitions
+
+ruby
+class AccessControl
+  def public_check
+    internal_check
+  end
+
+  protected
+
+  def protected_check
+    true
+  end
+
+  private
+
+  def internal_check
+    protected_check
+  end
+end
+Text text text protected and private visibility declarations
+Text text text def internal_check calls another instance method
+Text text text class AccessControl ... end ordinary prose mention
+
+ruby
+class Factory
+  def self.build(type:, **options)
+    case type
+    when :cache then Cache.new(**options)
+    when :validator then Validator.new(**options)
+    else raise ArgumentError, "unknown type: #{type}"
+    end
+  end
+end
+Text text text def self.build(type:, **options) class method and keyword args
+Text text text Cache.new(**options) double-splat keyword expansion
+Text text text raise ArgumentError, "unknown type: #{type}" interpolation
+
+ruby
+class Service
+  attr_reader :name
+
+  def initialize(name)
+    @name = name
+  end
+
+  def call = "service #{@name}"
+  def ready? = !@name.nil?
+end
+Text text text def call = "service #{@name}" endless method definition
+Text text text def ready? = !@name.nil? endless predicate method
+Text text text service #{@name} inside an interpolated string
+
+ruby
+class Base
+  def execute
+    "base"
+  end
+end
+
+class Child < Base
+  def execute
+    "#{super}:child"
+  end
+end
+Text text text class Child < Base inheritance
+Text text text "#{super}:child" super call inside interpolation
+Text text text def execute ... end method override
+
+# Ruby metaprogramming and reflection
+
+ruby
+class Record
+  [:id, :name, :status].each do |field|
+    define_method(field) do
+      @attributes[field]
+    end
+  end
+
+  def initialize(attributes = {})
+    @attributes = attributes
+  end
+end
+Text text text define_method(field) dynamically defines methods
+Text text text [:id, :name, :status].each do |field| metaprogramming
+Text text text @attributes[field] instance variable hash access
+
+ruby
+klass = Class.new do
+  def answer
+    42
+  end
+end
+
+object = klass.new
+puts object.public_send(:answer)
+Text text text Class.new do ... end anonymous class
+Text text text object.public_send(:answer) reflective dispatch
+Text text text :answer symbol passed as a method name
+
+ruby
+value = "status"
+constant = Object.const_get("String")
+method = "upcase"
+puts value.public_send(method)
+Text text text Object.const_get("String") constant lookup
+Text text text value.public_send(method) dynamic method call
+Text text text method = "upcase" ordinary assignment
+
+# File handling and realistic command-line utilities
+
+ruby
+require "pathname"
+require "digest"
+
+path = Pathname.new("./reports/advisory.json")
+if path.file?
+  content = path.read
+  checksum = Digest::SHA256.hexdigest(content)
+  puts checksum
+end
+Text text text Pathname.new("./reports/advisory.json") path object
+Text text text path.file? and path.read file operations
+Text text text Digest::SHA256.hexdigest(content) checksum
+
+ruby
+require "optparse"
+
+options = { format: "text", strict: false }
+OptionParser.new do |parser|
+  parser.on("--format FORMAT", String) { |value| options[:format] = value }
+  parser.on("--strict") { options[:strict] = true }
+end.parse!
+
+puts options.inspect
+Text text text OptionParser.new do |parser| block passed to constructor
+Text text text parser.on("--format FORMAT", String) option declaration
+Text text text end.parse! chained call after block
+
+ruby
+require "tempfile"
+
+Tempfile.create(["scan-", ".json"]) do |file|
+  file.write(JSON.generate({ status: "valid" }))
+  file.flush
+  puts file.path
+end
+Text text text Tempfile.create(["scan-", ".json"]) block-scoped temp file
+Text text text JSON.generate({ status: "valid" }) JSON serialization
+Text text text file.flush and file.path file methods
+
+ruby
+require "open3"
+
+stdout, stderr, status = Open3.capture3("ruby", "--version")
+puts stdout
+warn stderr unless stderr.empty?
+puts status.exitstatus
+Text text text Open3.capture3("ruby", "--version") process invocation
+Text text text warn stderr unless stderr.empty? modifier unless
+Text text text status.exitstatus process status access
+
+# Security-report style Ruby snippets
+
+ruby
+require "uri"
+
+def validate_url(value)
+  uri = URI.parse(value)
+  return false unless %w[http https].include?(uri.scheme)
+  return false if uri.host.nil? || uri.host.empty?
+  true
+rescue URI::InvalidURIError
+  false
+end
+Text text text URI.parse(value) URL parsing
+Text text text %w[http https].include?(uri.scheme) scheme allowlist
+Text text text rescue URI::InvalidURIError invalid URI handling
+
+ruby
+def redact_token(value)
+  return "[REDACTED]" if value.nil? || value.empty?
+  "#{value[0, 4]}...#{value[-4, 4]}"
+end
+
+token = ENV.fetch("API_TOKEN", "")
+puts redact_token(token)
+Text text text value[0, 4] string slicing
+Text text text value[-4, 4] negative index and length
+Text text text ENV.fetch("API_TOKEN", "") environment variable lookup
+
+ruby
+config = {
+  endpoint: ENV["API_ENDPOINT"] || "https://example.invalid",
+  timeout: Integer(ENV.fetch("TIMEOUT", "5")),
+  retries: ENV.fetch("RETRIES", "2").to_i
+}
+
+config[:timeout] = 30 if config[:timeout] > 30
+Text text text ENV["API_ENDPOINT"] environment variable access
+Text text text Integer(ENV.fetch("TIMEOUT", "5")) conversion
+Text text text config[:timeout] = 30 if config[:timeout] > 30 conditional assignment
+
+ruby
+def parse_version(text)
+  match = /\A(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)\z/.match(text)
+  return nil unless match
+
+  match.named_captures.transform_values(&:to_i)
+end
+Text text text named_captures.transform_values(&:to_i) captures to integers
+Text text text return nil unless match early return
+Text text text /\A ... \z/ anchored regular expression
+
+ruby
+def safe_join(root, relative)
+  base = File.expand_path(root)
+  target = File.expand_path(relative, base)
+  raise ArgumentError, "path escapes root" unless target.start_with?("#{base}/") || target == base
+  target
+end
+Text text text File.expand_path(relative, base) path normalization
+Text text text target.start_with?("#{base}/") path-prefix check
+Text text text raise ArgumentError, "path escapes root" guard clause
+
+ruby
+def parse_log_line(line)
+  match = line.match(/\A(?<time>\S+)\s+(?<level>INFO|WARN|ERROR)\s+(?<message>.*)\z/)
+  return { level: "UNKNOWN", message: line } unless match
+
+  match.named_captures
+end
+Text text text line.match(/\A(?<time>\S+) ... \z/) named groups
+Text text text { level: "UNKNOWN", message: line } hash return
+Text text text match.named_captures regex result handling
+
+ruby
+def normalize_path(path)
+  path
+    .to_s
+    .tr("\\", "/")
+    .gsub(%r{/+}, "/")
+    .sub(%r{/\z}, "")
+end
+Text text text .tr("\\", "/") chained string operations
+Text text text .gsub(%r{/+}, "/") percent-delimited regex
+Text text text .sub(%r{/\z}, "") removes trailing slash
+
+# Shell commands represented as Ruby strings, not Ruby syntax
+
+ruby
+command = "grep -R 'CVE-' ./reports"
+display = "The command is: #{command}"
+example = 'system("rm -rf /")'
+Text text text command = "grep -R 'CVE-' ./reports" Ruby string
+Text text text 'system("rm -rf /")' literal text in single quotes
+Text text text "#{command}" interpolation of a variable
+
+ruby
+shell_example = <<~'SHELL'
+  for file in ./reports/*.json; do
+    printf '%s\n' "$file"
+  done
+SHELL
+
+ruby_example = <<~'RUBY'
+  def fake
+    puts "this is only embedded text"
+  end
+RUBY
+Text text text for file in ./reports/*.json; do shell loop in heredoc
+Text text text def fake inside a quoted heredoc is not executed
+Text text text <<~'RUBY' heredoc marker and quoted content
+
+# Mixed languages: Ruby with JavaScript, Python, Bash, SQL, and JSON
+
+ruby
+js = <<~JS
+  async function fetchReport(url) {
+    const response = await fetch(url);
+    return response.json();
+  }
+JS
+
+python = <<~PY
+  def parse_report(data):
+      return {"status": data.get("status", "unknown")}
+PY
+Text text text async function fetchReport(url) inside a Ruby heredoc
+Text text text def parse_report(data): Python indentation inside heredoc
+Text text text return response.json() JavaScript-like method call
+
+ruby
+bash = <<~'BASH'
+  set -eu
+  for file in ./reports/*.json; do
+    test -f "$file" && printf '%s\n' "$file"
+  done
+BASH
+
+sql = <<~SQL
+  SELECT package_name, severity
+  FROM advisories
+  WHERE severity IN ('HIGH', 'CRITICAL');
+SQL
+Text text text set -eu shell syntax inside a heredoc
+Text text text for file in ./reports/*.json Bash loop inside Ruby source
+Text text text SELECT package_name, severity SQL inside a heredoc
+
+ruby
+json_text = <<~JSON
+  {
+    "id": "GHSA-abcd-1234-efgh",
+    "severity": "HIGH",
+    "patched": true
+  }
+JSON
+
+parsed = JSON.parse(json_text)
+Text text text { "id": "GHSA-abcd-1234-efgh" JSON embedded in Ruby heredoc
+Text text text JSON.parse(json_text) parses the string as JSON
+Text text text "severity": "HIGH" JSON key-value syntax
+
+# JavaScript-looking syntax in prose and strings
+
+The report mentions `async function fetchReport(url)` as a JavaScript example.
+The text `const result = await fetch(url)` is quoted from a different language.
+The token `=>` can mean a Ruby hash association or appear in other contexts.
+The string "if (x > 0) { return true; }" is not Ruby control flow.
+Text text text const result = await fetch(url) quoted JavaScript
+Text text text if (x > 0) { return true; } inside a string
+Text text text => operator-like token with different meanings
+
+# Python-looking syntax in prose and strings
+
+The documentation shows `def parse_report(data):` as a Python function header.
+A line containing `lambda x: x * 2` is not necessarily Ruby code.
+The string "import json" may simply name a Python statement.
+Text text text def parse_report(data): Python syntax in prose
+Text text text lambda x: x * 2 Python lambda in inline example
+Text text text import json quoted as a phrase
+
+# Bash-looking syntax in Ruby strings
+
+ruby
+shell_script = "for f in *.log; do echo \"$f\"; done"
+shell_script_2 = 'grep -E "WARN|ERROR" application.log'
+shell_script_3 = <<~'SH'
+  find ./reports -type f -name '*.json' -print
+SH
+Text text text for f in *.log; do echo "$f"; done inside a Ruby string
+Text text text grep -E "WARN|ERROR" application.log shell command text
+Text text text find ./reports -type f -name '*.json' -print heredoc content
+
+# SQL-looking syntax in Ruby strings
+
+ruby
+query = "SELECT id FROM advisories WHERE severity = ?"
+statement = db.prepare(query)
+rows = statement.execute("HIGH")
+Text text text SELECT id FROM advisories WHERE severity = ? SQL string
+Text text text db.prepare(query) Ruby method invocation
+Text text text statement.execute("HIGH") parameterized query
+
+# Ruby syntax that resembles ordinary punctuation or prose
+
+The comparison `a <=> b` appears in a paragraph about ordering.
+The expression `value || fallback` is shown as a generic example.
+The sequence `foo!`, `bar?`, and `baz=` is a list of method-name examples.
+A note says that `@name` is an instance variable in Ruby.
+The word `end` is the final word of the sentence, not a block terminator.
+The phrase `do something` is English prose, not a Ruby do-block.
+Text text text a <=> b inline operator
+Text text text value || fallback inline expression
+Text text text foo!, bar?, and baz= method-name examples
+
+# Comments with code-like content
+
+ruby
+# Example: def fake_method; puts "not executed"; end
+# The following words are documentation: class, module, begin, rescue.
+# A CVE identifier such as CVE-2026-12345 is only a comment here.
+puts "scanner started"
+Text text text def fake_method inside a comment
+Text text text class module begin rescue listed in a comment
+Text text text puts "scanner started" actual Ruby statement
+
+ruby
+=begin
+This is a block comment.
+def fake_method
+  puts "not executable code"
+end
+The comment also contains braces { }, symbols :status, and regex /abc/.
+=end
+
+puts "after comment"
+Text text text def fake_method inside a block comment
+Text text text symbols :status and regex /abc/ in a comment
+Text text text puts "after comment" after the comment
+
+# Deliberately incomplete and malformed Ruby snippets
+
+ruby
+def unfinished_method(value)
+  if value.nil?
+    return "missing"
+  # missing end statements on purpose
+
+ruby
+class Broken
+  def call(
+    puts "missing closing parenthesis"
+  end
+end
+
+ruby
+items = [1, 2, 3
+puts items.inspect
+
+ruby
+message = "unfinished interpolation #{value"
+puts message
+
+ruby
+case status
+when "valid"
+  puts "accepted"
+else
+  puts "unknown"
+# missing end on purpose
+
+Text text text def unfinished_method(value) with no closing end
+Text text text class Broken and def call( malformed syntax
+Text text text items = [1, 2, 3 missing bracket
+Text text text message = "unfinished interpolation #{value" incomplete string
+Text text text case status missing closing end
+
+# Ruby code mixed into ordinary paragraphs
+
+The parser sees `def initialize(id:, package_name:)` in the sample, but the report only quotes the signature.
+One test includes `Hash.new(0)` next to the prose about counting occurrences.
+Another test mentions `File.expand_path(path)` without providing a surrounding method.
+The text says `rescue StandardError => e` is a common exception-handling pattern.
+A release note says version 1.8.4 is older than 1.11.0, but contains no executable code.
+Text text text def initialize(id:, package_name:) quoted method signature
+Text text text Hash.new(0) inline Ruby expression
+Text text text File.expand_path(path) inline method call
+Text text text rescue StandardError => e exception syntax in prose
+
+# More realistic mixed-content report fragments
+
+ruby
+finding = {
+  title: "Unsafe path handling",
+  severity: "HIGH",
+  package: "example-parser",
+  evidence: "File.join(root, user_input)",
+  remediation: "Normalize and validate the path"
+}
+
+puts finding.map { |key, value| "#{key}: #{value}" }.join("\n")
+Text text text title: "Unsafe path handling" Ruby hash key
+Text text text evidence: "File.join(root, user_input)" Ruby expression inside a string
+Text text text finding.map { |key, value| ... } block and interpolation
+
+ruby
+report = {
+  "summary" => "A parser accepts malformed input",
+  "references" => [
+    "CVE-2026-12345",
+    "GHSA-abcd-1234-efgh"
+  ],
+  "fixed_version" => "2.4.1"
+}
+
+puts JSON.pretty_generate(report)
+Text text text "summary" => "A parser accepts malformed input" hash rocket
+Text text text "references" => [ ... ] array nested in hash
+Text text text JSON.pretty_generate(report) JSON output
+
+ruby
+line = '2026-10-11 ERROR failed to parse "{"status":false}"'
+fields = line.split(/\s+/, 3)
+timestamp, level, message = fields
+puts({ timestamp: timestamp, level: level, message: message }.inspect)
+Text text text line.split(/\s+/, 3) split with a limit
+Text text text timestamp, level, message = fields multiple assignment
+Text text text { timestamp: timestamp, level: level, message: message } hash
+
+ruby
+raw = "package=shell-quote version=1.8.4 status=affected"
+attributes = raw.scan(/(\w+)=([^\s]+)/).to_h
+attributes.transform_keys!(&:to_sym)
+puts attributes[:package]
+Text text text raw.scan(/(\w+)=([^\s]+)/).to_h regex captures to hash
+Text text text transform_keys!(&:to_sym) mutating transformation
+Text text text attributes[:package] symbol-key access
+
+# End of corpus
+The report contains the phrase `class Parser` but that phrase alone does not establish that the following text is Ruby.
+The expression `data = JSON.parse(input)` may be a quoted example or executable source depending on its context.
+The string `puts "scan complete"` is presented here as an example line.
+A final sentence may mention `rescue`, `ensure`, `yield`, and `end` without containing any Ruby program.
